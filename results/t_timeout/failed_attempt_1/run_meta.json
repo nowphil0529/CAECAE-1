@@ -1,0 +1,23 @@
+{
+    "job":  "t_timeout",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "dd154e9",
+    "started":  "2026-12-03T16:58:02Z",
+    "ended":  "2026-12-03T16:59:07Z",
+    "minutes":  1,
+    "exit_code":  null,
+    "result":  "timeout",
+    "error":  "timeout after 1 min",
+    "params":  {
+                   "seconds":  200,
+                   "fail":  false,
+                   "value":  1
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\t_timeout"
+}
