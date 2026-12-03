@@ -1,12 +1,12 @@
 {
-    "id":  "t_sleep_04",
+    "id":  "t_sleep_03",
     "group":  "t_pilot",
     "priority":  5,
     "script":  "templates/test/sleep_job.ps1",
     "params":  {
                    "seconds":  40,
                    "fail":  false,
-                   "value":  4
+                   "value":  3
                },
     "needs":  {
                   "ansys":  false,
@@ -18,7 +18,7 @@
     "checks":  [
                    {
                        "key":  "value",
-                       "target":  4,
+                       "target":  3,
                        "rel_tol":  0
                    }
                ],
@@ -26,12 +26,16 @@
     "added":  "2026-12-03T16:54:51Z",
     "attempts":  [
                      {
-                         "worker":  "nowphil0529-t2",
+                         "worker":  "nowphil0529",
                          "ansys":  "2026 R1",
-                         "started":  "2026-12-03T16:57:24Z",
-                         "ended":  "2026-12-03T16:58:17Z",
+                         "started":  "2026-12-03T16:57:06Z",
+                         "ended":  "2026-12-03T16:57:59Z",
                          "result":  "passed",
                          "error":  ""
                      }
-                 ]
+                 ],
+    "approved":  {
+                     "by":  "nowphil0529",
+                     "at":  "2026-12-03T17:06:33Z"
+                 }
 }
