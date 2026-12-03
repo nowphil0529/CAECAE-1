@@ -1,2 +1,0 @@
-sleep_job t_fail: waiting 5 s on nowphil0529
-failing on purpose

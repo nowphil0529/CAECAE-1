@@ -1,3 +1,0 @@
-running C:\Program Files\ANSYS Inc\ANSYS Student\v261\ansys\bin\winx64\ANSYS261.exe (2026 R1) in C:\cfdwork\cae-worker-t2\work\t_cant_mapdl\mapdl
-MAPDL exit code 0
-tip -20.0015 mm, theory -20 mm
