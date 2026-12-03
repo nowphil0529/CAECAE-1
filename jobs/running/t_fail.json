@@ -22,5 +22,12 @@
                          "result":  "failed",
                          "error":  "script exit code 1"
                      }
-                 ]
+                 ],
+    "claim":  {
+                  "worker":  "nowphil0529",
+                  "ansys":  "2026 R1",
+                  "token":  "99a916d3cc77",
+                  "started":  "2026-12-03T16:55:45Z",
+                  "heartbeat":  "2026-12-03T16:55:45Z"
+              }
 }
