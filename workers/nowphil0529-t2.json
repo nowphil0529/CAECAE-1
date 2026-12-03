@@ -9,7 +9,7 @@
     "cores":  8,
     "ram_gb":  15,
     "registered":  "2026-12-03T16:54:18Z",
-    "last_seen":  "2026-12-03T16:54:58Z",
-    "state":  "idle",
-    "job":  ""
+    "last_seen":  "2026-12-03T16:55:08Z",
+    "state":  "running",
+    "job":  "t_cant_mapdl"
 }
