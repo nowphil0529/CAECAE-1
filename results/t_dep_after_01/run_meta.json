@@ -1,0 +1,28 @@
+{
+    "job":  "t_dep_after_01",
+    "worker":  "nowphil0529-t2",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "81be3c1",
+    "started":  "2026-12-03T16:56:58Z",
+    "ended":  "2026-12-03T16:57:17Z",
+    "minutes":  0.25,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "seconds":  10,
+                   "fail":  false,
+                   "value":  7
+               },
+    "checks":  [
+                   {
+                       "key":  "value",
+                       "value":  7,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker-t2\\work\\t_dep_after_01"
+}
