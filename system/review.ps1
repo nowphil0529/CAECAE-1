@@ -7,6 +7,9 @@
 #   review.ps1 -Cancel id           delete a job from queue or failed (results already committed stay)
 param([string[]]$Approve = @(), [switch]$ApproveAll, [string[]]$Requeue = @(), [string[]]$Unpause = @(), [string[]]$Cancel = @())
 . "$PSScriptRoot\common.ps1"
+# with "powershell -File", "a,b" arrives as one string: split on commas
+function Split-Ids([string[]]$L) { @($L | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+$Approve = Split-Ids $Approve; $Requeue = Split-Ids $Requeue; $Unpause = Split-Ids $Unpause; $Cancel = Split-Ids $Cancel
 if (-not (Assert-Git)) { Write-Host 'git not found'; exit 1 }
 $env:GCM_INTERACTIVE = 'auto'
 $P = Get-WorkerPaths

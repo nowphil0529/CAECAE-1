@@ -11,6 +11,7 @@ $P = Get-WorkerPaths
 if (-not (Test-Path (Join-Path $P.Queue '.git'))) { Write-Host 'Run setup_check.ps1 first.'; exit 1 }
 
 $jobs = @()
+$Path = @($Path | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })   # "-File" passes "a,b" as one string
 foreach ($p0 in $Path) {
     $files = if (Test-Path $p0 -PathType Container) { Get-ChildItem $p0 -Filter *.json -Recurse } else { Get-Item $p0 }
     foreach ($f in $files) { $jobs += @(Read-JsonFile $f.FullName) }
