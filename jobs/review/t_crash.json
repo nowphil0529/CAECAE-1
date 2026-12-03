@@ -27,13 +27,14 @@
                          "ended":  "2026-12-03T17:02:03Z",
                          "result":  "abandoned",
                          "error":  "no heartbeat for 1 min"
+                     },
+                     {
+                         "worker":  "nowphil0529-t2",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-03T17:02:03Z",
+                         "ended":  "2026-12-03T17:03:56Z",
+                         "result":  "passed",
+                         "error":  ""
                      }
-                 ],
-    "claim":  {
-                  "worker":  "nowphil0529-t2",
-                  "ansys":  "2026 R1",
-                  "token":  "f519921ea20e",
-                  "started":  "2026-12-03T17:02:03Z",
-                  "heartbeat":  "2026-12-03T17:02:03Z"
-              }
+                 ]
 }
