@@ -1,0 +1,23 @@
+{
+    "job":  "t_fail",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "c66a6f5",
+    "started":  "2026-12-03T16:55:19Z",
+    "ended":  "2026-12-03T16:55:38Z",
+    "minutes":  0.25,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "seconds":  5,
+                   "fail":  true,
+                   "value":  0
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\t_fail"
+}
