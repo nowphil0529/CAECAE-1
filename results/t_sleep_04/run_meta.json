@@ -1,0 +1,28 @@
+{
+    "job":  "t_sleep_04",
+    "worker":  "nowphil0529-t2",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "e00ce11",
+    "started":  "2026-12-03T16:57:24Z",
+    "ended":  "2026-12-03T16:58:13Z",
+    "minutes":  0.75,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "seconds":  40,
+                   "fail":  false,
+                   "value":  4
+               },
+    "checks":  [
+                   {
+                       "key":  "value",
+                       "value":  4,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker-t2\\work\\t_sleep_04"
+}
