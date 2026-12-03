@@ -9,7 +9,7 @@
     "cores":  8,
     "ram_gb":  15,
     "registered":  "2026-12-03T16:54:09Z",
-    "last_seen":  "2026-12-03T17:00:02Z",
-    "state":  "stopped",
+    "last_seen":  "2026-12-03T17:00:40Z",
+    "state":  "idle",
     "job":  ""
 }
