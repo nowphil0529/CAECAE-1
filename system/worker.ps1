@@ -74,7 +74,7 @@ function Update-StatusPage {
     [void]$L.Add('# Queue status'); [void]$L.Add('')
     [void]$L.Add("Updated $($now.ToString('yyyy-MM-dd HH:mm')) by $Me (times are local)."); [void]$L.Add('')
     [void]$L.Add('| queue | running | review | done | failed |'); [void]$L.Add('|---|---|---|---|---|')
-    [void]$L.Add('| ' + ((($script:States) | ForEach-Object { (Get-JobFiles $_).Count }) -join ' | ') + ' |'); [void]$L.Add('')
+    [void]$L.Add('| ' + ((($script:States) | ForEach-Object { @(Get-JobFiles $_).Count }) -join ' | ') + ' |'); [void]$L.Add('')
     [void]$L.Add('## Running'); [void]$L.Add('')
     [void]$L.Add('| job | worker | ANSYS | started | last heartbeat |'); [void]$L.Add('|---|---|---|---|---|')
     foreach ($f in Get-JobFiles 'running') {
@@ -90,7 +90,7 @@ function Update-StatusPage {
         if ($seen -and ($now.ToUniversalTime() - (ConvertFrom-Iso $seen)).TotalMinutes -gt 60 -and $state -ne 'stopped') { $state = "$state (no signal)" }
         [void]$L.Add("| $($w.name) | $((@(Get-Prop $w 'ansys' @())) -join ', ') | $state | $(Get-Prop $w 'job' '') | $(Format-Local $seen) |")
     }
-    $fl = Get-JobFiles 'failed'
+    $fl = @(Get-JobFiles 'failed')
     if ($fl.Count) {
         [void]$L.Add(''); [void]$L.Add('## Failed (needs a person)'); [void]$L.Add('')
         foreach ($f in $fl) {
@@ -140,7 +140,7 @@ function Reset-StaleJobs {
 # ---------------------------------------------------------------- claim
 function Select-Job {
     $finished = @((Get-JobFiles 'done') + (Get-JobFiles 'review') | ForEach-Object { $_.BaseName })
-    $foreignAnsys = (Get-AnsysProcesses).Count -gt 0
+    $foreignAnsys = @(Get-AnsysProcesses).Count -gt 0
     $cands = foreach ($f in Get-JobFiles 'queue') {
         $j = Read-JsonFile $f.FullName
         $deps = @(Get-Prop $j 'depends_on' @())
@@ -167,7 +167,7 @@ function Request-Job {
     $script:Claimed = $null
     Invoke-QueueTransaction {
         $script:Claimed = $null
-        $stale = Reset-StaleJobs
+        $stale = @(Reset-StaleJobs)
         $c = Select-Job
         if (-not $c) {
             if ($stale.Count) { Update-StatusPage; return "Requeue stale: $($stale -join ', ')" }

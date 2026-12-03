@@ -54,7 +54,7 @@ if (Assert-Git) {
 }
 
 # 3. ANSYS
-$ansys = Get-AnsysInstalls
+$ansys = @(Get-AnsysInstalls)   # @(): a single PSCustomObject has no .Count in PowerShell 5.1
 if ($ansys.Count -eq 0) {
     Add-Check 'ANSYS' 'FAIL' 'no AWP_ROOTxxx variable found' 'Install ANSYS (Student 2026 R1 or 2025 R2), then run this again'
 } else {
