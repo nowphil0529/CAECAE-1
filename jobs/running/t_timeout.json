@@ -12,5 +12,12 @@
                   "timeout_minutes":  1
               },
     "max_retries":  0,
-    "added":  "2026-12-03T16:54:51Z"
+    "added":  "2026-12-03T16:54:51Z",
+    "claim":  {
+                  "worker":  "nowphil0529",
+                  "ansys":  "2026 R1",
+                  "token":  "355a287aeb85",
+                  "started":  "2026-12-03T16:58:02Z",
+                  "heartbeat":  "2026-12-03T16:58:02Z"
+              }
 }
