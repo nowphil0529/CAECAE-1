@@ -1,0 +1,26 @@
+{
+    "id":  "t_sleep_03",
+    "group":  "t_pilot",
+    "priority":  5,
+    "script":  "templates/test/sleep_job.ps1",
+    "params":  {
+                   "seconds":  40,
+                   "fail":  false,
+                   "value":  3
+               },
+    "needs":  {
+                  "ansys":  false,
+                  "timeout_minutes":  5
+              },
+    "outputs":  [
+                    "result.json"
+                ],
+    "checks":  [
+                   {
+                       "key":  "value",
+                       "target":  3,
+                       "rel_tol":  0
+                   }
+               ],
+    "max_retries":  2
+}

@@ -1,0 +1,42 @@
+! Cantilever beam, tip load. Reference problem for the worker test and for comparing ANSYS versions.
+! Units: mm, N, MPa. Length LBEAM, square section BSEC x BSEC, tip load PLOAD (-y).
+! Euler-Bernoulli tip deflection: P L^3 / (3 E I), I = B^4 / 12.
+! Parameters LBEAM, BSEC, PLOAD, NDIV are set on the command line (-LBEAM 1000 ...); names must not clash with MAPDL options (-b, -p).
+/BATCH
+/PREP7
+ET,1,BEAM188
+KEYOPT,1,3,2             ! quadratic shape functions along the element
+MP,EX,1,200000
+MP,PRXY,1,0.3
+SECTYPE,1,BEAM,RECT
+SECDATA,BSEC,BSEC
+K,1,0,0,0
+K,2,LBEAM,0,0
+K,3,0,100,0              ! orientation key point
+L,1,2
+LATT,1,,1,,3,,1
+LESIZE,ALL,,,NDIV
+LMESH,ALL
+FINISH
+/SOLU
+ANTYPE,STATIC
+NSEL,S,LOC,X,0
+D,ALL,ALL
+NSEL,S,LOC,X,LBEAM
+F,ALL,FY,-PLOAD
+ALLSEL,ALL
+SOLVE
+FINISH
+/POST1
+SET,LAST
+NSEL,S,LOC,X,LBEAM
+*GET,NTIP,NODE,0,NUM,MAX
+UYTIP = UY(NTIP)
+ALLSEL,ALL
+*GET,NNODE,NODE,0,COUNT
+*GET,NELEM,ELEM,0,COUNT
+*CFOPEN,cantilever_result,csv
+*VWRITE,NNODE,NELEM,UYTIP
+(F10.0,',',F10.0,',',E20.12)
+*CFCLOS
+FINISH

@@ -1,0 +1,39 @@
+{
+    "id":  "t_cant_mapdl",
+    "group":  "t_version",
+    "same_version_in_group":  true,
+    "priority":  2,
+    "script":  "templates/test/mapdl_cantilever.ps1",
+    "params":  {
+                   "length_mm":  1000,
+                   "b_mm":  10,
+                   "load_n":  10,
+                   "ndiv":  20
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ram_gb":  4,
+                  "est_minutes":  1,
+                  "timeout_minutes":  10
+              },
+    "outputs":  [
+                    "result.json",
+                    "mapdl_output.txt"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "tip_uy_mm",
+                       "target":  -20,
+                       "rel_tol":  0.005
+                   },
+                   {
+                       "key":  "nodes",
+                       "max":  1000
+                   }
+               ],
+    "max_retries":  1
+}

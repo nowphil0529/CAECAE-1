@@ -1,0 +1,15 @@
+{
+    "id":  "t_fail",
+    "priority":  3,
+    "script":  "templates/test/sleep_job.ps1",
+    "params":  {
+                   "seconds":  5,
+                   "fail":  true,
+                   "value":  0
+               },
+    "needs":  {
+                  "ansys":  false,
+                  "timeout_minutes":  5
+              },
+    "max_retries":  1
+}

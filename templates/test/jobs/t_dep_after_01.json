@@ -1,0 +1,24 @@
+{
+    "id":  "t_dep_after_01",
+    "depends_on":  [
+                       "t_sleep_01"
+                   ],
+    "priority":  1,
+    "script":  "templates/test/sleep_job.ps1",
+    "params":  {
+                   "seconds":  10,
+                   "fail":  false,
+                   "value":  7
+               },
+    "needs":  {
+                  "ansys":  false,
+                  "timeout_minutes":  5
+              },
+    "checks":  [
+                   {
+                       "key":  "value",
+                       "equals":  7
+                   }
+               ],
+    "max_retries":  1
+}
