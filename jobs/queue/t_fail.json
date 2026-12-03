@@ -1,0 +1,26 @@
+{
+    "id":  "t_fail",
+    "priority":  3,
+    "script":  "templates/test/sleep_job.ps1",
+    "params":  {
+                   "seconds":  5,
+                   "fail":  true,
+                   "value":  0
+               },
+    "needs":  {
+                  "ansys":  false,
+                  "timeout_minutes":  5
+              },
+    "max_retries":  1,
+    "added":  "2026-12-03T16:54:51Z",
+    "attempts":  [
+                     {
+                         "worker":  "nowphil0529",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-03T16:55:19Z",
+                         "ended":  "2026-12-03T16:55:41Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
+                     }
+                 ]
+}
