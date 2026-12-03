@@ -1,0 +1,16 @@
+{
+    "id":  "t_timeout",
+    "priority":  6,
+    "script":  "templates/test/sleep_job.ps1",
+    "params":  {
+                   "seconds":  200,
+                   "fail":  false,
+                   "value":  1
+               },
+    "needs":  {
+                  "ansys":  false,
+                  "timeout_minutes":  1
+              },
+    "max_retries":  0,
+    "added":  "2026-12-03T16:54:51Z"
+}
