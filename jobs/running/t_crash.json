@@ -19,11 +19,21 @@
                ],
     "max_retries":  2,
     "added":  "2026-12-03T17:00:35Z",
+    "attempts":  [
+                     {
+                         "worker":  "nowphil0529",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-03T17:00:43Z",
+                         "ended":  "2026-12-03T17:02:03Z",
+                         "result":  "abandoned",
+                         "error":  "no heartbeat for 1 min"
+                     }
+                 ],
     "claim":  {
-                  "worker":  "nowphil0529",
+                  "worker":  "nowphil0529-t2",
                   "ansys":  "2026 R1",
-                  "token":  "a5fe73bd89ed",
-                  "started":  "2026-12-03T17:00:43Z",
-                  "heartbeat":  "2026-12-03T17:00:43Z"
+                  "token":  "f519921ea20e",
+                  "started":  "2026-12-03T17:02:03Z",
+                  "heartbeat":  "2026-12-03T17:02:03Z"
               }
 }
