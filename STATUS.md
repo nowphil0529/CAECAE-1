@@ -1,10 +1,10 @@
 # Queue status
 
-Updated 2026-12-04 02:05 by nowphil0529-t2 (times are local).
+Updated 2026-12-04 05:21 by nowphil0529 (times are local). Pilot test records removed.
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 1 | 0 | 7 | 0 | 2 |
+| 0 | 0 | 0 | 0 | 0 |
 
 ## Running
 
@@ -15,10 +15,4 @@ Updated 2026-12-04 02:05 by nowphil0529-t2 (times are local).
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
-| nowphil0529-t2 | 2026 R1 | stopped |  | 12-04 02:05 |
-| nowphil0529 | 2026 R1 | running | t_crash | 12-04 02:00 |
-
-## Failed (needs a person)
-
-- t_fail: script exit code 1
-- t_timeout: timeout after 1 min
+| nowphil0529 | 2026 R1 | stopped |  | 12-04 02:00 |
