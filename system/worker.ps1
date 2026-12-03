@@ -298,7 +298,7 @@ function Invoke-Job($Job) {
             }
         }
         if (-not $proc.HasExited) { & taskkill /T /F /PID $proc.Id 2>&1 | Out-Null }
-        Stop-AnsysProcesses
+        Stop-AnsysProcesses -Since $t0
         if ($lost) { Write-Log "  $id was requeued by another worker (no heartbeat seen); dropping this run"; return 'lost' }
         if ($stopped) {
             Write-Log "  STOP: $id goes back to the queue"

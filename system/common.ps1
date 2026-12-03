@@ -129,8 +129,11 @@ function Get-AnsysProcesses {
     @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $script:AnsysProcPattern })
 }
 
-function Stop-AnsysProcesses {
+# Only processes started at or after $Since (the job start): never touch an ANSYS session the owner opened.
+function Stop-AnsysProcesses([datetime]$Since = [datetime]::MinValue) {
     foreach ($p in Get-AnsysProcesses) {
+        $st = $null; try { $st = $p.StartTime } catch { }
+        if ($null -ne $st -and $st -lt $Since) { continue }
         Write-Log "  stopping leftover $($p.Name) ($($p.Id))"
         & taskkill /T /F /PID $p.Id 2>&1 | Out-Null
     }
