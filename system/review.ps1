@@ -4,7 +4,8 @@
 #   review.ps1 -ApproveAll          every review job -> done
 #   review.ps1 -Requeue id          failed (or review) -> queue, attempts kept, failure count reset
 #   review.ps1 -Unpause group       resume a group paused after two failures in a row
-param([string[]]$Approve = @(), [switch]$ApproveAll, [string[]]$Requeue = @(), [string[]]$Unpause = @())
+#   review.ps1 -Cancel id           delete a job from queue or failed (results already committed stay)
+param([string[]]$Approve = @(), [switch]$ApproveAll, [string[]]$Requeue = @(), [string[]]$Unpause = @(), [string[]]$Cancel = @())
 . "$PSScriptRoot\common.ps1"
 if (-not (Assert-Git)) { Write-Host 'git not found'; exit 1 }
 $env:GCM_INTERACTIVE = 'auto'
@@ -12,7 +13,7 @@ $P = Get-WorkerPaths
 $script:LogFile = Join-Path $P.Logs 'review.log'
 $me = (Read-JsonFile $P.Config).name
 
-if (-not ($Approve.Count -or $ApproveAll -or $Requeue.Count -or $Unpause.Count)) {
+if (-not ($Approve.Count -or $ApproveAll -or $Requeue.Count -or $Unpause.Count -or $Cancel.Count)) {
     Invoke-Git $P.Queue @('pull', '-q', 'origin', $script:QueueBranch) | Out-Null
     foreach ($s in 'review', 'failed') {
         Write-Host "== $s" -ForegroundColor Cyan
@@ -43,6 +44,11 @@ Invoke-QueueTransaction {
         $att = @(Get-Prop $j 'attempts' @()) | ForEach-Object { if ($_.result -in @('failed', 'timeout', 'abandoned')) { $_.result = "$($_.result) (reset)" }; $_ }
         Set-Prop $j 'attempts' @($att)
         Write-JsonFile (Join-Path $P.Queue "jobs\queue\$id.json") $j; Remove-Item $src; $done += "requeue $id"
+    }
+    foreach ($id in $Cancel) {
+        $src = @('queue', 'failed') | ForEach-Object { Join-Path $P.Queue "jobs\$_\$id.json" } | Where-Object { Test-Path $_ } | Select-Object -First 1
+        if (-not $src) { Write-Host "  $id not in queue/failed (a running job cannot be cancelled here)"; continue }
+        Remove-Item $src; $done += "cancel $id"
     }
     foreach ($g in $Unpause) {
         $f = Join-Path $P.Queue "jobs\groups\$g.json"
