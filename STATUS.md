@@ -4,19 +4,20 @@ Updated 2026-12-04 02:00 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 1 | 0 | 6 | 0 | 2 |
+| 0 | 1 | 6 | 0 | 2 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
+| t_crash | nowphil0529 | 2026 R1 | 12-04 02:00 | 12-04 02:00 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | nowphil0529-t2 | 2026 R1 | stopped |  | 12-04 01:59 |
-| nowphil0529 | 2026 R1 | idle |  | 12-04 02:00 |
+| nowphil0529 | 2026 R1 | running | t_crash | 12-04 02:00 |
 
 ## Failed (needs a person)
 
