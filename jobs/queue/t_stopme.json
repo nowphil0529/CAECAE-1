@@ -1,0 +1,26 @@
+{
+    "id":  "t_stopme",
+    "priority":  1,
+    "script":  "templates/test/sleep_job.ps1",
+    "params":  {
+                   "seconds":  120,
+                   "fail":  false,
+                   "value":  1
+               },
+    "needs":  {
+                  "ansys":  false,
+                  "timeout_minutes":  5
+              },
+    "max_retries":  1,
+    "added":  "2026-12-03T17:04:59Z",
+    "attempts":  [
+                     {
+                         "worker":  "nowphil0529-t2",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-03T17:05:07Z",
+                         "ended":  "2026-12-03T17:05:41Z",
+                         "result":  "stopped",
+                         "error":  "stopped by the laptop owner"
+                     }
+                 ]
+}
