@@ -1,0 +1,22 @@
+{
+    "id":  "t_crash",
+    "priority":  1,
+    "script":  "templates/test/sleep_job.ps1",
+    "params":  {
+                   "seconds":  90,
+                   "fail":  false,
+                   "value":  5
+               },
+    "needs":  {
+                  "ansys":  false,
+                  "timeout_minutes":  5
+              },
+    "checks":  [
+                   {
+                       "key":  "value",
+                       "equals":  5
+                   }
+               ],
+    "max_retries":  2,
+    "added":  "2026-12-03T17:00:35Z"
+}
