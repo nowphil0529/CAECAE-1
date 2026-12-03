@@ -1,0 +1,51 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 09, step P1: runs sc_sector_geometry.py inside SpaceClaim opened FROM
+# Workbench. (On this laptop SpaceClaim.exe started on its own fails with "Cannot find license file",
+# feature a_spaceclaim_dirmod; started from Workbench it gets the student license.)
+# Fin thickness list: environment variable EXP09_TLIST, e.g. "2,1,3" (default "2", H30 N24).
+# P7: EXP09_DESIGNS = "H,t,N;..." for any of the 27 designs (run_p7.ps1 sets it).
+# Run:  RunWB2.exe -B -R wb_geometry_exp09.wbjn
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+BASE = ROOT + u"\\Experiment_09_Workbench_Cyclic"
+LOGFILE = BASE + u"\\logs\\wb_geometry_log.txt"
+TLIST = (System.Environment.GetEnvironmentVariable("EXP09_TLIST") or "2").split(",")
+# P7: EXP09_DESIGNS = "H,t,N;H,t,N;..." (overrides EXP09_TLIST); designs whose STEP file exists are skipped
+DESIGNS = [d.strip() for d in (System.Environment.GetEnvironmentVariable("EXP09_DESIGNS") or "").split(";")
+           if d.strip()]
+if not DESIGNS:
+    DESIGNS = [u"30,%s,24" % t.strip() for t in TLIST]
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+try:
+    log(u"start %s" % System.DateTime.Now)
+    system1 = GetTemplate(TemplateName="Geometry").CreateSystem()
+    geometry1 = system1.GetContainer(ComponentName="Geometry")
+    geometry1.Edit(IsSpaceClaimGeometry=True, Interactive=False)
+    log(u"spaceclaim opened")
+    for d in DESIGNS:
+        h, t, n = d.split(",")
+        stp = BASE + (u"\\geometry\\sector_tube_N%s.stp" % n if float(h) <= 0 else
+                      u"\\geometry\\sector_H%s_t%s_N%s.stp" % (h, t, n))
+        if System.IO.File.Exists(stp):
+            log(u"exists, skipped: %s" % stp)
+            continue
+        # SpaceClaim runs in its own process: pass H, t, N through a file, not the environment
+        System.IO.File.WriteAllText(BASE + u"\\logs\\sc_params.txt", d)
+        geometry1.RunScript(ScriptFile=BASE + u"\\scripts\\sc_sector_geometry.py", GeometryContainer="Geometry",
+                            useAsMacro="true")
+        log(u"script run for H,t,N = %s, stp exists: %s" % (d, System.IO.File.Exists(stp)))
+    geometry1.Exit()
+    System.IO.File.Delete(BASE + u"\\logs\\sc_params.txt")
+    log(u"end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

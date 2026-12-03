@@ -1,0 +1,69 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for Experiment 09 P8: static thermal stress of one cyclic sector (Static Structural).
+# Environment variables:
+#   EXP09_TAG     H30_t2_N24 (default, P8-1) / tube_N24 (P8-2, geometry from sc_sector_geometry.py with H = 0)
+#   EXP09_LEVELS  comma list of mesh levels (default "coarse,fine,base"; the last one stays in the project)
+#   EXP09_IMAGES  1 = export report images (default 1)
+# Run:  RunWB2.exe -I -X -R wb_static_exp09.wbjn   (with TEMP/TMP on an ASCII path, run_p8.ps1)
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or System.IO.Path.Combine(
+    System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop), u"fin-housing-cae")
+BASE = ROOT + u"\\Experiment_09_Workbench_Cyclic"
+TAG = System.Environment.GetEnvironmentVariable("EXP09_TAG") or "H30_t2_N24"
+LEVELS = (System.Environment.GetEnvironmentVariable("EXP09_LEVELS") or "coarse,fine,base").split(",")
+IMAGES = (System.Environment.GetEnvironmentVariable("EXP09_IMAGES") or "1") == "1"
+PROJDIR = BASE + u"\\wb_project\\p8"
+LOGFILE = BASE + u"\\logs\\wb_static_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+def q(s):
+    return s.replace(u"\\", u"\\\\")
+
+
+try:
+    log(u"start %s  tag %s  levels %s  images %s" % (System.DateTime.Now, TAG, LEVELS, IMAGES))
+    system1 = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+    system1.DisplayText = "Exp09 P8 thermal stress %s" % TAG
+
+    ed = system1.GetContainer(ComponentName="Engineering Data")
+    matl = ed.CreateMaterial(Name="Al6061_T6")
+    p = matl.CreateProperty(Name="Density", Qualifiers={"Definition": "", "Behavior": ""})
+    p.SetData(Variables=["Density"], Values=[["2700 [kg m^-3]"]])
+    p = matl.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                            Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    p.SetData(Variables=["Young's Modulus"], Values=[["6.89E+10 [Pa]"]])
+    p.SetData(Variables=["Poisson's Ratio"], Values=[["0.33"]])
+    p = matl.CreateProperty(Name="Coefficient of Thermal Expansion", Definition="Secant", Behavior="Isotropic",
+                            Qualifiers={"Definition": "Secant", "Behavior": "Isotropic"})
+    p.SetData(SheetName="Coefficient of Thermal Expansion",
+              SheetQualifiers={"Definition": "Secant", "Behavior": "Isotropic"},
+              Variables=["Coefficient of Thermal Expansion"], Values=[["2.36E-05 [C^-1]"]])
+    log(u"material created (E, nu, rho, alpha secant)")
+
+    geometry1 = system1.GetContainer(ComponentName="Geometry")
+    geometry1.SetFile(FilePath=BASE + u"\\geometry\\sector_" + TAG + u".stp")
+    System.IO.Directory.CreateDirectory(PROJDIR)
+    Save(FilePath=PROJDIR + u"\\exp09_static_" + TAG + u".wbpj", Overwrite=True)
+
+    system1.GetComponent(Name="Model").Refresh()
+    model1 = system1.GetContainer(ComponentName="Model")
+    model1.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(BASE + u"\\scripts\\mech_static_exp09.py", System.Text.Encoding.UTF8)
+    head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nTAG = u"%s"\nLEVELS = %s\nDO_IMAGES = %s\n'
+            % (q(BASE + u"\\results"), q(BASE + u"\\images"), TAG,
+               u"[" + u",".join([u'"%s"' % l.strip() for l in LEVELS]) + u"]", u"True" if IMAGES else u"False"))
+    model1.SendCommand(Language="Python", Command=head + script)
+    log(u"mechanical script finished")
+    Save(Overwrite=True)
+    log(u"project saved, end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

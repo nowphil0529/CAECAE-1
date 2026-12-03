@@ -1,0 +1,43 @@
+# encoding: utf-8
+# Release 26.1
+# Experiment 10, laptop B: runs B_sc_sector_fillet.py inside SpaceClaim opened from Workbench (the student
+# licence works only that way on this laptop, as in Experiment 09). Copied from Experiment 09
+# wb_geometry_exp09.wbjn. Designs: environment variable EXP10_DESIGNS = "H,t,N,R;..." (default "30,2,24,1").
+# Run:  RunWB2.exe -B -R B_wb_geometry.wbjn
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or u"C:\\cfdwork\\fin-housing-cae"
+BASE = ROOT + u"\\Experiment_10_Stress_Concentration"
+LOGFILE = BASE + u"\\logs\\B_wb_geometry_log.txt"
+DESIGNS = [d.strip() for d in (System.Environment.GetEnvironmentVariable("EXP10_DESIGNS") or "30,2,24,1").split(";")
+           if d.strip()]
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+try:
+    log(u"start %s" % System.DateTime.Now)
+    System.IO.Directory.CreateDirectory(BASE + u"\\geometry")
+    system1 = GetTemplate(TemplateName="Geometry").CreateSystem()
+    geometry1 = system1.GetContainer(ComponentName="Geometry")
+    geometry1.Edit(IsSpaceClaimGeometry=True, Interactive=False)
+    log(u"spaceclaim opened")
+    for d in DESIGNS:
+        h, t, n, r = d.split(",")
+        stp = BASE + u"\\geometry\\sector_H%s_t%s_N%s_R%s.stp" % (h, t, n, r)
+        if System.IO.File.Exists(stp):
+            log(u"exists, skipped: %s" % stp)
+            continue
+        System.IO.File.WriteAllText(BASE + u"\\logs\\B_sc_params.txt", d)
+        geometry1.RunScript(ScriptFile=BASE + u"\\scripts\\B_sc_sector_fillet.py", GeometryContainer="Geometry",
+                            useAsMacro="true")
+        log(u"script run for H,t,N,R = %s, stp exists: %s" % (d, System.IO.File.Exists(stp)))
+    geometry1.Exit()
+    System.IO.File.Delete(BASE + u"\\logs\\B_sc_params.txt")
+    log(u"end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

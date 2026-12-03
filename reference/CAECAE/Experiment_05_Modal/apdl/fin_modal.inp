@@ -1,0 +1,82 @@
+! =====================================================================
+! Experiment 05 step 1 - single Al6061-T6 fin, modal analysis (verification)
+! ANSYS Mechanical APDL 2026 R1 (Student), batch mode
+!
+! Units : SI (m, kg, s, Pa, Hz)
+! Geometry: rectangular plate = one housing fin with a rigid root
+!   x : fin height (root x = 0 -> tip x = FH)
+!   y : fin thickness 0 .. FT
+!   z : fin length along the motor axis 0 .. FL
+! Boundary condition: root face (x = 0) fully fixed, all other faces free
+!   -> cantilever plate, compared with beam / plate-strip theory
+!
+! Parameters defined BEFORE this file is read (driver.inp):
+!   FH, FT       fin height and thickness [m]
+!   NDT, NDH, NDL  elements through thickness / along height / along length
+! =====================================================================
+/PREP7
+/UNITS,SI
+/TITLE,Exp05 - single fin cantilever plate - modal
+
+FL    = 0.100        ! fin length (motor axial direction) [m]
+EMOD  = 68.9E9       ! Young's modulus [Pa]
+NUPR  = 0.33         ! Poisson's ratio
+DENS  = 2700         ! density [kg/m^3]
+NMODE = 6
+TOL   = 1.0E-7
+
+ET,1,SOLID186        ! 20-node hexahedral solid
+MP,EX,1,EMOD
+MP,PRXY,1,NUPR
+MP,DENS,1,DENS
+
+BLOCK,0,FH,0,FT,0,FL
+LSEL,S,LOC,X,FH/2-TOL,FH/2+TOL
+LESIZE,ALL,,,NDH
+LSEL,S,LOC,Y,FT/2-TOL,FT/2+TOL
+LESIZE,ALL,,,NDT
+LSEL,S,LOC,Z,FL/2-TOL,FL/2+TOL
+LESIZE,ALL,,,NDL
+LSEL,ALL
+MSHAPE,0,3D
+MSHKEY,1
+VMESH,ALL
+*GET,NNODE,NODE,0,COUNT
+*GET,NELEM,ELEM,0,COUNT
+
+NSEL,S,LOC,X,-TOL,TOL
+D,ALL,ALL,0
+NSEL,ALL
+FINISH
+
+/SOLU
+ANTYPE,MODAL
+MODOPT,LANB,NMODE
+MXPAND,NMODE
+SOLVE
+FINISH
+
+/POST1
+*DIM,FREQ,ARRAY,NMODE
+*DO,I,1,NMODE
+  *GET,FREQ(I),MODE,I,FREQ
+*ENDDO
+*CFOPEN,frequencies,csv
+*VWRITE,NNODE,NELEM
+('# n_nodes,n_elements = ',F10.0,',',F10.0)
+*VWRITE
+('mode,freq_Hz')
+*VWRITE,SEQU,FREQ(1)
+(F4.0,',',F16.6)
+*CFCLOS
+
+/SHOW,PNG,,0
+PNGR,COMP,1,-1
+/GFILE,1200
+/VIEW,1,1,1,1
+SET,1,1
+PLNSOL,U,SUM         ! -> mode 1 shape
+SET,1,2
+PLNSOL,U,SUM         ! -> mode 2 shape
+/SHOW,CLOSE
+FINISH

@@ -1,0 +1,95 @@
+# encoding: utf-8
+# Release 26.1
+# Experiment 10, laptop B: static thermal stress of the fillet sector. One Static Structural system per support
+# case; systems 2.. share Engineering Data, Geometry and Model (one mesh) with system 1.
+# Copied from Experiment 09 wb_static_exp09.wbjn (material unchanged).
+# Environment variables:
+#   EXP10_TAG     H30_t2_N24_R1 (geometry\sector_<TAG>.stp from B_sc_sector_fillet.py)
+#   EXP10_R       fillet radius in mm (1)
+#   EXP10_LEVELS  "R2,R4,R8" (fillet face element size R/2, R/4, R/8)
+#   EXP10_CASES   "fixed,relaxed" or "one_end"
+#   EXP10_RUN     run label (log / project names)
+#   EXP10_IMAGES  1 = export images
+# Run:  RunWB2.exe -I -X -R B_wb_static.wbjn   (B_run.ps1)
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+ROOT = System.Environment.GetEnvironmentVariable("FIN_CAE_ROOT") or u"C:\\cfdwork\\fin-housing-cae"
+BASE = ROOT + u"\\Experiment_10_Stress_Concentration"
+TAG = System.Environment.GetEnvironmentVariable("EXP10_TAG") or "H30_t2_N24_R1"
+R_MM = System.Environment.GetEnvironmentVariable("EXP10_R") or "1"
+LEVELS = (System.Environment.GetEnvironmentVariable("EXP10_LEVELS") or "R2,R4,R8").split(",")
+CASES = (System.Environment.GetEnvironmentVariable("EXP10_CASES") or "fixed,relaxed").split(",")
+RUN = System.Environment.GetEnvironmentVariable("EXP10_RUN") or "run"
+IMAGES = (System.Environment.GetEnvironmentVariable("EXP10_IMAGES") or "1") == "1"
+PROJDIR = BASE + u"\\wb_project\\B"
+LOGFILE = BASE + u"\\logs\\B_wb_static_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+def q(s):
+    return s.replace(u"\\", u"\\\\")
+
+
+try:
+    log(u"start %s  run %s  tag %s  R %s  levels %s  cases %s" % (System.DateTime.Now, RUN, TAG, R_MM, LEVELS, CASES))
+    template = GetTemplate(TemplateName="Static Structural", Solver="ANSYS")
+    system1 = template.CreateSystem()
+    system1.DisplayText = "Exp10 B %s" % CASES[0]
+
+    ed = system1.GetContainer(ComponentName="Engineering Data")
+    matl = ed.CreateMaterial(Name="Al6061_T6")
+    p = matl.CreateProperty(Name="Density", Qualifiers={"Definition": "", "Behavior": ""})
+    p.SetData(Variables=["Density"], Values=[["2700 [kg m^-3]"]])
+    p = matl.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                            Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    p.SetData(Variables=["Young's Modulus"], Values=[["6.89E+10 [Pa]"]])
+    p.SetData(Variables=["Poisson's Ratio"], Values=[["0.33"]])
+    p = matl.CreateProperty(Name="Coefficient of Thermal Expansion", Definition="Secant", Behavior="Isotropic",
+                            Qualifiers={"Definition": "Secant", "Behavior": "Isotropic"})
+    p.SetData(SheetName="Coefficient of Thermal Expansion",
+              SheetQualifiers={"Definition": "Secant", "Behavior": "Isotropic"},
+              Variables=["Coefficient of Thermal Expansion"], Values=[["2.36E-05 [C^-1]"]])
+    log(u"material created (E, nu, rho, alpha secant)")
+
+    geometry1 = system1.GetContainer(ComponentName="Geometry")
+    geometry1.SetFile(FilePath=BASE + u"\\geometry\\sector_" + TAG + u".stp")
+
+    prev = system1
+    for case in CASES[1:]:
+        s = template.CreateSystem(ComponentsToShare=[system1.GetComponent(Name="Engineering Data"),
+                                                     system1.GetComponent(Name="Geometry"),
+                                                     system1.GetComponent(Name="Model")],
+                                  Position="Right", RelativeTo=prev)
+        s.DisplayText = "Exp10 B %s" % case
+        prev = s
+    log(u"systems: %d (shared model)" % len(CASES))
+
+    System.IO.Directory.CreateDirectory(PROJDIR)
+    Save(FilePath=PROJDIR + u"\\exp10_B_" + RUN + u".wbpj", Overwrite=True)
+    system1.GetComponent(Name="Model").Refresh()
+    model1 = system1.GetContainer(ComponentName="Model")
+    model1.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(BASE + u"\\scripts\\B_mech_static.py", System.Text.Encoding.UTF8)
+    head = (u'OUTDIR = u"%s"\nIMGDIR = u"%s"\nTAG = u"%s"\nR_MM = %s\nLEVELS = %s\nCASES = %s\nDO_IMAGES = %s\n'
+            u'RUN = u"%s"\nDUMP_ONLY = %s\nMESH_ONLY = %s\nAXIAL_DIV = %s\nWALL_DIV = %s\nTHICK_DIV = %s\n'
+            % (q(BASE + u"\\results"), q(BASE + u"\\images"), TAG, float(R_MM),
+               u"[" + u",".join([u'"%s"' % l.strip() for l in LEVELS]) + u"]",
+               u"[" + u",".join([u'"%s"' % c.strip() for c in CASES]) + u"]",
+               u"True" if IMAGES else u"False", RUN,
+               u"True" if System.Environment.GetEnvironmentVariable("EXP10_DUMP") == "1" else u"False",
+               u"True" if System.Environment.GetEnvironmentVariable("EXP10_MESH_ONLY") == "1" else u"False",
+               System.Environment.GetEnvironmentVariable("EXP10_AXIAL") or u"40",
+               System.Environment.GetEnvironmentVariable("EXP10_WALL") or u"2",
+               System.Environment.GetEnvironmentVariable("EXP10_THICK") or u"2"))
+    model1.SendCommand(Language="Python", Command=head + script)
+    log(u"mechanical script finished")
+    Save(Overwrite=True)
+    log(u"project saved, end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())
