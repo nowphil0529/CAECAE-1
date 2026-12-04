@@ -1,25 +1,24 @@
 # Queue status
 
-Updated 2026-12-05 03:26 by yuun28848-hub (times are local).
+Updated 2026-12-05 03:31 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 0 | 2 | 0 | 26 | 4 |
+| 0 | 1 | 1 | 26 | 4 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| F02c_H10_t0.3_N43_nofillet | nowphil0529-2 | 2026 R1 | 12-05 02:40 | 12-05 03:21 |
-| F02f_H10_t0.3_N43_fillet | seongbina02-jpg | 2026 R1 | 12-05 03:08 | 12-05 03:24 |
+| F02f_H10_t0.3_N43_fillet | seongbina02-jpg | 2026 R1 | 12-05 03:08 | 12-05 03:29 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
-| nowphil0529-2 | 2026 R1 | running | F02c_H10_t0.3_N43_nofillet | 12-05 03:21 |
+| nowphil0529-2 | 2026 R1 | idle |  | 12-05 03:31 |
 | nowphil0529 | 2026 R1 | idle |  | 12-05 03:20 |
-| seongbina02-jpg | 2026 R1 | running | F02f_H10_t0.3_N43_fillet | 12-05 03:24 |
+| seongbina02-jpg | 2026 R1 | running | F02f_H10_t0.3_N43_fillet | 12-05 03:29 |
 | yuun28848-hub | 2025 R2 | idle |  | 12-05 03:26 |
 
 ## Failed (needs a person)
