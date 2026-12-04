@@ -53,5 +53,12 @@
                          "result":  "stopped",
                          "error":  "stopped by the laptop owner"
                      }
-                 ]
+                 ],
+    "claim":  {
+                  "worker":  "yuun28848-hub",
+                  "ansys":  "2025 R2",
+                  "token":  "0b4bdee47d9a",
+                  "started":  "2026-12-04T14:44:14Z",
+                  "heartbeat":  "2026-12-04T14:44:14Z"
+              }
 }
