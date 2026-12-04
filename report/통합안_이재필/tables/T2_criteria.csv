@@ -1,0 +1,6 @@
+category,item,value,derivation,assumed
+Thermal,Max. housing temperature,<= 100 C,manufacturer stator limit +100 C,limit from datasheet; no margin (to be discussed)
+Vibration,Lowest fin mode,>= 1662 Hz,20 poles (10 pole pairs) -> f_e = 639 Hz; 2f_e = 1278 Hz; x1.3,2f_e as main excitation and 1.3 margin ASSUMED
+Vibration,Body modes,not judged,stator inside the housing,team decision
+Geometry,Fin gap,>= 3.3 mm,2 x boundary layer 1.65 mm,-
+Objective,Mass,minimum fin mass among designs passing both,payload trade-off,-

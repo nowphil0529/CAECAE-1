@@ -1,0 +1,11 @@
+step,formula,value,unit,basis_or_assumption,source
+Take-off weight,-,25 (incl. fins),kgf,team decision,plan 1.1
+Thrust per motor,T = W/k (k=4),61.3,N,hover force balance,plan 1.1
+Rotational speed,T = C_T rho n^2 D^4,3835,rpm,22x7.4 in prop; C_T = 0.13 ASSUMED,plan 1.1
+Torque / current,Q = K_t I,2.24 / 69,Nm / A,kV 279 rpm/V,plan 1.1
+Heat loss Q,Drela: I^2 R + I0 V,217,W,winding resistance at 100 C; same for all designs; R and I0 values not recorded in repo [check],plan 1.1
+Inner-surface heat flux,Q / (pi d_i L_i),24163,W/m2,d_i 49.5 mm; L_i 57.75 mm,plan 2.2
+Air speed,v_i = sqrt(T/(2 rho A)),10 (calc. 10.3),m/s,manufacturer test condition,plan 1.1
+Reynolds number,Re = V L / nu,33600-38700,-,laminar (< 5e5),plan 7.6
+Convection coefficient h,Nu = 0.664 Re^0.5 Pr^(1/3),49,W/m2K,film 50 C; laminar = conservative,plan 7.7
+Ambient,-,25,C,manufacturer test condition,plan 1.1

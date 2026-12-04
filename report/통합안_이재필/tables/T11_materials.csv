@@ -1,0 +1,10 @@
+material,property,value,unit,source
+Al 6061-T6,k,167,W/(m K),plan 1.2
+Al 6061-T6,E,68.9,GPa,plan 1.2
+Al 6061-T6,nu,0.33,-,plan 1.2
+Al 6061-T6,rho,2700,kg/m3,plan 1.2
+Al 6061-T6,alpha (secant),23.6e-6,1/K,plan 1.2
+Al 6061-T6,yield strength,276,MPa,plan 1.2
+Air (film 50 C),nu,1.798e-5,m2/s,plan 7.7 [check table page]
+Air (film 50 C),k,0.0274,W/(m K),plan 7.7 [check table page]
+Air (film 50 C),Pr,0.723,-,plan 7.7 [check table page]
