@@ -19,6 +19,6 @@ Updated 2026-12-05 00:03 by nowphil0529 (times are local).
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | nowphil0529-2 | 2026 R1 | running | D17_H35_t3.9_N13_all | 12-04 23:58 |
-| nowphil0529 | 2026 R1 | idle |  | 12-05 00:03 |
+| nowphil0529 | 2026 R1 | stopped |  | 12-05 00:03 |
 | seongbina02-jpg | 2026 R1 | running | D08_H20_t1.3_N22_all | 12-05 00:02 |
 | yuun28848-hub | 2025 R2 | running | D14_H30_t2.9_N15_all | 12-04 23:59 |
