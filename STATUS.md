@@ -1,6 +1,6 @@
 # Queue status
 
-Updated 2026-12-05 02:02 by seongbina02-jpg (times are local).
+Updated 2026-12-05 02:04 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ Updated 2026-12-05 02:02 by seongbina02-jpg (times are local).
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
-| nowphil0529-2 | 2026 R1 | stopped |  | 12-05 00:56 |
+| nowphil0529-2 | 2026 R1 | idle |  | 12-05 02:04 |
 | nowphil0529 | 2026 R1 | stopped |  | 12-05 01:26 |
 | seongbina02-jpg | 2026 R1 | running | D10b_H25_t1.7_N17_modalfix | 12-05 02:02 |
 | yuun28848-hub | 2025 R2 | running | D14_H30_t2.9_N15_all | 12-05 02:00 |
