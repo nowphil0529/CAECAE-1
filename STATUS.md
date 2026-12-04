@@ -4,7 +4,7 @@ Updated 2026-12-05 03:08 by seongbina02-jpg (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 1 | 2 | 0 | 26 | 3 |
+| 0 | 3 | 0 | 26 | 3 |
 
 ## Running
 
@@ -12,6 +12,7 @@ Updated 2026-12-05 03:08 by seongbina02-jpg (times are local).
 |---|---|---|---|---|
 | D14_H30_t2.9_N15_all | yuun28848-hub | 2025 R2 | 12-05 01:35 | 12-05 03:06 |
 | F02c_H10_t0.3_N43_nofillet | nowphil0529-2 | 2026 R1 | 12-05 02:40 | 12-05 03:05 |
+| F02f_H10_t0.3_N43_fillet | seongbina02-jpg | 2026 R1 | 12-05 03:08 | 12-05 03:08 |
 
 ## Workers
 
@@ -19,7 +20,7 @@ Updated 2026-12-05 03:08 by seongbina02-jpg (times are local).
 |---|---|---|---|---|
 | nowphil0529-2 | 2026 R1 | running | F02c_H10_t0.3_N43_nofillet | 12-05 03:05 |
 | nowphil0529 | 2026 R1 | idle |  | 12-05 03:04 |
-| seongbina02-jpg | 2026 R1 | idle |  | 12-05 03:08 |
+| seongbina02-jpg | 2026 R1 | running | F02f_H10_t0.3_N43_fillet | 12-05 03:08 |
 | yuun28848-hub | 2025 R2 | running | D14_H30_t2.9_N15_all | 12-05 03:06 |
 
 ## Failed (needs a person)
