@@ -1,0 +1,8 @@
+2026-12-04 20:58:19  job D18_H40_t3.4_N11_all: H 40 t 3.4 N0 11, mesh 1.25 mm / fin thickness divisions 2, ANSYS 2026 R1
+job D18_H40_t3.4_N11_all: H 40 t 3.4 N0 11, mesh 1.25 mm / fin thickness divisions 2, ANSYS 2026 R1
+2026-12-04 20:58:19    thermal N11 ...
+  thermal N11 ...
+2026-12-04 21:01:10  FAILED: thermal N11 failed: Exception: no mesh within 64000 nodes: 1.25 mm / 3 cells: NotSolved, 9825 nodes; 1.25 mm / 2 cells: NotSolved, 8379 nodes; 1.5625 mm / 2 cells: NotSolved, 4719 nodes; 2 mm / 2 cells: NotSolved, 3056 nodes; 2.5 mm / 2 cells: NotSolved, 2067 nodes (logs\thermal_N11_*.txt)
+FAILED: thermal N11 failed: Exception: no mesh within 64000 nodes: 1.25 mm / 3 cells: NotSolved, 9825 nodes; 1.25 mm / 2 cells: NotSolved, 8379 nodes; 1.5625 mm / 2 cells: NotSolved, 4719 nodes; 2 mm / 2 cells: NotSolved, 3056 nodes; 2.5 mm / 2 cells: NotSolved, 2067 nodes (logs\thermal_N11_*.txt)
+2026-12-04 21:01:10  end: status Failed, N_min 
+end: status Failed, N_min 
