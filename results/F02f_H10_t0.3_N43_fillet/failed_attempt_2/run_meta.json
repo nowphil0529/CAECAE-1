@@ -1,0 +1,27 @@
+{
+    "job":  "F02f_H10_t0.3_N43_fillet",
+    "worker":  "seongbina02-jpg",
+    "github":  "seongbina02-jpg",
+    "computer":  "LAPTOP-HOQ2L9QL",
+    "ansys":  "2026 R1",
+    "main_commit":  "aa63602",
+    "started":  "2026-12-04T18:08:58Z",
+    "ended":  "2026-12-04T18:55:28Z",
+    "minutes":  46.41,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "f_id":  "F02",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "",
+                   "note":  "F02 필렛 비교 (계획 2.3): R = 0 기준 + R = 0.15 mm(0.5t), 0.3 mm(t), 필렛 원호 분할 2/4/8/16. 열응력만 (예응력 모달은 F02b 필렛 없음)"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F02f_H10_t0.3_N43_fillet"
+}
