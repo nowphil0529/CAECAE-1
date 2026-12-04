@@ -1,0 +1,34 @@
+{
+    "status":  "Done",
+    "d_id":  "D16",
+    "H_mm":  35,
+    "t_mm":  3.2,
+    "N0":  13,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  11,
+                  12,
+                  13,
+                  15
+              ],
+    "N_min":  12,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  99.909233093261719,
+    "f_fin_min_Hz":  1797.722837,
+    "f_fin_min_HI":  6,
+    "modal_pass":  true,
+    "modes_per_HI":  24,
+    "fin_mass_g":  219.63977042399998,
+    "housing_mass_g":  307.66603322519995,
+    "nodes_max":  34312,
+    "energy_balance_max_abs_pct":  0.0004197618653667412,
+    "mesh_used":  [
+                      "1.25 mm / 3 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "모달 유효 질량: solver printed participation factors for HI [0, 4] only (no HI 1)",
+                  "N별 메시: 열 N11: 1.25 mm / 3칸 (33195 절점); 열 N12: 1.25 mm / 3칸 (31998 절점); 열 N13: 1.25 mm / 3칸 (34312 절점); 열 N15: 1.25 mm / 3칸 (30195 절점); 모달 N12: 1.25 mm / 3칸 (31998 절점)"
+              ]
+}
