@@ -1,0 +1,49 @@
+{
+    "id":  "D14c_H30_t2.9_N14_tet",
+    "group":  "D14c",
+    "priority":  1,
+    "script":  "scripts/D_design/run_d_job.ps1",
+    "params":  {
+                   "d_id":  "D14",
+                   "H":  30,
+                   "t":  2.9,
+                   "N0":  15,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "modal mesh: patch-conforming tetrahedra only (modal_methods Tet): MultiZone hung in GenerateMesh on 1.25 mm / 2 cells (D14b, D14 local)",
+                   "provisional":  false,
+                   "fixed_N":  14,
+                   "fixed_N_note":  "D14 재실행: N14 고정 (열해석 N13 탈락 103.49 °C, N14 통과 99.01 °C: yuun 2025 R2 첫 시도와 nowphil0529 2026 R1 로컬 실행에서 같음). 모달 N14 메시가 순환대칭 면 맞춤에서 NotSolved(1.25 mm / 3칸)라 D14b(D10b와 같은 메시 후보)에서 두 번째 후보 MultiZone 1.25 mm / 2칸 메시 생성이 멈춰(응답·CPU 없음, 두 노트북에서 같음) 사면체 메시만으로 다시 돌림 (D10b 마지막 단계와 같은 방법).",
+                   "modal_methods":  "Tet"
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  60,
+                  "timeout_minutes":  120
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "max":  64000
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1
+                   }
+               ],
+    "max_retries":  1,
+    "added":  "2026-12-04T17:43:09Z"
+}
