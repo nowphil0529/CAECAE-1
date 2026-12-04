@@ -49,7 +49,7 @@
                          "ansys":  "2026 R1",
                          "started":  "2026-12-04T11:58:16Z",
                          "ended":  "2026-12-04T12:01:23Z",
-                         "result":  "failed",
+                         "result":  "failed (reset)",
                          "error":  "script exit code 1"
                      },
                      {
@@ -57,7 +57,7 @@
                          "ansys":  "2026 R1",
                          "started":  "2026-12-04T12:01:27Z",
                          "ended":  "2026-12-04T12:04:49Z",
-                         "result":  "failed",
+                         "result":  "failed (reset)",
                          "error":  "script exit code 1"
                      }
                  ]
