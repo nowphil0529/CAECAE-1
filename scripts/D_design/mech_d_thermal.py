@@ -145,14 +145,17 @@ try:
     meth = mesh.AddAutomaticMethod()
     meth.Location = sel([g.Id for g in geos])
     meth.Method = MethodType.MultiZone
-    # MultiZone "Standard" decomposition: with hard edge sizes the two shared-topology bodies were meshed
-    # non-conformally ("A non-conformal mesh has been generated on a shared topology", D18 on 2026-12-04)
-    for _a in [x for x in dir(meth) if "ecompos" in x]:
-        try:
-            setattr(meth, _a, DecompositionType.Standard)
-            log("MultiZone %s = %s" % (_a, getattr(meth, _a)))
-        except Exception:
-            log("MultiZone %s not set: %s" % (_a, traceback.format_exc().splitlines()[-1]))
+    # MultiZone decomposition: Standard is tried first (with hard edge sizes ProgramControlled gave a non-conformal
+    # mesh on the shared topology, D18), ProgramControlled next (Standard failed on some cyclic sectors, D05 modal).
+    _dattr = [x for x in dir(meth) if "ecompos" in x]
+
+    def set_decomp(dt):
+        for _a in _dattr:
+            try:
+                setattr(meth, _a, dt)
+            except Exception:
+                log("MultiZone %s not set: %s" % (_a, traceback.format_exc().splitlines()[-1]))
+
     bsz = mesh.AddSizing()
     bsz.Location = sel([g.Id for g in geos])
     tedges = [e.Id for e in edges.values() if e.CurveType == GeoCurveTypeEnum.GeoCurveLine
@@ -167,45 +170,48 @@ try:
     eh.Location = sel([e.Id for e in edges.values() if e.Id not in tedges])
     eh.Type = SizingType.ElementSize
     eh.Behavior = SizingBehavior.Hard
-    # attempts (plan 3.3): 1) size, fin thickness cells max(TDIV, ceil(t / size)) (near-square cells, as in M00)
-    # 2) size, TDIV cells  3) section size x1.25, x1.6, x2.0 with TDIV cells, until the mesh is made and the
-    # sector stays under the limit. The mesh used is recorded (mesh_size_used, fin_t_div_used).
+    # attempts (plan 3.3): sizes 1) size, fin thickness cells max(TDIV, ceil(t / size)) (near-square cells, as in M00)
+    # 2) size, TDIV cells  3) section size x1.25, x1.6, x2.0 with TDIV cells; each size list is tried with
+    # (Standard, hard edges) -> (ProgramControlled, hard edges) -> (ProgramControlled, body sizing only)
+    # -> (Standard, body sizing only) until the mesh is made and the sector stays under the limit.
+    # The mesh used is recorded (mesh_size_used, fin_t_div_used, edge_hard, decomposition).
     cands = [(SIZE, max(TDIV, int(math.ceil(T / SIZE - 1e-9)))), (SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]
-    seen, attempts, state = set(), [], None
-    for s_, td_ in cands:
-        if (s_, td_) in seen:
-            continue
-        seen.add((s_, td_))
-        bsz.ElementSize = Quantity("%g [mm]" % s_)
-        eh.ElementSize = Quantity("%g [mm]" % s_)
-        es.NumberOfDivisions = td_
-        mesh.GenerateMesh()
-        state = str(mesh.ObjectState)
-        attempts.append("%g mm / %d cells: %s, %d nodes" % (s_, td_, state, mesh.Nodes))
-        log("mesh attempt " + attempts[-1])
-        if state == "Solved" and mesh.Nodes <= NODE_LIMIT:
-            OUT.update({"mesh_size_used": s_, "fin_t_div_used": td_})
-            break
-    if "mesh_size_used" not in OUT:
-        # last resort: body sizing only (no hard edge sizes), as before M00; recorded as edge_hard = False
-        eh.Suppressed = True
-        for s_, td_ in [(SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]:
+    body_cands = [(SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]
+    attempts, state = [], None
+    for dname, hard in (("Standard", True), ("ProgramControlled", True), ("ProgramControlled", False), ("Standard", False)):
+        set_decomp(getattr(DecompositionType, dname))
+        eh.Suppressed = not hard
+        seen = set()
+        for s_, td_ in (cands if hard else body_cands):
+            if (s_, td_) in seen:
+                continue
+            seen.add((s_, td_))
             bsz.ElementSize = Quantity("%g [mm]" % s_)
+            if hard:
+                eh.ElementSize = Quantity("%g [mm]" % s_)
             es.NumberOfDivisions = td_
+            n_msg = len(list(ExtAPI.Application.Messages))
             mesh.GenerateMesh()
             state = str(mesh.ObjectState)
-            attempts.append("%g mm / %d cells, body sizing only: %s, %d nodes" % (s_, td_, state, mesh.Nodes))
+            attempts.append("%s, %s, %g mm / %d cells: %s, %d nodes" % (dname, "hard edges" if hard else "body sizing only",
+                                                                       s_, td_, state, mesh.Nodes))
             log("mesh attempt " + attempts[-1])
+            if state != "Solved":
+                for msg in list(ExtAPI.Application.Messages)[n_msg:]:
+                    sv = str(msg.Severity)
+                    if "Error" in sv or "Warning" in sv:
+                        log("  message [%s]: %s" % (sv, msg.DisplayString))
             if state == "Solved" and mesh.Nodes <= NODE_LIMIT:
-                OUT.update({"mesh_size_used": s_, "fin_t_div_used": td_, "edge_hard": False})
+                OUT.update({"mesh_size_used": s_, "fin_t_div_used": td_, "edge_hard": hard, "decomposition": dname})
                 break
-    else:
-        OUT["edge_hard"] = True
+        if "mesh_size_used" in OUT:
+            break
     OUT.update({"nodes": int(mesh.Nodes), "elements": int(mesh.Elements), "mesh_state": state,
                 "mesh_attempts": attempts})
     for msg in ExtAPI.Application.Messages:
-        if str(msg.Severity) in ("Error", "Warning"):
-            log("message [%s]: %s" % (msg.Severity, msg.DisplayString))
+        sv = str(msg.Severity)
+        if "Error" in sv or "Warning" in sv:
+            log("message [%s]: %s" % (sv, msg.DisplayString))
     if "mesh_size_used" not in OUT:
         raise Exception("no mesh within %d nodes: %s" % (NODE_LIMIT, "; ".join(attempts)))
 

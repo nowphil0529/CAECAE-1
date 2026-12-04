@@ -148,7 +148,7 @@ try {
 
 # ---- mesh actually used (plan 3.3: section size enlarged / fin thickness cells reduced when over the limit)
 $meshUsed = @(@($thermal.Values) + @($(if ($modal) { $modal })) | Where-Object { $_ } |
-    ForEach-Object { '{0} mm / {1} cells{2}' -f $_.mesh_size_used, $_.fin_t_div_used, $(if ($_.edge_hard -eq $false) { ' (body sizing only)' } else { '' }) } | Sort-Object -Unique)
+    ForEach-Object { '{0} mm / {1} cells{2}{3}' -f $_.mesh_size_used, $_.fin_t_div_used, $(if ($_.edge_hard -eq $false) { ' (body sizing only)' } else { '' }), $(if ($_.decomposition -eq 'ProgramControlled') { ' (ProgramControlled)' } else { '' }) } | Sort-Object -Unique)
 $first = '{0} mm / {1} cells' -f $size, [math]::Max($tdiv, [math]::Ceiling($T / $size - 1e-9))
 $meshPerN = @(@($thermal.Keys | Sort-Object | ForEach-Object { '열 N{0}: {1} mm / {2}칸 ({3} 절점)' -f $_, $thermal[$_].mesh_size_used, $thermal[$_].fin_t_div_used, $thermal[$_].nodes }) + @($(if ($modal) { '모달 N{0}: {1} mm / {2}칸 ({3} 절점)' -f $nMin, $modal.mesh_size_used, $modal.fin_t_div_used, $modal.nodes })))
 $notes += "N별 메시: $($meshPerN -join '; ')"
