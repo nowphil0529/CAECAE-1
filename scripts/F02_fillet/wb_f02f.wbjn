@@ -1,0 +1,95 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for one F02 run (plan docs/해석계획/ANSYS_해석계획.md 2.3, 2.4), from scripts/M00/wb_m00_level.wbjn:
+#   sector geometry with optional fin-root fillet (scripts/F02_fillet/sc_f02f_sector.py) -> Steady-State Thermal
+#   -> Static Structural (imported body temperature); with modal=1 also
+#   -> Modal pre-stressed (static Solution -> modal Setup) and Modal unstressed, all sharing one Model (one mesh).
+# Parameters: file named by environment variable D_STEP_FILE (key=value lines):
+#   H, t, N, size_mm, fin_t_div, fillet_mm, fillet_div, modal, stepdir, scripts (this folder)
+# Run (run_f02f.ps1 does it):  RunWB2.exe -I -X -R wb_f02f.wbjn
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+P = {}
+for line in System.IO.File.ReadAllLines(System.Environment.GetEnvironmentVariable("D_STEP_FILE")):
+    if "=" in line:
+        k, v = line.split("=", 1)
+        P[k.strip()] = v.strip()
+STEP = P["stepdir"]
+LOGFILE = STEP + u"\\wb_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+def q(s):
+    return s.replace(u"\\", u"\\\\")
+
+
+try:
+    log(u"start %s  F02 size %s mm fillet %s mm / %s div, modal %s" % (System.DateTime.Now, P["size_mm"], P.get("fillet_mm"), P.get("fillet_div"), P.get("modal")))
+    gsys = GetTemplate(TemplateName="Geometry").CreateSystem()
+    gc = gsys.GetContainer(ComponentName="Geometry")
+    gc.Edit(IsSpaceClaimGeometry=True, Interactive=False)
+    gc.RunScript(ScriptFile=P["scripts"] + u"\\sc_f02f_sector.py", GeometryContainer="Geometry", useAsMacro="true")
+    gc.Exit()
+    gsys.Delete()
+    doc = STEP + u"\\sector.scdocx"
+    ok = System.IO.File.Exists(doc) and System.IO.File.Exists(STEP + u"\\geometry.txt")
+    log(u"geometry: %s" % ok)
+    if not ok:
+        raise Exception("geometry failed")
+
+    th = GetTemplate(TemplateName="Steady-State Thermal", Solver="ANSYS").CreateSystem()
+    th.DisplayText = u"F02 thermal"
+    ed = th.GetContainer(ComponentName="Engineering Data")
+    m = ed.CreateMaterial(Name="Al6061_T6")
+    p = m.CreateProperty(Name="Thermal Conductivity", Behavior="Isotropic",
+                         Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    p.SetData(Variables=["Thermal Conductivity"], Values=[["167 [W m^-1 C^-1]"]])
+    p = m.CreateProperty(Name="Density", Qualifiers={"Definition": "", "Behavior": ""})
+    p.SetData(Variables=["Density"], Values=[["2700 [kg m^-3]"]])
+    p = m.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                         Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    p.SetData(Variables=["Young's Modulus"], Values=[["6.89E+10 [Pa]"]])
+    p.SetData(Variables=["Poisson's Ratio"], Values=[["0.33"]])
+    p = m.CreateProperty(Name="Coefficient of Thermal Expansion", Definition="Secant", Behavior="Isotropic",
+                         Qualifiers={"Definition": "Secant", "Behavior": "Isotropic"})
+    p.SetData(SheetName="Coefficient of Thermal Expansion",
+              SheetQualifiers={"Definition": "Secant", "Behavior": "Isotropic"},
+              Variables=["Coefficient of Thermal Expansion"], Values=[["2.36E-05 [C^-1]"]])
+    log(u"material created (k, rho, E, nu, alpha secant)")
+    th.GetContainer(ComponentName="Geometry").SetFile(FilePath=doc)
+
+    share = [th.GetComponent(Name="Engineering Data"), th.GetComponent(Name="Geometry"), th.GetComponent(Name="Model")]
+    st = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem(
+        ComponentsToShare=share, Position="Right", RelativeTo=th)
+    st.DisplayText = u"F02 thermal stress"
+    th.GetComponent(Name="Solution").TransferData(TargetComponent=st.GetComponent(Name="Setup"))
+    if P.get("modal") == "1":
+        mp = GetTemplate(TemplateName="Modal", Solver="ANSYS").CreateSystem(
+            ComponentsToShare=share, Position="Right", RelativeTo=st)
+        mp.DisplayText = u"F02 modal pre-stressed"
+        st.GetComponent(Name="Solution").TransferData(TargetComponent=mp.GetComponent(Name="Setup"))
+        mf = GetTemplate(TemplateName="Modal", Solver="ANSYS").CreateSystem(
+            ComponentsToShare=share, Position="Below", RelativeTo=st)
+        mf.DisplayText = u"F02 modal unstressed"
+        log(u"systems linked: thermal -> static (temperature) -> modal (pre-stress); unstressed modal shares the model")
+    else:
+        log(u"systems linked: thermal -> static (temperature)")
+
+    Save(FilePath=STEP + u"\\wb_project\\f02f.wbpj", Overwrite=True)
+    th.GetComponent(Name="Model").Refresh()
+    model = th.GetContainer(ComponentName="Model")
+    model.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(P["scripts"] + u"\\mech_f02f.py", System.Text.Encoding.UTF8)
+    head = u"".join([u'P_%s = u"%s"\n' % (k, q(v)) for k, v in P.items()])
+    model.SendCommand(Language="Python", Command=head + script)
+    log(u"mechanical script finished")
+    Save(Overwrite=True)
+    log(u"end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

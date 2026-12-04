@@ -4,7 +4,8 @@
 #   inner wall cylinder        heat flux 24,163 W/m2 (217 W over pi x 49.5 x 57.75 mm)
 #   cover inner face           adiabatic
 #   every outer face           convection h 49 W/m2K, 25 C (wall outside, fin sides, fin tip, front face)
-#   rear end faces (z = L)     adiabatic
+#   rear end faces (z = L)     adiabatic (plan 7.8); with step key rear_conv=1 convection h 49 like the outer faces
+#                              (task F04: rear end adiabatic vs h 49 on the lightest design)
 #   sector side faces          adiabatic (symmetry)
 # Writes <stepdir>\mech_result.json, mech_log.txt, images, and the APDL file d_tmax.csv (in the solver folder).
 import json
@@ -20,10 +21,11 @@ RIN, ROUT, LEN, TC = 24.75, 27.5, 60.5, 2.75
 Q_TOTAL = 217.0
 FLUX = 24163.0
 H_CONV, T_AMB = 49.0, 25.0
+REAR_CONV = (globals().get("P_rear_conv") or u"0") == u"1"
 NODE_LIMIT = 128000 // 2  # same limit as the cyclic modal, so thermal and modal at one N use the same mesh
 
 LOG = []
-OUT = {"kind": "thermal", "H_mm": H, "t_mm": T, "N": NF, "size_mm": SIZE, "fin_t_div": TDIV, "ok": False}
+OUT = {"kind": "thermal", "H_mm": H, "t_mm": T, "N": NF, "size_mm": SIZE, "fin_t_div": TDIV, "rear_conv": REAR_CONV, "ok": False}
 
 
 def log(msg):
@@ -221,10 +223,10 @@ try:
     hf.Magnitude.Output.DiscreteValues = [Quantity("%g [W m^-1 m^-1]" % FLUX)]
     hf.Name = "Heat flux 24163 W/m2 - inner wall"
     cv = an.AddConvection()
-    cv.Location = sel([f.Id for f in conv])
+    cv.Location = sel([f.Id for f in conv] + ([f.Id for f in rear] if REAR_CONV else []))
     cv.FilmCoefficient.Output.DiscreteValues = [Quantity("%g [W m^-1 m^-1 C^-1]" % H_CONV)]
     cv.AmbientTemperature.Output.DiscreteValues = [Quantity("%g [C]" % T_AMB)]
-    cv.Name = "Convection h 49, 25 C - outer faces"
+    cv.Name = "Convection h 49, 25 C - outer faces" + (" + rear end faces (F04)" if REAR_CONV else "")
 
     sol = an.Solution
     snip = sol.AddCommandSnippet()

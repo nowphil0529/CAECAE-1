@@ -1,0 +1,47 @@
+{
+    "id": "D14b_H30_t2.9_N14_modalfix",
+    "group": "D14b",
+    "priority": 1,
+    "script": "scripts/D_design/run_d_job.ps1",
+    "params": {
+        "d_id": "D14",
+        "H": 30,
+        "t": 2.9,
+        "N0": 15,
+        "size_mm": 1.25,
+        "fin_t_div": 2,
+        "mesh_note": "M00 rule first; modal fallback extended (D10b fix: nearby sizes, +1 fin cell, then patch-conforming tetrahedra)",
+        "provisional": false,
+        "fixed_N": 14,
+        "fixed_N_note": "D14 재실행: N14 고정 (열해석 N13 탈락 103.49 °C, N14 통과 99.01 °C: yuun 2025 R2 첫 시도와 nowphil0529 2026 R1 로컬 실행에서 같음). 모달 N14 메시가 순환대칭 면 맞춤에서 NotSolved(1.25 mm / 3칸)라 D10b와 같은 메시 후보·사면체 단계로 다시 돌림."
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1"
+        ],
+        "ram_gb": 8,
+        "est_minutes": 60,
+        "timeout_minutes": 360
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "nodes_max",
+            "max": 64000
+        },
+        {
+            "key": "energy_balance_max_abs_pct",
+            "max": 1
+        }
+    ],
+    "max_retries": 1
+}

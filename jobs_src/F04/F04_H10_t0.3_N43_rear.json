@@ -1,0 +1,45 @@
+{
+    "id": "F04_H10_t0.3_N43_rear",
+    "group": "F04",
+    "priority": 2,
+    "script": "scripts/F04/run_f04_job.ps1",
+    "params": {
+        "f_id": "F04",
+        "d_id": "D01",
+        "H": 10,
+        "t": 0.3,
+        "N": 43,
+        "size_mm": 1.25,
+        "fin_t_div": 2,
+        "note": "최경량안 D01, 뒤 끝면 단열 / h 49 비교 (계획 7.8). 열해석 2회, D 작업과 같은 형상·메시·하중"
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1"
+        ],
+        "ram_gb": 8,
+        "est_minutes": 15,
+        "timeout_minutes": 120
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "nodes_max",
+            "max": 64000
+        },
+        {
+            "key": "energy_balance_max_abs_pct",
+            "max": 1
+        }
+    ],
+    "max_retries": 1
+}
