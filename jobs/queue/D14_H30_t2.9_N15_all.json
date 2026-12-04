@@ -52,13 +52,14 @@
                          "ended":  "2026-12-04T14:43:46Z",
                          "result":  "stopped",
                          "error":  "stopped by the laptop owner"
+                     },
+                     {
+                         "worker":  "yuun28848-hub",
+                         "ansys":  "2025 R2",
+                         "started":  "2026-12-04T14:44:14Z",
+                         "ended":  "2026-12-04T16:35:02Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
                      }
-                 ],
-    "claim":  {
-                  "worker":  "yuun28848-hub",
-                  "ansys":  "2025 R2",
-                  "token":  "0b4bdee47d9a",
-                  "started":  "2026-12-04T14:44:14Z",
-                  "heartbeat":  "2026-12-04T16:31:04Z"
-              }
+                 ]
 }
