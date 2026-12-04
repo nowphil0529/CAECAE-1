@@ -145,7 +145,9 @@ try {
         $gap = Get-Gap $nMin
         if ($gap -lt $GAP_MIN + 0.3) { $notes += "통과 최소 N$nMin 의 핀 간격 $('{0:N2}' -f $gap) mm: 3.3 mm에 가까움 (계획 7.7, h 보간 대상)." }
         $imgMode = if ($pr.images) { $pr.images } else { 'lowest' }     # lowest (one per harmonic index) / all / 0
-        $modal = Invoke-Step 'modal' $nMin "images=$imgMode"
+        # job param modal_methods (optional): mesh stages for the modal, e.g. "Tet" (mech_d_modal.py; default = all)
+        $mmExtra = if ($pr.modal_methods) { "`r`nmodal_methods=$($pr.modal_methods)" } else { '' }
+        $modal = Invoke-Step 'modal' $nMin "images=$imgMode$mmExtra"
         Say ("    modal N{0}: lowest fin mode {1:N1} Hz (HI {2}) -> {3}; modes per HI {4}; nodes {5}; {6} min" -f $nMin,
              $modal.f_fin_min_Hz, $modal.f_fin_min_HI, $(if ($modal.modal_pass) { 'pass' } else { 'fail' }),
              $modal.modes_per_HI, $modal.nodes, $modal.minutes)

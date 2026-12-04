@@ -19,6 +19,12 @@ SIZE, TDIV = float(P_size_mm), int(P_fin_t_div)
 MODE_STEPS = [int(x) for x in (globals().get("P_mode_steps") or u"6,12,24").split(",")]
 # images: "lowest" = lowest fin mode of every harmonic index (default), "all" = every fin mode, "0" = none
 IMAGE_MODE = globals().get("P_images") or u"lowest"
+# mesh stages to try, in order (job param modal_methods): Standard, ProgramControlled, ProgramControlled_body,
+# Standard_body, Tet. Default = all five. D14 (H30 t2.9) hung inside GenerateMesh on "Standard, 1.25 mm / 2 cells"
+# (no return, no CPU) on two laptops, so its re-run job uses "Tet" only.
+ALL_STAGES = [("Standard", True), ("ProgramControlled", True), ("ProgramControlled", False), ("Standard", False), ("Tet", True)]
+_mm = [x.strip() for x in (globals().get("P_modal_methods") or u"").split(",") if x.strip()]
+STAGES = [((n.replace("_body", "")), not n.endswith("_body")) for n in _mm] if _mm else ALL_STAGES
 IMAGES = IMAGE_MODE != u"0"
 HALF_DEG = 180.0 / NF
 HI_MAX = NF // 2
@@ -208,8 +214,8 @@ try:
     body_cands = [(SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]
     tet_cands = [(SIZE, td0), (SIZE * 0.8, td0 + 1), (SIZE * 1.25, td0)]
     attempts, state = [], None
-    for dname, hard in (("Standard", True), ("ProgramControlled", True), ("ProgramControlled", False), ("Standard", False),
-                        ("Tet", True)):
+    log("modal mesh stages: %s" % STAGES)
+    for dname, hard in STAGES:
         if dname == "Tet":
             meth.Method = MethodType.AllTriAllTet
             try:
