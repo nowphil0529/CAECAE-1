@@ -149,6 +149,31 @@ for name, keys in groups:
     fig.savefig(os.path.join(OUT, "images", name), dpi=150)
     plt.close(fig)
 
+# ---- mesh quality graphs: min / average / max of each metric vs nodes (std as error bar on the average)
+if mq:
+    qd = {}
+    for line in mq:
+        x = line.split(",")
+        if len(x) == 7:
+            qd.setdefault(x[2], []).append((int(x[1]), float(x[3]), float(x[4]), float(x[5]), float(x[6])))
+    metrics = [m for m in ("ElementQuality", "Skewness", "AspectRatio", "JacobianRatio", "WarpingFactor") if m in qd]
+    names = {"ElementQuality": "Element Quality", "Skewness": "Skewness", "AspectRatio": "Aspect Ratio",
+             "JacobianRatio": "Jacobian Ratio", "WarpingFactor": "Warping Factor"}
+    fig, axs = plt.subplots(1, len(metrics), figsize=(3.6 * len(metrics), 3.8))
+    for ax, m in zip(axs, metrics):
+        d = sorted(qd[m])
+        n = [p[0] for p in d]
+        ax.plot(n, [p[2] for p in d], "v-", label="최대")
+        ax.errorbar(n, [p[3] for p in d], yerr=[p[4] for p in d], fmt="o-", capsize=3, label="평균 ± 표준편차")
+        ax.plot(n, [p[1] for p in d], "^-", label="최소")
+        ax.set_title(names[m], fontsize=10)
+        ax.set_xlabel("절점 수 (조각)")
+        ax.grid(True, alpha=0.3)
+    axs[0].legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "images", "conv_5_mesh_quality.png"), dpi=150)
+    plt.close(fig)
+
 # ---- summary.md
 L = ["# M00 메시 수렴 요약 (H10, t0.3, N43)", "",
      "자동 생성(make_m00_report.py). 판정: 마지막 두 단계 변화 ≤ 2 %이고 변화가 줄면 수렴 (계획 3.2).", "",

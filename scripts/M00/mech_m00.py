@@ -21,6 +21,7 @@ SIZE, TDIV = float(P_size_mm), int(P_fin_t_div)
 MODES = int(globals().get("P_modes") or u"6")
 EDGE_HARD = (globals().get("P_edge_hard") or u"1") == u"1"     # hard edge sizing on all edges (see mesh section)
 MESH_ONLY = (globals().get("P_mesh_only") or u"0") == u"1"     # mesh, write node count, stop
+FIGS = (globals().get("P_figs") or u"0") == u"1"               # extra explanation figures (symmetry, BCs, quality)
 HALF_DEG = 180.0 / NF
 HI_MAX = NF // 2
 RIN, ROUT, LEN, TC = 24.75, 27.5, 60.5, 2.75
@@ -585,6 +586,48 @@ try:
             export(mdef, u"mode_lowest_fin_HI%d_%.0fHz.png" % (lf[0], lf[2]))
         except Exception:
             log("mode image FAILED: %s" % traceback.format_exc().splitlines()[-1])
+    if FIGS:
+        # explanation figures: symmetry set-up, boundary conditions, mesh quality colours, fin-root close-up
+        export(model.Geometry, u"fig_sector_geometry.png")
+        export(cyc, u"fig_cyclic_region_low_high.png")
+        export(hf, u"fig_bc_heat_flux_inner_wall.png")
+        export(cv, u"fig_bc_convection_outer_faces.png")
+        export(fx, u"fig_bc_fixed_rear_wall_end.png")
+        for style, name in (("Skewness", u"fig_mesh_skewness.png"), ("ElementQuality", u"fig_mesh_element_quality.png")):
+            try:
+                mesh.DisplayStyle = getattr(MeshDisplayStyle, style)
+                export(mesh, name)
+                for view, vname in ((ViewOrientationType.Front, u"front"), (ViewOrientationType.Back, u"rear")):
+                    mesh.Activate()
+                    ExtAPI.Graphics.Camera.SetSpecificViewOrientation(view)
+                    ExtAPI.Graphics.Camera.SetFit()
+                    st1 = Ansys.Mechanical.Graphics.GraphicsImageExportSettings()
+                    st1.CurrentGraphicsDisplay = False
+                    st1.Width, st1.Height = 1200, 800
+                    st1.Capture = GraphicsCaptureType.ImageAndLegend
+                    ExtAPI.Graphics.ExportImage(IMG + u"\\" + name.replace(u".png", u"_%s.png" % vname),
+                                                GraphicsImageExportFormat.PNG, st1)
+            except Exception:
+                log("mesh style %s FAILED: %s" % (style, traceback.format_exc().splitlines()[-1]))
+        try:
+            mesh.DisplayStyle = MeshDisplayStyle.GeometrySetting
+        except Exception:
+            pass
+        # fin-root close-up on the rear end face (z = L)
+        try:
+            mesh.Activate()
+            ExtAPI.Graphics.Camera.SetSpecificViewOrientation(ViewOrientationType.Back)
+            ExtAPI.Graphics.Camera.SetFit()
+            ExtAPI.Graphics.Camera.FocalPoint = Point([ROUT * u, 0.0, LEN * u], "mm" if u == 1.0 else "m")
+            ExtAPI.Graphics.Camera.SceneHeight = Quantity(6.0 * u, "mm" if u == 1.0 else "m")
+            st2 = Ansys.Mechanical.Graphics.GraphicsImageExportSettings()
+            st2.CurrentGraphicsDisplay = False
+            st2.Width, st2.Height = 1200, 800
+            st2.Capture = GraphicsCaptureType.ImageAndLegend
+            ExtAPI.Graphics.ExportImage(IMG + u"\\fig_mesh_fin_root_closeup_rear.png", GraphicsImageExportFormat.PNG, st2)
+        except Exception:
+            log("close-up FAILED: %s" % traceback.format_exc().splitlines()[-1])
+        log("figures exported")
     log("DONE")
 except MeshOnlyDone:
     log("DONE (mesh only)")

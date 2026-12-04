@@ -6,7 +6,8 @@
 # Then make_m00_report.py writes convergence.csv, richardson.csv, the graphs and summary.md.
 param([string]$OutDir = 'C:\cfdwork\m00_run\out', [string]$WorkDir = 'C:\cfdwork\m00_run',
       [string]$Levels = '2.5:2,2.0:2,1.6:2,1.25:2,1.0:3,0.8:3,0.625:4', [int]$Modes = 6,
-      [int]$EdgeHard = 1, [switch]$MeshOnly)
+      [int]$EdgeHard = 1, [switch]$MeshOnly, [switch]$Figs)
+# -Figs: also export explanation figures (cyclic region, boundary conditions, mesh quality colours, fin-root close-up)
 # -EdgeHard 1: hard element size on every edge (consistent refinement); 0: body sizing only (first try, 2026-12-04)
 # -MeshOnly: mesh every level and record the node count, no solve
 $ErrorActionPreference = 'Stop'
@@ -29,7 +30,7 @@ foreach ($lv in ($Levels -split ',')) {
     New-Item -ItemType Directory -Force $dir | Out-Null
     Write-Utf8File "$dir\step.txt" ("H=10`r`nt=0.3`r`nN=43`r`nsize_mm=$size`r`nfin_t_div=$tdiv`r`nmodes=$Modes`r`nstepdir=$dir`r`n" +
                                     "scripts=$PSScriptRoot`r`ndscripts=$dscripts`r`nedge_hard=$EdgeHard`r`n" +
-                                    "mesh_only=$(if ($MeshOnly) { 1 } else { 0 })`r`n")
+                                    "mesh_only=$(if ($MeshOnly) { 1 } else { 0 })`r`nfigs=$(if ($Figs) { 1 } else { 0 })`r`n")
     $env:D_STEP_FILE = "$dir\step.txt"
     $t0 = Get-Date
     Say "level $size mm / fin thickness $tdiv ..."
