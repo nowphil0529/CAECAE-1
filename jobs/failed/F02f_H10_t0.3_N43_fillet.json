@@ -50,13 +50,14 @@
                          "ended":  "2026-12-04T18:08:53Z",
                          "result":  "failed",
                          "error":  "script exit code 1"
+                     },
+                     {
+                         "worker":  "seongbina02-jpg",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-04T18:08:58Z",
+                         "ended":  "2026-12-04T18:55:38Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
                      }
-                 ],
-    "claim":  {
-                  "worker":  "seongbina02-jpg",
-                  "ansys":  "2026 R1",
-                  "token":  "4b68d36d4776",
-                  "started":  "2026-12-04T18:08:58Z",
-                  "heartbeat":  "2026-12-04T18:54:54Z"
-              }
+                 ]
 }

@@ -1,6 +1,6 @@
 {
     "name":  "F02f",
     "ansys":  null,
-    "consecutive_failures":  1,
-    "paused":  false
+    "consecutive_failures":  2,
+    "paused":  true
 }
