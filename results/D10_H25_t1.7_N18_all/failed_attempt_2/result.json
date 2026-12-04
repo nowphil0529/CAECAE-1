@@ -1,0 +1,34 @@
+{
+    "status":  "Failed",
+    "d_id":  "D10",
+    "H_mm":  25,
+    "t_mm":  1.7,
+    "N0":  18,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  16,
+                  17,
+                  18,
+                  20
+              ],
+    "N_min":  17,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  99.530776977539063,
+    "f_fin_min_Hz":  null,
+    "f_fin_min_HI":  null,
+    "modal_pass":  null,
+    "modes_per_HI":  null,
+    "fin_mass_g":  118.0410494157,
+    "housing_mass_g":  206.0673122034,
+    "nodes_max":  21325,
+    "energy_balance_max_abs_pct":  0.00041917633900601103,
+    "mesh_used":  [
+                      "1.25 mm / 2 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "실패: modal N17 failed: Exception: no mesh within 64000 nodes: Standard, hard edges, 1.25 mm / 2 cells: NotSolved, 21265 nodes; Standard, hard edges, 1.5625 mm / 2 cells: NotSolved, 11910 nodes; Standard, hard edges, 2 mm / 2 cells: NotSolved, 6345 nodes; Standard, hard edges, 2.5 mm / 2 cells: NotSolved, 4183 nodes; ProgramControlled, hard edges, 1.25 mm / 2 cells: NotSolved, 21265 nodes; ProgramControlled, hard edges, 1.5625 mm / 2 cells: NotSolved, 11910 nodes; ProgramControlled, hard edges, 2 mm / 2 cells: NotSolved, 6345 nodes; ProgramControlled, hard edges, 2.5 mm / 2 cells: NotSolved, 4183 nodes; ProgramControlled, body sizing only, 1.25 mm / 2 cells: NotSolved, 20832 nodes; ProgramControlled, body sizing only, 1.5625 mm / 2 cells: NotSolved, 12467 nodes; ProgramControlled, body sizing only, 2 mm / 2 cells: NotSolved, 7718 nodes; ProgramControlled, body sizing only, 2.5 mm / 2 cells: NotSolved, 5289 nodes; Standard, body sizing only, 1.25 mm / 2 cells: NotSolved, 20832 nodes; Standard, body sizing only, 1.5625 mm / 2 cells: NotSolved, 12467 nodes; Standard, body sizing only, 2 mm / 2 cells: NotSolved, 7718 nodes; Standard, body sizing only, 2.5 mm / 2 cells: NotSolved, 5289 nodes (logs\\modal_N17_*.txt)",
+                  "N별 메시: 열 N16: 1.25 mm / 2칸 (21325 절점); 열 N17: 1.25 mm / 2칸 (21265 절점); 열 N18: 1.25 mm / 2칸 (21190 절점); 열 N20: 1.25 mm / 2칸 (18813 절점)"
+              ]
+}

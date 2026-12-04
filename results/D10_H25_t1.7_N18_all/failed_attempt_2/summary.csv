@@ -1,0 +1,5 @@
+id,H_mm,t_mm,N,gap_mm,nodes,elements,Tmax_C,Tmax_location,energy_balance_pct,thermal_pass,f_fin_min_Hz,f_fin_min_HI,modal_pass,modes_per_HI,fin_mass_g,housing_mass_g,run_by,run_date
+D10_H25_t1.7_N18_all,25,1.7,16,9.099,21325,3855,103.1833,r 24.75 mm z 60.50 mm,-0.0004,False,,,,,111.10,199.12,nowphil0529,2026-12-05
+D10_H25_t1.7_N18_all,25,1.7,17,8.464,21265,3843,99.5308,r 24.75 mm z 60.50 mm,-0.0004,True,,,,,118.04,206.07,nowphil0529,2026-12-05
+D10_H25_t1.7_N18_all,25,1.7,18,7.899,21190,3828,96.2054,r 24.75 mm z 60.50 mm,-0.0004,True,,,,,124.98,213.01,nowphil0529,2026-12-05
+D10_H25_t1.7_N18_all,25,1.7,20,6.939,18813,3357,90.3732,r 24.75 mm z 60.50 mm,-0.0004,True,,,,,138.87,226.90,nowphil0529,2026-12-05
