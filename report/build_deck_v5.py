@@ -14,7 +14,7 @@ from pptx.oxml.ns import qn
 from lxml import etree
 
 OUT = sys.argv[1]
-A = r"C:SERS���̝�˦�PROJECTSCAECAE-1EPORTDECK_ASSETS"
+A = r"C:\Users\구의림\projects\CAECAE-1\report\deck_assets"
 LOGO_NU, LOGO_ST = A + r"\logo_그림1.png", A + r"\logo_그림2.jpg"
 IMG = r"C:\Users\구의림\projects\CAECAE-1\docs\실제모터_조사\자료"
 FR = r"C:\Users\구의림\projects\cae-deck-build\video\frames"
