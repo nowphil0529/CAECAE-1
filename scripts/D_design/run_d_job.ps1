@@ -126,6 +126,14 @@ try {
     $notes += "실패: $($_.Exception.Message)"
 }
 
+# ---- mesh actually used (plan 3.3: section size enlarged / fin thickness cells reduced when over the limit)
+$meshUsed = @(@($thermal.Values) + @($(if ($modal) { $modal })) | Where-Object { $_ } |
+    ForEach-Object { '{0} mm / {1} cells' -f $_.mesh_size_used, $_.fin_t_div_used } | Sort-Object -Unique)
+$first = '{0} mm / {1} cells' -f $size, [math]::Max($tdiv, [math]::Ceiling($T / $size - 1e-9))
+if ($meshUsed.Count -gt 1 -or ($meshUsed.Count -eq 1 -and $meshUsed[0] -ne $first)) {
+    $notes += "메시: 기본 규칙($first) 대신 $($meshUsed -join ', ') 사용 (절점 한도 또는 메시 실패, 계획 3.3)."
+}
+
 # ---- outputs
 $runBy = if ($env:CAE_WORKER) { $env:CAE_WORKER } else { $env:COMPUTERNAME }
 $date = Get-Date -Format 'yyyy-MM-dd'
@@ -166,6 +174,7 @@ $res = [ordered]@{
     housing_mass_g = if ($tn) { $tn.housing_mass_g } else { $null }
     nodes_max = (@($thermal.Values | ForEach-Object { [int]$_.nodes }) + @($(if ($modal) { [int]$modal.nodes }))) | Measure-Object -Maximum | ForEach-Object Maximum
     energy_balance_max_abs_pct = (@($thermal.Values | ForEach-Object { [math]::Abs([double]$_.energy_balance_pct) }) | Measure-Object -Maximum).Maximum
+    mesh_used = $meshUsed
     ansys = $env:CAE_ANSYS_NAME; notes = $notes
 }
 Write-JsonFile (Join-Path $OutDir 'result.json') ([pscustomobject]$res)

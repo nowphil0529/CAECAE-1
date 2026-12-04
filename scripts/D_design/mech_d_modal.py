@@ -171,25 +171,44 @@ try:
     meth.Method = MethodType.MultiZone
     bsz = mesh.AddSizing()
     bsz.Location = sel([g.Id for g in geos])
-    bsz.ElementSize = Quantity("%g [mm]" % SIZE)
     tedges = [e.Id for e in edges.values() if e.CurveType == GeoCurveTypeEnum.GeoCurveLine
               and abs(e.Length / u - T) < 1e-3]
-    if tedges:
-        es = mesh.AddSizing()
-        es.Location = sel(tedges)
-        es.Type = SizingType.NumberOfDivisions
-        es.NumberOfDivisions = TDIV
-        es.Behavior = SizingBehavior.Hard
-    mesh.GenerateMesh()
-    state = str(mesh.ObjectState)
-    OUT.update({"nodes": int(mesh.Nodes), "elements": int(mesh.Elements), "mesh_state": state})
-    log("fin thickness edges %d; mesh state %s, nodes %d, elements %d" % (len(tedges), state, mesh.Nodes, mesh.Elements))
+    es = mesh.AddSizing()
+    es.Location = sel(tedges)
+    es.Type = SizingType.NumberOfDivisions
+    es.Behavior = SizingBehavior.Hard
+    # every other edge: hard element size (same as M00, scripts/M00/mech_m00.py; with the body sizing alone
+    # MultiZone changed its decomposition between sizes)
+    eh = mesh.AddSizing()
+    eh.Location = sel([e.Id for e in edges.values() if e.Id not in tedges])
+    eh.Type = SizingType.ElementSize
+    eh.Behavior = SizingBehavior.Hard
+    # attempts (plan 3.3): 1) size, fin thickness cells max(TDIV, ceil(t / size)) (near-square cells, as in M00)
+    # 2) size, TDIV cells  3) section size x1.25, x1.6, x2.0 with TDIV cells, until the mesh is made and the
+    # sector stays under the limit. The mesh used is recorded (mesh_size_used, fin_t_div_used).
+    cands = [(SIZE, max(TDIV, int(math.ceil(T / SIZE - 1e-9)))), (SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]
+    seen, attempts, state = set(), [], None
+    for s_, td_ in cands:
+        if (s_, td_) in seen:
+            continue
+        seen.add((s_, td_))
+        bsz.ElementSize = Quantity("%g [mm]" % s_)
+        eh.ElementSize = Quantity("%g [mm]" % s_)
+        es.NumberOfDivisions = td_
+        mesh.GenerateMesh()
+        state = str(mesh.ObjectState)
+        attempts.append("%g mm / %d cells: %s, %d nodes" % (s_, td_, state, mesh.Nodes))
+        log("mesh attempt " + attempts[-1])
+        if state == "Solved" and mesh.Nodes <= NODE_LIMIT:
+            OUT.update({"mesh_size_used": s_, "fin_t_div_used": td_})
+            break
+    OUT.update({"nodes": int(mesh.Nodes), "elements": int(mesh.Elements), "mesh_state": state,
+                "mesh_attempts": attempts})
     for msg in ExtAPI.Application.Messages:
-        log("message [%s]: %s" % (msg.Severity, msg.DisplayString))
-    if state != "Solved":
-        raise Exception("mesh failed (state %s)" % state)
-    if mesh.Nodes > NODE_LIMIT:
-        raise Exception("sector above %d nodes (cyclic duplicate exceeds the student limit)" % NODE_LIMIT)
+        if str(msg.Severity) in ("Error", "Warning"):
+            log("message [%s]: %s" % (msg.Severity, msg.DisplayString))
+    if "mesh_size_used" not in OUT:
+        raise Exception("no mesh within %d nodes: %s" % (NODE_LIMIT, "; ".join(attempts)))
     # mesh quality (plan 3.2 metrics; same method as Exp09 mech_exp09.py QUALITY mode)
     qrows = []
     for metric in ("ElementQuality", "Skewness", "AspectRatio", "JacobianRatio", "WarpingFactor", "OrthogonalQuality"):
