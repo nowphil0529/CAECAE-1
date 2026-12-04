@@ -1,13 +1,13 @@
 {
-    "id":  "D22_H50_t6.6_N9_all",
-    "group":  "D22",
+    "id":  "D19_H40_t4.2_N11_all",
+    "group":  "D19",
     "priority":  1,
     "script":  "scripts/D_design/run_d_job.ps1",
     "params":  {
-                   "d_id":  "D22",
-                   "H":  50,
-                   "t":  6.6,
-                   "N0":  9,
+                   "d_id":  "D19",
+                   "H":  40,
+                   "t":  4.2,
+                   "N0":  11,
                    "size_mm":  1.25,
                    "fin_t_div":  2,
                    "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
@@ -45,12 +45,24 @@
     "added":  "2026-12-04T11:57:59Z",
     "attempts":  [
                      {
-                         "worker":  "seongbina02-jpg",
+                         "worker":  "nowphil0529",
                          "ansys":  "2026 R1",
-                         "started":  "2026-12-04T12:49:55Z",
-                         "ended":  "2026-12-04T13:11:46Z",
+                         "started":  "2026-12-04T12:04:52Z",
+                         "ended":  "2026-12-04T12:08:42Z",
+                         "result":  "stopped",
+                         "error":  "stopped by the laptop owner"
+                     },
+                     {
+                         "worker":  "nowphil0529-2",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-04T12:14:51Z",
+                         "ended":  "2026-12-04T13:02:26Z",
                          "result":  "passed",
                          "error":  ""
                      }
-                 ]
+                 ],
+    "approved":  {
+                     "by":  "nowphil0529",
+                     "at":  "2026-12-04T13:23:53Z"
+                 }
 }
