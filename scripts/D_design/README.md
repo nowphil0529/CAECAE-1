@@ -56,7 +56,7 @@
    powershell -ExecutionPolicy Bypass -File C:\cfdwork\CAECAE-1\scripts\D_design\make_d_jobs.ps1 -SizeMm <M00 값> -FinTDiv <M00 값> -MeshNote "M00 기본 메시 규칙"
    ```
    - `jobs_src/D/`에 23개 파일이 생긴다.
-   - 지금 들어 있는 파일은 **임시 값(1.25 mm, 2칸)**으로 만든 것이다.
+   - 2026-12-04 M00 규칙(1.25 mm, 2칸)으로 다시 만들어 두었다(`provisional: false`). 규칙이 바뀔 때만 다시 만든다.
 3. 넣을 행을 계획 6.1 표에서 `[해석중] 이름 날짜 (queue: <작업 id>)`로 바꿔 push한다(계획 0.3).
 4. 대기열에 넣는다.
    ```powershell
