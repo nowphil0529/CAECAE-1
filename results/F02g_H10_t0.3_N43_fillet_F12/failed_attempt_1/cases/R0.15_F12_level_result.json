@@ -1,0 +1,16 @@
+{
+  "H_mm": 10.0, 
+  "N": 43, 
+  "elements": 13005, 
+  "error": "Exception: mesh failed (state NotSolved)", 
+  "fillet_div": 12, 
+  "fillet_mm": 0.14999999999999999, 
+  "fin_t_div": 2, 
+  "mesh_state": "NotSolved", 
+  "modal": false, 
+  "modes_per_HI": 6, 
+  "nodes": 56694, 
+  "ok": false, 
+  "size_mm": 1.25, 
+  "t_mm": 0.29999999999999999
+}

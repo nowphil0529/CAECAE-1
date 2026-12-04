@@ -1,0 +1,27 @@
+{
+    "job":  "F02g_H10_t0.3_N43_fillet_F12",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "d23614b",
+    "started":  "2026-12-04T18:58:56Z",
+    "ended":  "2026-12-04T19:07:33Z",
+    "minutes":  8.56,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "f_id":  "F02",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "R0.15_F12:1.25:2:0.15:12:0,R0.3_F12:1.25:2:0.3:12:0",
+                   "note":  "F02f 후속: F16은 노드 한도/메시 실패 -\u003e 필렛 원호 분할 12로 수렴 확인 (R0.15, R0.3). F02f의 F2/F4/F8 결과와 합쳐 판단"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F02g_H10_t0.3_N43_fillet_F12"
+}

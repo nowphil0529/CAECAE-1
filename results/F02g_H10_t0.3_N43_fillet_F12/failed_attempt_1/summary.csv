@@ -1,0 +1,3 @@
+case,fillet_mm,fillet_div,size_mm,fin_t_div,ok,nodes,Tmax_C,seqv_fin_root_mid_avg_MPa,seqv_fin_root_mid_unavg_MPa,seqv_wall_mid_nocorner_avg_MPa,seqv_wall_mid_avg_MPa,path_seqv_max_MPa,seqv_max_avg_MPa,uz_front_absmax_mm,ur_fin_tip_absmax_mm,energy_balance_pct
+R0.15_F12,0.14999999999999999,12,1.25,2,False,56694,,,,,,,,,,
+R0.3_F12,0.29999999999999999,12,1.25,2,True,42331,99.812629699707031,26.930346,58.197,11.408,11.996,24.385,422.79592,-0.10483086,0.064969490000000005,-0.00041981115963540816
