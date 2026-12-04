@@ -41,6 +41,8 @@ $modal = if ($null -eq $f) { '모달 안 함' } elseif ($res.modal_pass) { '모�
 $therm = if ($res.thermal_fail) { '**열 탈락** (핀 간격 3.3 mm까지 올려도 100 °C 초과)' } else { '열 통과 최소 N{0} (Tmax {1:N2} °C)' -f $nm, [double]$res.Tmax_C_at_N_min }
 $verdict = "$therm, $modal"
 $meshUsed = (@($res.mesh_used) -join ', ')
+$meshDefault = '{0} mm / {1} cells' -f $res.size_mm, [math]::Max([int]$res.fin_t_div, [math]::Ceiling([double]$res.t_mm / [double]$res.size_mm - 1e-9))
+$changed = if (@($res.mesh_used).Count -eq 1 -and @($res.mesh_used)[0] -eq $meshDefault) { "없음. 쓴 메시: $meshUsed (기본 규칙)" } else { "메시: 기본 규칙($meshDefault) 외에 계획 3.3 대체 규칙 사용 — $meshUsed. N별 내용은 notes.md" }
 
 # Tmax location in words (checklist D-2)
 $locWords = ''
@@ -100,7 +102,7 @@ $readme = @"
 | 핀 무게 / 하우징 무게 (N$nm) | $('{0:N1} g / {1:N1} g' -f [double]$res.fin_mass_g, [double]$res.housing_mass_g) |
 | Tmax 위치 | $locWords |
 | 올린 파일 | summary.csv, modes.csv, mesh_quality.csv, images/, notes.md, result.json, run_meta.json |
-| 바꾼 설정 | 없음. 쓴 메시: $meshUsed |
+| 바꾼 설정 | $changed |
 "@
 Write-Utf8File (Join-Path $dst 'README.md') ($readme.Replace("`r`n", "`n").Replace("`n", "`r`n"))
 

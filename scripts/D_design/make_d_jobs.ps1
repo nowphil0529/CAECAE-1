@@ -36,7 +36,7 @@ foreach ($row in $table) {
         id = $id; group = $d; priority = $prio
         script = 'scripts/D_design/run_d_job.ps1'
         params = [ordered]@{ d_id = $d; H = $h; t = [double]$t; N0 = $n0; size_mm = $SizeMm; fin_t_div = $FinTDiv; mesh_note = $MeshNote; provisional = [bool]$Provisional }
-        needs = [ordered]@{ ansys = $true; ansys_versions = @('2026 R1'); ram_gb = 8; est_minutes = $est; timeout_minutes = 360 }
+        needs = [ordered]@{ ansys = $true; ansys_versions = @('2026 R1', '2025 R2'); ram_gb = 8; est_minutes = $est; timeout_minutes = 360 }
         outputs = @('result.json', 'summary.csv', 'notes.md')
         checks = @(
             [ordered]@{ key = 'status'; equals = 'Done' },

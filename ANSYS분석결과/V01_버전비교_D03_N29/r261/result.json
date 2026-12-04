@@ -1,0 +1,30 @@
+{
+    "status":  "Done",
+    "d_id":  "V01",
+    "H_mm":  15,
+    "t_mm":  0.5,
+    "N0":  29,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  29
+              ],
+    "N_min":  29,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  99.631172180175781,
+    "f_fin_min_Hz":  1874.282413,
+    "f_fin_min_HI":  0,
+    "modal_pass":  true,
+    "modes_per_HI":  24,
+    "fin_mass_g":  35.52952220055,
+    "housing_mass_g":  123.55578498419999,
+    "nodes_max":  10463,
+    "energy_balance_max_abs_pct":  0.00042008743856847269,
+    "mesh_used":  [
+                      "1.25 mm / 2 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "버전 확인 작업: N29 고정 (탐색하지 않음)."
+              ]
+}

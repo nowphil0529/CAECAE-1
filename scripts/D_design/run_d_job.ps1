@@ -150,6 +150,8 @@ try {
 $meshUsed = @(@($thermal.Values) + @($(if ($modal) { $modal })) | Where-Object { $_ } |
     ForEach-Object { '{0} mm / {1} cells{2}' -f $_.mesh_size_used, $_.fin_t_div_used, $(if ($_.edge_hard -eq $false) { ' (body sizing only)' } else { '' }) } | Sort-Object -Unique)
 $first = '{0} mm / {1} cells' -f $size, [math]::Max($tdiv, [math]::Ceiling($T / $size - 1e-9))
+$meshPerN = @(@($thermal.Keys | Sort-Object | ForEach-Object { '열 N{0}: {1} mm / {2}칸 ({3} 절점)' -f $_, $thermal[$_].mesh_size_used, $thermal[$_].fin_t_div_used, $thermal[$_].nodes }) + @($(if ($modal) { '모달 N{0}: {1} mm / {2}칸 ({3} 절점)' -f $nMin, $modal.mesh_size_used, $modal.fin_t_div_used, $modal.nodes })))
+$notes += "N별 메시: $($meshPerN -join '; ')"
 if ($meshUsed.Count -gt 1 -or ($meshUsed.Count -eq 1 -and $meshUsed[0] -ne $first)) {
     $notes += "메시: 기본 규칙($first) 대신 $($meshUsed -join ', ') 사용 (절점 한도 또는 메시 실패, 계획 3.3)."
 }
