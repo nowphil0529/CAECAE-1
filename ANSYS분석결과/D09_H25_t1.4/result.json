@@ -1,0 +1,35 @@
+{
+    "status":  "Done",
+    "d_id":  "D09",
+    "H_mm":  25,
+    "t_mm":  1.4,
+    "N0":  18,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  17,
+                  18,
+                  20
+              ],
+    "N_min":  18,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  97.255302429199219,
+    "f_fin_min_Hz":  1814.893376,
+    "f_fin_min_HI":  0,
+    "modal_pass":  true,
+    "modes_per_HI":  24,
+    "fin_mass_g":  102.92272571880001,
+    "housing_mass_g":  190.9489885038,
+    "nodes_max":  21265,
+    "energy_balance_max_abs_pct":  0.00041929329596124271,
+    "mesh_used":  [
+                      "1.25 mm / 2 cells",
+                      "1.5625 mm / 2 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "모달 유효 질량: solver printed participation factors for HI [0, 4, 8] only (no HI 1)",
+                  "N별 메시: 열 N17: 1.25 mm / 2칸 (21265 절점); 열 N18: 1.25 mm / 2칸 (21235 절점); 열 N20: 1.25 mm / 2칸 (19016 절점); 모달 N18: 1.5625 mm / 2칸 (8807 절점)",
+                  "메시: 기본 규칙(1.25 mm / 2 cells) 대신 1.25 mm / 2 cells, 1.5625 mm / 2 cells 사용 (절점 한도 또는 메시 실패, 계획 3.3)."
+              ]
+}
