@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """04_리포트_초안_v1.md -> CAE_Report_NOVA4_초안_v1.docx (previous report's cover and styles).
 Separate file from the Teams-edited 통합안_v1.docx; does not touch it.
-    python3 build_word_draft.py
+    python3 build_word_draft.py [v1|v2]   (default v2)
 """
 import os, re
 import docx
@@ -12,8 +12,10 @@ from docx.shared import Pt, RGBColor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "참고_이전보고서", "MSDE327_Report_Draft_KO_CAECAE_2026-12-04.docx")
-SRC = os.path.join(HERE, "04_리포트_초안_v1.md")
-OUT = os.path.join(HERE, "CAE_Report_NOVA4_초안_v1.docx")
+import sys
+VER = sys.argv[1] if len(sys.argv) > 1 else "v2"
+SRC = os.path.join(HERE, "04_리포트_초안_%s.md" % VER)
+OUT = os.path.join(HERE, "CAE_Report_NOVA4_초안_%s.docx" % VER)
 RED, GREY = RGBColor(0xC0, 0, 0), RGBColor(0x80, 0x80, 0x80)
 
 d = docx.Document(TEMPLATE)
@@ -66,8 +68,8 @@ def toc():
 
 page_break()
 p = d.add_paragraph()
-r = p.add_run("※ AI(Claude Code) 초안 v1, 2026-12-05. 제출 전 팀이 자기 말로 고쳐 쓴다 (Copykiller GPT 검사). "
-              "빨간 [PENDING] = 아직 없는 결과, 회색 작은 글씨 = 그림 출처 메모 (제출 전 삭제). 원본: report/통합안_이재필/04_리포트_초안_v1.md")
+r = p.add_run("※ AI(Claude Code) 초안 " + VER + ", 2026-12-05. 제출 전 팀이 자기 말로 고쳐 쓴다 (Copykiller GPT 검사). "
+              "빨간 [PENDING] = 아직 없는 결과, 회색 작은 글씨 = 그림 출처 메모 (제출 전 삭제). 원본: report/통합안_이재필/04_리포트_초안_" + VER + ".md")
 r.italic = True; r.font.size = Pt(9); r.font.color.rgb = GREY
 d.add_paragraph("Contents", style="Heading 1")
 toc()
