@@ -4,12 +4,13 @@ Updated 2026-12-05 02:43 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 1 | 3 | 0 | 25 | 3 |
+| 0 | 4 | 0 | 25 | 3 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
+| D14c_H30_t2.9_N14_tet | nowphil0529 | 2026 R1 | 12-05 02:43 | 12-05 02:43 |
 | D14_H30_t2.9_N15_all | yuun28848-hub | 2025 R2 | 12-05 01:35 | 12-05 02:41 |
 | F02c_H10_t0.3_N43_nofillet | nowphil0529-2 | 2026 R1 | 12-05 02:40 | 12-05 02:40 |
 | F02f_H10_t0.3_N43_fillet | seongbina02-jpg | 2026 R1 | 12-05 02:22 | 12-05 02:38 |
@@ -19,7 +20,7 @@ Updated 2026-12-05 02:43 by nowphil0529 (times are local).
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | nowphil0529-2 | 2026 R1 | running | F02c_H10_t0.3_N43_nofillet | 12-05 02:40 |
-| nowphil0529 | 2026 R1 | idle |  | 12-05 02:43 |
+| nowphil0529 | 2026 R1 | running | D14c_H30_t2.9_N14_tet | 12-05 02:43 |
 | seongbina02-jpg | 2026 R1 | running | F02f_H10_t0.3_N43_fillet | 12-05 02:38 |
 | yuun28848-hub | 2025 R2 | running | D14_H30_t2.9_N15_all | 12-05 02:41 |
 
