@@ -1,0 +1,45 @@
+{
+    "job":  "D19_H40_t4.2_N11_all",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "b69002f",
+    "started":  "2026-12-04T12:14:51Z",
+    "ended":  "2026-12-04T13:02:18Z",
+    "minutes":  47.41,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "d_id":  "D19",
+                   "H":  40,
+                   "t":  4.2,
+                   "N0":  11,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
+                   "provisional":  false
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "value":  43545,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "value":  0.00041956945496801623,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\D19_H40_t4.2_N11_all"
+}
