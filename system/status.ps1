@@ -16,7 +16,7 @@ function Get-Jobs([string]$state) {
         ForEach-Object { Read-JsonFile $_.FullName } | Where-Object { $_.id -like "$Filter*" })
 }
 $st = [ordered]@{}
-foreach ($s in 'queue', 'running', 'review', 'done', 'failed') { $st[$s] = Get-Jobs $s }
+foreach ($s in 'queue', 'running', 'review', 'done', 'failed') { $st[$s] = @(Get-Jobs $s) }   # @(): one job would unroll to a single object (no .Count, PS 5.1)
 Write-Host ("{0:yyyy-MM-dd HH:mm}  queue {1}, running {2}, review {3}, done {4}, failed {5}" -f (Get-Date),
     $st.queue.Count, $st.running.Count, $st.review.Count, $st.done.Count, $st.failed.Count)
 
