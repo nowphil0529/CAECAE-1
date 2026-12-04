@@ -81,7 +81,7 @@ foreach ($lv in ($levels -split ',')) {
             if (Test-Path "$dir\$f") {
                 $ll = @(Get-Content "$dir\$f" -ErrorAction SilentlyContinue)
                 $fl = [array]::IndexOf($ll, @($ll | Where-Object { $_ -match 'FAILED' } | Select-Object -First 1)[0])
-                $ex = if ($fl -ge 0) { $ll[$fl..([math]::Min($ll.Count - 1, $fl + 25))] } else { $ll | Select-Object -Last 12 }
+                $ex = if ($fl -ge 0) { $ll[([math]::Max(0, $fl - 12))..([math]::Min($ll.Count - 1, $fl + 25))] } else { $ll | Select-Object -Last 12 }
                 Say "  --- $f ($($ll.Count) lines) ---"
                 $ex | ForEach-Object { Say "    $_" }
             } else { Say "  --- $f missing ---" }

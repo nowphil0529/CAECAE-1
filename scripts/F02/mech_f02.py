@@ -108,6 +108,18 @@ def solve(an, files):
     done = "RUN COMPLETED" in txt.upper()
     log("%s: status %s, run completed %s, dir %s" % (an.Name, status, done, wd))
     if status != "Done" or not done:
+        # the reason: *** ERROR *** blocks of solve.out and the Mechanical messages (logs are not committed,
+        # run_f02_job.ps1 prints the lines around FAILED)
+        lines = txt.splitlines()
+        for i, l in enumerate(lines):
+            if "*** ERROR" in l:
+                log("solve.out: " + " | ".join(x.strip() for x in lines[i:i + 6] if x.strip()))
+        if not txt:
+            log("solve.out missing in %s" % wd)
+        for msg in ExtAPI.Application.Messages:
+            sv = str(msg.Severity)
+            if "Error" in sv or "Warning" in sv:
+                log("message [%s]: %s" % (sv, msg.DisplayString))
         raise Exception("%s solve not done" % an.Name)
     return wd, txt
 
@@ -624,10 +636,14 @@ try:
     save()
 
     # ---- 3) modal with pre-stress, 4) modal without pre-stress (same mesh)
-    def run_modal(an, tag):
-        fxm = an.AddFixedSupport()
-        fxm.Location = sel([f.Id for f in rear_wall])
-        fxm.Name = "Fixed - rear wall end face (fin end free)"
+    def run_modal(an, tag, support=True):
+        # pre-stressed (linear perturbation) modal: the supports of the static are carried over, so the first try
+        # adds none (F02b: with its own Fixed Support the pre-stressed modal did not solve); see the calls below
+        if support:
+            fxm = an.AddFixedSupport()
+            fxm.Location = sel([f.Id for f in rear_wall])
+            fxm.Name = "Fixed - rear wall end face (fin end free)"
+        OUT["modal_own_support_%s" % tag] = support
         aset = an.AnalysisSettings
         aset.MaximumModesToFind = MODES
         aset.HarmonicIndexRange = CyclicHarmonicIndex.Manual
@@ -646,7 +662,7 @@ try:
             x = [s.strip() for s in line.split(",")]
             if len(x) == 4:
                 rows.append((int(float(x[0])), int(float(x[1])), float(x[2]), float(x[3])))
-        if len(rows) != (HI_MAX + 1) * MODES or min(r[2] for r in rows) <= 0:
+        if len(rows) != (HI_MAX + 1) * MODES or min(r[2] for r in rows) < 1.0:   # < 1 Hz: rigid body (no support)
             raise Exception("%s mode list incomplete (%d rows)" % (tag, len(rows)))
         f = open(STEP + u"\\modes_%s.csv" % tag, "w")
         f.write("harmonic_index,mode,freq_Hz,tip_wall_ratio,type\n")
@@ -660,7 +676,17 @@ try:
         log("modal %s: lowest fin mode %s, fin modes %d of %d" % (tag, lf, len(fins), len(rows)))
         return msol, mdef, rows, lf
 
-    psol, pdef, prow, plf = run_modal(mp_an, "prestress")
+    try:
+        psol, pdef, prow, plf = run_modal(mp_an, "prestress", support=False)
+    except Exception:
+        log("pre-stressed modal without its own support failed: %s; retry with the Fixed Support"
+            % traceback.format_exc().splitlines()[-1])
+        for c in list(mp_an.Solution.Children):
+            try:
+                c.Delete()
+            except Exception:
+                pass
+        psol, pdef, prow, plf = run_modal(mp_an, "prestress", support=True)
     fsol, fdef, frow, flf = run_modal(mf_an, "free")
     if plf and flf:
         OUT["f_change_pct"] = (plf[2] / flf[2] - 1.0) * 100.0
