@@ -1,0 +1,5 @@
+id,H_mm,t_mm,N,gap_mm,nodes,elements,Tmax_C,Tmax_location,energy_balance_pct,thermal_pass,f_fin_min_Hz,f_fin_min_HI,modal_pass,modes_per_HI,fin_mass_g,housing_mass_g,run_by,run_date
+D14c_H30_t2.9_N14_tet,30,2.9,14,9.442,29562,5691,99.0132,r 24.75 mm z 60.50 mm,-0.0004,True,2257.38,0,True,24,199.04,287.07,nowphil0529,2026-12-05
+D14_H30_t2.9_N15_all (earlier run, 2025 R2),30,2.9,13,10.391,31328,6042,103.4928,r 24.75 mm z 60.50 mm,-0.0004,False,,,,,184.83,272.85,yuun28848-hub,2026-12-05
+D14_H30_t2.9_N15_all (earlier run, 2025 R2),30,2.9,15,8.619,27760,5293,95.0203,r 24.75 mm z 60.50 mm,-0.0004,True,,,,,213.26,301.29,yuun28848-hub,2026-12-05
+D14_H30_t2.9_N15_all (earlier run, 2025 R2),30,2.9,17,7.264,27946,5370,88.2035,r 24.75 mm z 60.50 mm,-0.0004,True,,,,,241.70,329.72,yuun28848-hub,2026-12-05
