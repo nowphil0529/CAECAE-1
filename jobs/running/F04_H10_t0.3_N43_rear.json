@@ -42,5 +42,12 @@
                    }
                ],
     "max_retries":  1,
-    "added":  "2026-12-04T17:08:28Z"
+    "added":  "2026-12-04T17:08:28Z",
+    "claim":  {
+                  "worker":  "seongbina02-jpg",
+                  "ansys":  "2026 R1",
+                  "token":  "57cde35c2286",
+                  "started":  "2026-12-04T17:14:44Z",
+                  "heartbeat":  "2026-12-04T17:14:44Z"
+              }
 }
