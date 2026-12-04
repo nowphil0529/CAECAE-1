@@ -1,0 +1,4 @@
+id,H_mm,t_mm,N,gap_mm,nodes,elements,Tmax_C,Tmax_location,energy_balance_pct,thermal_pass,f_fin_min_Hz,f_fin_min_HI,modal_pass,modes_per_HI,fin_mass_g,housing_mass_g,run_by,run_date
+D06_H20_t0.9_N22_all,20,0.9,21,7.328,12433,1977,101.4705,r 24.75 mm z 60.50 mm,-0.0004,False,,,,,61.75,149.78,seongbina02-jpg,2026-12-05
+D06_H20_t0.9_N22_all,20,0.9,22,6.954,12403,1971,98.7183,r 24.75 mm z 60.50 mm,-0.0004,True,1862.54,0,True,24,64.69,152.72,seongbina02-jpg,2026-12-05
+D06_H20_t0.9_N22_all,20,0.9,24,6.299,13027,2124,93.7618,r 24.75 mm z 60.50 mm,-0.0004,True,,,,,70.57,158.60,seongbina02-jpg,2026-12-05
