@@ -1,0 +1,46 @@
+{
+    "id":  "D06_H20_t0.9_N22_all",
+    "group":  "D06",
+    "priority":  3,
+    "script":  "scripts/D_design/run_d_job.ps1",
+    "params":  {
+                   "d_id":  "D06",
+                   "H":  20,
+                   "t":  0.9,
+                   "N0":  22,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
+                   "provisional":  false
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  40,
+                  "timeout_minutes":  360
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "max":  64000
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1
+                   }
+               ],
+    "max_retries":  1,
+    "added":  "2026-12-04T11:57:59Z"
+}
