@@ -4,19 +4,20 @@ Updated 2026-12-05 04:14 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 1 | 1 | 1 | 26 | 5 |
+| 0 | 2 | 1 | 26 | 5 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
 | F02g_H10_t0.3_N43_fillet_F12 | nowphil0529 | 2026 R1 | 12-05 04:07 | 12-05 04:12 |
+| F02h_H10_t0.3_N43_fillet_R0.15_F10 | nowphil0529-2 | 2026 R1 | 12-05 04:14 | 12-05 04:14 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
-| nowphil0529-2 | 2026 R1 | idle |  | 12-05 04:14 |
+| nowphil0529-2 | 2026 R1 | running | F02h_H10_t0.3_N43_fillet_R0.15_F10 | 12-05 04:14 |
 | nowphil0529 | 2026 R1 | running | F02g_H10_t0.3_N43_fillet_F12 | 12-05 04:12 |
 | seongbina02-jpg | 2026 R1 | idle |  | 12-05 04:12 |
 | yuun28848-hub | 2025 R2 | idle |  | 12-05 03:58 |
