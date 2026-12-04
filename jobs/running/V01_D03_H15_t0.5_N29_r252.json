@@ -39,5 +39,12 @@
                    }
                ],
     "max_retries":  1,
-    "added":  "2026-12-04T12:56:41Z"
+    "added":  "2026-12-04T12:56:41Z",
+    "claim":  {
+                  "worker":  "yuun28848-hub",
+                  "ansys":  "2025 R2",
+                  "token":  "fca7dde1a33f",
+                  "started":  "2026-12-04T13:02:04Z",
+                  "heartbeat":  "2026-12-04T13:02:04Z"
+              }
 }
