@@ -43,11 +43,14 @@
                ],
     "max_retries":  1,
     "added":  "2026-12-04T11:57:59Z",
-    "claim":  {
-                  "worker":  "seongbina02-jpg",
-                  "ansys":  "2026 R1",
-                  "token":  "6bd33937f8d0",
-                  "started":  "2026-12-04T12:49:55Z",
-                  "heartbeat":  "2026-12-04T13:10:20Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "seongbina02-jpg",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-04T12:49:55Z",
+                         "ended":  "2026-12-04T13:11:46Z",
+                         "result":  "passed",
+                         "error":  ""
+                     }
+                 ]
 }
