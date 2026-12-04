@@ -45,11 +45,14 @@
                ],
     "max_retries":  1,
     "added":  "2026-12-04T17:08:28Z",
-    "claim":  {
-                  "worker":  "nowphil0529",
-                  "ansys":  "2026 R1",
-                  "token":  "f30d8d508247",
-                  "started":  "2026-12-04T17:10:31Z",
-                  "heartbeat":  "2026-12-04T17:40:53Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "nowphil0529",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-04T17:10:31Z",
+                         "ended":  "2026-12-04T17:42:44Z",
+                         "result":  "stopped",
+                         "error":  "stopped by the laptop owner"
+                     }
+                 ]
 }
