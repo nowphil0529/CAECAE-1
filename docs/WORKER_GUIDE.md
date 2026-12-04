@@ -36,7 +36,7 @@
 | 작업자 켜기 (작은 창으로 뜸) | `powershell -ExecutionPolicy Bypass -File C:\cfdwork\cae-worker\repo\system\start_worker.ps1` |
 | 지금 작업만 끝내고 끄기 | `...\system\stop_worker.ps1` |
 | 바로 끄기 (작업은 대기열로 돌아가 다른 노트북이 함) | `...\system\stop_worker.ps1 -Now` |
-| 현황 보기 | GitHub의 `queue` 브랜치 `STATUS.md` |
+| 현황 보기 | GitHub의 `queue` 브랜치 `STATUS.md`, 또는 `...\system\status.ps1` (누가 무엇을 몇 분째, 끝난 작업의 N_min·온도·진동수·핀 무게, 실패 이유) |
 
 - 노트북을 들고 나가기 전에는 강제 종료하지 말고 `stop_worker.ps1 -Now`를 쓴다.
 - 그냥 닫아도 30분 뒤 다른 노트북이 그 작업을 이어받는다. 다만 그동안 시간이 낭비된다.
