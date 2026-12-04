@@ -1,0 +1,49 @@
+{
+    "id": "D10b_H25_t1.7_N17_modalfix",
+    "group": "D10b",
+    "priority": 1,
+    "script": "scripts/D_design/run_d_job.ps1",
+    "params": {
+        "d_id": "D10",
+        "H": 25,
+        "t": 1.7,
+        "N0": 18,
+        "size_mm": 1.25,
+        "fin_t_div": 2,
+        "mesh_note": "M00 rule first; modal fallback extended (D10 cyclic mesh NotSolved): nearby sizes, +1 fin cell, then patch-conforming tetrahedra",
+        "provisional": false,
+        "fixed_N": 17,
+        "fixed_N_note": "D10 재실행: N17 고정 (앞선 두 번의 실행에서 열해석 N16 탈락, N17 통과 99.53 °C). 모달 메시가 순환대칭 면 맞춤에서 16가지 모두 NotSolved라 메시 후보(크기 ×0.8~×1.4, 핀 두께 칸 +1)와 사면체 메시 단계를 추가함."
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1",
+            "2025 R2"
+        ],
+        "ram_gb": 8,
+        "est_minutes": 60,
+        "timeout_minutes": 360
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "nodes_max",
+            "max": 64000
+        },
+        {
+            "key": "energy_balance_max_abs_pct",
+            "max": 1
+        }
+    ],
+    "max_retries": 1,
+    "added": "2026-12-04T16:57:25Z"
+}
