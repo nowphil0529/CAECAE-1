@@ -1,0 +1,45 @@
+{
+    "id":  "F02f_H10_t0.3_N43_fillet",
+    "group":  "F02f",
+    "priority":  3,
+    "script":  "scripts/F02_fillet/run_f02f_job.ps1",
+    "params":  {
+                   "f_id":  "F02",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "",
+                   "note":  "F02 필렛 비교 (계획 2.3): R = 0 기준 + R = 0.15 mm(0.5t), 0.3 mm(t), 필렛 원호 분할 2/4/8/16. 열응력만 (예응력 모달은 F02b 필렛 없음)"
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  90,
+                  "timeout_minutes":  300
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "max":  64000
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1
+                   }
+               ],
+    "max_retries":  1,
+    "added":  "2026-12-04T17:08:28Z"
+}
