@@ -9,7 +9,7 @@
     "cores":  10,
     "ram_gb":  16,
     "registered":  "2026-12-04T12:07:17Z",
-    "last_seen":  "2026-12-04T13:01:31Z",
-    "state":  "running",
-    "job":  "D19_H40_t4.2_N11_all"
+    "last_seen":  "2026-12-04T13:02:26Z",
+    "state":  "idle",
+    "job":  ""
 }
