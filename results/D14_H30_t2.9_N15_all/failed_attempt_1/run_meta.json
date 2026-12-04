@@ -1,0 +1,28 @@
+{
+    "job":  "D14_H30_t2.9_N15_all",
+    "worker":  "yuun28848-hub",
+    "github":  "yuun28848-hub",
+    "computer":  "DESKTOP-P0QCH88",
+    "ansys":  "2025 R2",
+    "main_commit":  "b0a6026",
+    "started":  "2026-12-04T14:44:14Z",
+    "ended":  "2026-12-04T16:34:53Z",
+    "minutes":  110.5,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "d_id":  "D14",
+                   "H":  30,
+                   "t":  2.9,
+                   "N0":  15,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
+                   "provisional":  false
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\D14_H30_t2.9_N15_all"
+}
