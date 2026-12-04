@@ -1,0 +1,15 @@
+{
+    "name":  "yuun28848-hub",
+    "github":  "yuun28848-hub",
+    "machine_id":  "DESKTOP-P0QCH88-f98601f1",
+    "computer":  "DESKTOP-P0QCH88",
+    "ansys":  [
+                  "2025 R2"
+              ],
+    "cores":  8,
+    "ram_gb":  15,
+    "registered":  "2026-12-04T13:01:38Z",
+    "last_seen":  "2026-12-04T13:01:38Z",
+    "state":  "installed",
+    "job":  null
+}
