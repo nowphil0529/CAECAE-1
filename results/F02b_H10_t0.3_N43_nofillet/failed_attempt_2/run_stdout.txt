@@ -1,0 +1,124 @@
+2026-12-05 02:23:37  job F02b_H10_t0.3_N43_nofillet: D01 H 10 t 0.3 N 43, levels 1.25:2,0.8:3,0.625:4, modes per HI 6, ANSYS 2026 R1
+job F02b_H10_t0.3_N43_nofillet: D01 H 10 t 0.3 N 43, levels 1.25:2,0.8:3,0.625:4, modes per HI 6, ANSYS 2026 R1
+2026-12-05 02:23:37  level 1.25 mm / fin thickness 2 ...
+level 1.25 mm / fin thickness 2 ...
+2026-12-05 02:29:14    5.6 min: NOT solved: Exception: Modal solve not done
+  5.6 min: NOT solved: Exception: Modal solve not done
+2026-12-05 02:29:14    --- wb_log.txt (7 lines) ---
+  --- wb_log.txt (7 lines) ---
+2026-12-05 02:29:14      start 2026-12-05 오전 2:24:20  F02 level size 1.25 mm
+    start 2026-12-05 오전 2:24:20  F02 level size 1.25 mm
+2026-12-05 02:29:14      geometry: True
+    geometry: True
+2026-12-05 02:29:14      material created (k, rho, E, nu, alpha secant)
+    material created (k, rho, E, nu, alpha secant)
+2026-12-05 02:29:14      systems linked: thermal -> static (temperature) -> modal (pre-stress); free modal shares the model
+    systems linked: thermal -> static (temperature) -> modal (pre-stress); free modal shares the model
+2026-12-05 02:29:14      mechanical opened
+    mechanical opened
+2026-12-05 02:29:14      mechanical script finished
+    mechanical script finished
+2026-12-05 02:29:14      end 2026-12-05 오전 2:28:41
+    end 2026-12-05 오전 2:28:41
+2026-12-05 02:29:14    --- mech_log.txt (28 lines) ---
+  --- mech_log.txt (28 lines) ---
+2026-12-05 02:29:14      FAILED
+    FAILED
+2026-12-05 02:29:14      Traceback (most recent call last):
+    Traceback (most recent call last):
+2026-12-05 02:29:14        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L1.25\wb_project\f02_level_files\dp0\global\MECH\5d3fe150-d716-4ba3-b3fb-18c4d2fd645c.py", line 675, in <module>
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L1.25\wb_project\f02_level_files\dp0\global\MECH\5d3fe150-d716-4ba3-b3fb-18c4d2fd645c.py", line 675, in <module>
+2026-12-05 02:29:15          psol, pdef, prow, plf = run_modal(mp_an, "prestress")
+        psol, pdef, prow, plf = run_modal(mp_an, "prestress")
+2026-12-05 02:29:15        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L1.25\wb_project\f02_level_files\dp0\global\MECH\5d3fe150-d716-4ba3-b3fb-18c4d2fd645c.py", line 653, in run_modal
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L1.25\wb_project\f02_level_files\dp0\global\MECH\5d3fe150-d716-4ba3-b3fb-18c4d2fd645c.py", line 653, in run_modal
+2026-12-05 02:29:15          wd, txt = solve(an, ["m_modes_%s.csv" % tag])
+        wd, txt = solve(an, ["m_modes_%s.csv" % tag])
+2026-12-05 02:29:15        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L1.25\wb_project\f02_level_files\dp0\global\MECH\5d3fe150-d716-4ba3-b3fb-18c4d2fd645c.py", line 123, in solve
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L1.25\wb_project\f02_level_files\dp0\global\MECH\5d3fe150-d716-4ba3-b3fb-18c4d2fd645c.py", line 123, in solve
+2026-12-05 02:29:15          raise Exception("%s solve not done" % an.Name)
+        raise Exception("%s solve not done" % an.Name)
+2026-12-05 02:29:15      Exception: Modal solve not done
+    Exception: Modal solve not done
+2026-12-05 02:29:15  level 0.8 mm / fin thickness 3 ...
+level 0.8 mm / fin thickness 3 ...
+2026-12-05 02:34:35    5.3 min: NOT solved: Exception: Modal solve not done
+  5.3 min: NOT solved: Exception: Modal solve not done
+2026-12-05 02:34:35    --- wb_log.txt (7 lines) ---
+  --- wb_log.txt (7 lines) ---
+2026-12-05 02:34:35      start 2026-12-05 오전 2:29:56  F02 level size 0.8 mm
+    start 2026-12-05 오전 2:29:56  F02 level size 0.8 mm
+2026-12-05 02:34:35      geometry: True
+    geometry: True
+2026-12-05 02:34:35      material created (k, rho, E, nu, alpha secant)
+    material created (k, rho, E, nu, alpha secant)
+2026-12-05 02:34:35      systems linked: thermal -> static (temperature) -> modal (pre-stress); free modal shares the model
+    systems linked: thermal -> static (temperature) -> modal (pre-stress); free modal shares the model
+2026-12-05 02:34:35      mechanical opened
+    mechanical opened
+2026-12-05 02:34:35      mechanical script finished
+    mechanical script finished
+2026-12-05 02:34:35      end 2026-12-05 오전 2:34:02
+    end 2026-12-05 오전 2:34:02
+2026-12-05 02:34:35    --- mech_log.txt (28 lines) ---
+  --- mech_log.txt (28 lines) ---
+2026-12-05 02:34:35      FAILED
+    FAILED
+2026-12-05 02:34:35      Traceback (most recent call last):
+    Traceback (most recent call last):
+2026-12-05 02:34:35        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.8\wb_project\f02_level_files\dp0\global\MECH\4994d2cc-7b40-480e-b55f-1c738155b493.py", line 675, in <module>
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.8\wb_project\f02_level_files\dp0\global\MECH\4994d2cc-7b40-480e-b55f-1c738155b493.py", line 675, in <module>
+2026-12-05 02:34:35          psol, pdef, prow, plf = run_modal(mp_an, "prestress")
+        psol, pdef, prow, plf = run_modal(mp_an, "prestress")
+2026-12-05 02:34:35        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.8\wb_project\f02_level_files\dp0\global\MECH\4994d2cc-7b40-480e-b55f-1c738155b493.py", line 653, in run_modal
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.8\wb_project\f02_level_files\dp0\global\MECH\4994d2cc-7b40-480e-b55f-1c738155b493.py", line 653, in run_modal
+2026-12-05 02:34:35          wd, txt = solve(an, ["m_modes_%s.csv" % tag])
+        wd, txt = solve(an, ["m_modes_%s.csv" % tag])
+2026-12-05 02:34:35        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.8\wb_project\f02_level_files\dp0\global\MECH\4994d2cc-7b40-480e-b55f-1c738155b493.py", line 123, in solve
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.8\wb_project\f02_level_files\dp0\global\MECH\4994d2cc-7b40-480e-b55f-1c738155b493.py", line 123, in solve
+2026-12-05 02:34:35          raise Exception("%s solve not done" % an.Name)
+        raise Exception("%s solve not done" % an.Name)
+2026-12-05 02:34:35      Exception: Modal solve not done
+    Exception: Modal solve not done
+2026-12-05 02:34:35  level 0.625 mm / fin thickness 4 ...
+level 0.625 mm / fin thickness 4 ...
+2026-12-05 02:40:07    5.5 min: NOT solved: Exception: Modal solve not done
+  5.5 min: NOT solved: Exception: Modal solve not done
+2026-12-05 02:40:07    --- wb_log.txt (7 lines) ---
+  --- wb_log.txt (7 lines) ---
+2026-12-05 02:40:07      start 2026-12-05 오전 2:35:18  F02 level size 0.625 mm
+    start 2026-12-05 오전 2:35:18  F02 level size 0.625 mm
+2026-12-05 02:40:07      geometry: True
+    geometry: True
+2026-12-05 02:40:07      material created (k, rho, E, nu, alpha secant)
+    material created (k, rho, E, nu, alpha secant)
+2026-12-05 02:40:07      systems linked: thermal -> static (temperature) -> modal (pre-stress); free modal shares the model
+    systems linked: thermal -> static (temperature) -> modal (pre-stress); free modal shares the model
+2026-12-05 02:40:07      mechanical opened
+    mechanical opened
+2026-12-05 02:40:07      mechanical script finished
+    mechanical script finished
+2026-12-05 02:40:07      end 2026-12-05 오전 2:39:34
+    end 2026-12-05 오전 2:39:34
+2026-12-05 02:40:07    --- mech_log.txt (28 lines) ---
+  --- mech_log.txt (28 lines) ---
+2026-12-05 02:40:07      FAILED
+    FAILED
+2026-12-05 02:40:07      Traceback (most recent call last):
+    Traceback (most recent call last):
+2026-12-05 02:40:07        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.625\wb_project\f02_level_files\dp0\global\MECH\99940b1d-0856-4351-9053-dd4d8c201c70.py", line 675, in <module>
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.625\wb_project\f02_level_files\dp0\global\MECH\99940b1d-0856-4351-9053-dd4d8c201c70.py", line 675, in <module>
+2026-12-05 02:40:07          psol, pdef, prow, plf = run_modal(mp_an, "prestress")
+        psol, pdef, prow, plf = run_modal(mp_an, "prestress")
+2026-12-05 02:40:07        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.625\wb_project\f02_level_files\dp0\global\MECH\99940b1d-0856-4351-9053-dd4d8c201c70.py", line 653, in run_modal
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.625\wb_project\f02_level_files\dp0\global\MECH\99940b1d-0856-4351-9053-dd4d8c201c70.py", line 653, in run_modal
+2026-12-05 02:40:07          wd, txt = solve(an, ["m_modes_%s.csv" % tag])
+        wd, txt = solve(an, ["m_modes_%s.csv" % tag])
+2026-12-05 02:40:07        File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.625\wb_project\f02_level_files\dp0\global\MECH\99940b1d-0856-4351-9053-dd4d8c201c70.py", line 123, in solve
+      File "C:\cfdwork\cae-worker\work\F02b_H10_t0.3_N43_nofillet\L0.625\wb_project\f02_level_files\dp0\global\MECH\99940b1d-0856-4351-9053-dd4d8c201c70.py", line 123, in solve
+2026-12-05 02:40:07          raise Exception("%s solve not done" % an.Name)
+        raise Exception("%s solve not done" % an.Name)
+2026-12-05 02:40:07      Exception: Modal solve not done
+    Exception: Modal solve not done
+2026-12-05 02:40:07  end: status Failed
+end: status Failed
