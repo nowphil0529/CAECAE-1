@@ -1,0 +1,20 @@
+{
+    "status":  "Done",
+    "f_id":  "F04",
+    "H_mm":  10,
+    "t_mm":  0.3,
+    "N":  43,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "Tmax_adiabatic_C":  99.118888854980469,
+    "Tmax_h49_C":  98.1290512084961,
+    "Tmax_difference_K":  -0.989837646484375,
+    "T_inner_avg_adiabatic_C":  97.6107951448164,
+    "T_inner_avg_h49_C":  96.92413097119514,
+    "nodes_max":  7773,
+    "energy_balance_max_abs_pct":  0.0004198641271546677,
+    "ansys":  "2026 R1",
+    "notes":  [
+
+              ]
+}

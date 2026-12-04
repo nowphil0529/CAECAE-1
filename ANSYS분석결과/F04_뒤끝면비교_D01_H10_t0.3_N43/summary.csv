@@ -1,0 +1,3 @@
+case,rear_end,Tmax_C,Tmax_location,T_inner_avg_C,Q_convection_sector_W,energy_balance_pct,nodes
+rear_adiabatic,adiabatic,99.1189,r 24.75 z 60.5,97.6108,-5.04649,-0.0004,7773
+rear_h49,h 49,98.1291,r 24.75 z 53.13,96.9241,-5.04649,-0.0004,7773
