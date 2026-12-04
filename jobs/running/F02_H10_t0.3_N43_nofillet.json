@@ -53,5 +53,12 @@
                          "result":  "failed",
                          "error":  "script exit code 1"
                      }
-                 ]
+                 ],
+    "claim":  {
+                  "worker":  "seongbina02-jpg",
+                  "ansys":  "2026 R1",
+                  "token":  "886bde9cddf7",
+                  "started":  "2026-12-04T16:51:45Z",
+                  "heartbeat":  "2026-12-04T16:51:45Z"
+              }
 }
