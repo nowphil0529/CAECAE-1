@@ -1,0 +1,26 @@
+{
+    "status":  "Failed",
+    "f_id":  "F02",
+    "d_id":  "D01",
+    "H_mm":  10,
+    "t_mm":  0.3,
+    "N":  43,
+    "levels":  "1.25:2,0.8:3,0.625:4",
+    "modes_per_HI":  6,
+    "levels_done":  [
+
+                    ],
+    "nodes_max":  null,
+    "energy_balance_max_abs_pct":  null,
+    "Tmax_C":  null,
+    "seqv_wall_mid_nocorner_avg_MPa":  null,
+    "f_fin_min_free_Hz":  null,
+    "f_fin_min_prestress_Hz":  null,
+    "f_change_pct":  null,
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "L1.25 실패: no level_result.json (logs\\L1.25_*.txt)",
+                  "L0.8 실패: no level_result.json (logs\\L0.8_*.txt)",
+                  "L0.625 실패: no level_result.json (logs\\L0.625_*.txt)"
+              ]
+}
