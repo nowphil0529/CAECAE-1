@@ -1,0 +1,45 @@
+{
+    "id":  "D16_H35_t3.2_N13_all",
+    "group":  "D16",
+    "priority":  2,
+    "script":  "scripts/D_design/run_d_job.ps1",
+    "params":  {
+                   "d_id":  "D16",
+                   "H":  35,
+                   "t":  3.2,
+                   "N0":  13,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "provisional: M00 not finished",
+                   "provisional":  true
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  60,
+                  "timeout_minutes":  360
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "max":  64000
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1
+                   }
+               ],
+    "max_retries":  1
+}

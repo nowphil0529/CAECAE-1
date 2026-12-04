@@ -1,0 +1,77 @@
+# encoding: utf-8
+# Release 26.1
+# Workbench journal for one D-job step: sector geometry (SpaceClaim from Workbench) -> one analysis.
+# Parameters: file named by environment variable D_STEP_FILE (key=value lines):
+#   kind = thermal | modal, H, t, N, size_mm, fin_t_div, stepdir, scripts (folder of this journal)
+# Run (run_d_job.ps1 does it):  RunWB2.exe -I -X -R wb_d_step.wbjn
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+P = {}
+for line in System.IO.File.ReadAllLines(System.Environment.GetEnvironmentVariable("D_STEP_FILE")):
+    if "=" in line:
+        k, v = line.split("=", 1)
+        P[k.strip()] = v.strip()
+STEP = P["stepdir"]
+SCRIPTS = P["scripts"]
+KIND = P["kind"]
+LOGFILE = STEP + u"\\wb_log.txt"
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+def q(s):
+    return s.replace(u"\\", u"\\\\")
+
+
+try:
+    log(u"start %s  kind %s" % (System.DateTime.Now, KIND))
+    # ---- geometry: SpaceClaim opened from Workbench (license), saves sector.scdocx (keeps the shared topology)
+    gsys = GetTemplate(TemplateName="Geometry").CreateSystem()
+    gc = gsys.GetContainer(ComponentName="Geometry")
+    gc.Edit(IsSpaceClaimGeometry=True, Interactive=False)
+    gc.RunScript(ScriptFile=SCRIPTS + u"\\sc_d_sector.py", GeometryContainer="Geometry", useAsMacro="true")
+    gc.Exit()
+    gsys.Delete()
+    doc = STEP + u"\\sector.scdocx"
+    ok = System.IO.File.Exists(doc) and System.IO.File.Exists(STEP + u"\\geometry.txt")
+    log(u"geometry script run, sector.scdocx and geometry.txt exist: %s" % ok)
+    if not ok:
+        raise Exception("geometry failed")
+
+    # ---- analysis system
+    if KIND == "thermal":
+        sysA = GetTemplate(TemplateName="Steady-State Thermal", Solver="ANSYS").CreateSystem()
+    else:
+        sysA = GetTemplate(TemplateName="Modal", Solver="ANSYS").CreateSystem()
+    sysA.DisplayText = u"D %s H%s t%s N%s" % (KIND, P["H"], P["t"], P["N"])
+    ed = sysA.GetContainer(ComponentName="Engineering Data")
+    m = ed.CreateMaterial(Name="Al6061_T6")
+    if KIND == "thermal":
+        p = m.CreateProperty(Name="Thermal Conductivity", Behavior="Isotropic",
+                             Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+        p.SetData(Variables=["Thermal Conductivity"], Values=[["167 [W m^-1 C^-1]"]])
+    p = m.CreateProperty(Name="Density", Qualifiers={"Definition": "", "Behavior": ""})
+    p.SetData(Variables=["Density"], Values=[["2700 [kg m^-3]"]])
+    p = m.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                         Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+    p.SetData(Variables=["Young's Modulus"], Values=[["6.89E+10 [Pa]"]])
+    p.SetData(Variables=["Poisson's Ratio"], Values=[["0.33"]])
+    log(u"material created")
+    sysA.GetContainer(ComponentName="Geometry").SetFile(FilePath=doc)
+    Save(FilePath=STEP + u"\\wb_project\\d_step.wbpj", Overwrite=True)
+    sysA.GetComponent(Name="Model").Refresh()
+    model = sysA.GetContainer(ComponentName="Model")
+    model.Edit()
+    log(u"mechanical opened")
+    script = System.IO.File.ReadAllText(SCRIPTS + u"\\mech_d_%s.py" % KIND, System.Text.Encoding.UTF8)
+    head = u"".join([u'P_%s = u"%s"\n' % (k, q(v)) for k, v in P.items()])
+    model.SendCommand(Language="Python", Command=head + script)
+    log(u"mechanical script finished")
+    Save(Overwrite=True)
+    log(u"end %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())

@@ -1,0 +1,45 @@
+{
+    "id":  "D04_H15_t0.6_N29_all",
+    "group":  "D04",
+    "priority":  3,
+    "script":  "scripts/D_design/run_d_job.ps1",
+    "params":  {
+                   "d_id":  "D04",
+                   "H":  15,
+                   "t":  0.6,
+                   "N0":  29,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "provisional: M00 not finished",
+                   "provisional":  true
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  40,
+                  "timeout_minutes":  360
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "max":  64000
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1
+                   }
+               ],
+    "max_retries":  1
+}

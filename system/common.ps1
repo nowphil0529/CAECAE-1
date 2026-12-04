@@ -123,7 +123,7 @@ function Get-AnsysInstalls {
     return @($list | Sort-Object Code -Descending)
 }
 
-$script:AnsysProcPattern = '^(ANSYS\d{3}|AnsysWBU|AnsysFW|RunWB2|SpaceClaim|fluent|fl\d{4,}|cx\d+|cortex|Ansys\.Mechanical.*)$'
+$script:AnsysProcPattern = '^(ANSYS\d{3}|AnsysWBU|AnsysFWW?|RunWB2|SpaceClaim|fluent|fl\d{4,}|cx\d+|cortex|Ansys\.Mechanical.*)$'
 
 function Get-AnsysProcesses {
     @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $script:AnsysProcPattern })
