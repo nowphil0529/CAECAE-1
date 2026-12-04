@@ -1,0 +1,32 @@
+{
+    "status":  "Done",
+    "d_id":  "D13",
+    "H_mm":  30,
+    "t_mm":  2.4,
+    "N0":  15,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  14,
+                  15,
+                  17
+              ],
+    "N_min":  15,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  96.036026000976563,
+    "f_fin_min_Hz":  1988.399788,
+    "f_fin_min_HI":  0,
+    "modal_pass":  true,
+    "modes_per_HI":  24,
+    "fin_mass_g":  176.469336261,
+    "housing_mass_g":  264.495599046,
+    "nodes_max":  23722,
+    "energy_balance_max_abs_pct":  0.00041979276639292351,
+    "mesh_used":  [
+                      "1.25 mm / 2 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+
+              ]
+}
