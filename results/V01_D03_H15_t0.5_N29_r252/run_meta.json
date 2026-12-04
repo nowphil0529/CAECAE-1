@@ -1,0 +1,40 @@
+{
+    "job":  "V01_D03_H15_t0.5_N29_r252",
+    "worker":  "yuun28848-hub",
+    "github":  "yuun28848-hub",
+    "computer":  "DESKTOP-P0QCH88",
+    "ansys":  "2025 R2",
+    "main_commit":  "ad981e0",
+    "started":  "2026-12-04T13:02:04Z",
+    "ended":  "2026-12-04T13:18:25Z",
+    "minutes":  16.26,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "d_id":  "V01",
+                   "H":  15,
+                   "t":  0.5,
+                   "N0":  29,
+                   "fixed_N":  29,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "version check: D03 N29 with the D mesh rule",
+                   "provisional":  false
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "value":  0.0004200938110487939,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\V01_D03_H15_t0.5_N29_r252"
+}
