@@ -199,14 +199,28 @@ try:
     # (Standard, hard edges) -> (ProgramControlled, hard edges) -> (ProgramControlled, body sizing only)
     # -> (Standard, body sizing only) until the mesh is made and the sector stays under the limit.
     # The mesh used is recorded (mesh_size_used, fin_t_div_used, edge_hard, decomposition).
-    cands = [(SIZE, max(TDIV, int(math.ceil(T / SIZE - 1e-9)))), (SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]
+    # D10 (H25 t1.7 N17) failed all 16 of these with the mesh made but state NotSolved (cyclic low / high match):
+    # the first stage also tries nearby sizes (x0.8, x0.88, x1.12, x1.4) and one more fin thickness cell, and a last
+    # stage meshes with patch-conforming tetrahedra (decomposition "Tet"), which match cyclic faces more easily.
+    td0 = max(TDIV, int(math.ceil(T / SIZE - 1e-9)))
+    cands = [(SIZE, td0), (SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]
+    std_cands = cands + [(SIZE, td0 + 1)] + [(SIZE * f, td0) for f in (0.8, 0.88, 1.12, 1.4)]
     body_cands = [(SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]
+    tet_cands = [(SIZE, td0), (SIZE * 0.8, td0 + 1), (SIZE * 1.25, td0)]
     attempts, state = [], None
-    for dname, hard in (("Standard", True), ("ProgramControlled", True), ("ProgramControlled", False), ("Standard", False)):
-        set_decomp(getattr(DecompositionType, dname))
+    for dname, hard in (("Standard", True), ("ProgramControlled", True), ("ProgramControlled", False), ("Standard", False),
+                        ("Tet", True)):
+        if dname == "Tet":
+            meth.Method = MethodType.AllTriAllTet
+            try:
+                meth.Algorithm = MeshMethodAlgorithm.PatchConforming
+            except Exception:
+                log("tet algorithm not set: %s" % traceback.format_exc().splitlines()[-1])
+        else:
+            set_decomp(getattr(DecompositionType, dname))
         eh.Suppressed = not hard
         seen = set()
-        for s_, td_ in (cands if hard else body_cands):
+        for s_, td_ in (tet_cands if dname == "Tet" else std_cands if dname == "Standard" and hard else cands if hard else body_cands):
             if (s_, td_) in seen:
                 continue
             seen.add((s_, td_))
