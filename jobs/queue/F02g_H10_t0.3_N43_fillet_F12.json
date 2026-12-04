@@ -1,0 +1,45 @@
+{
+    "id":  "F02g_H10_t0.3_N43_fillet_F12",
+    "group":  "F02g",
+    "priority":  3,
+    "script":  "scripts/F02_fillet/run_f02f_job.ps1",
+    "params":  {
+                   "f_id":  "F02",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "R0.15_F12:1.25:2:0.15:12:0,R0.3_F12:1.25:2:0.3:12:0",
+                   "note":  "F02f 후속: F16은 노드 한도/메시 실패 -\u003e 필렛 원호 분할 12로 수렴 확인 (R0.15, R0.3). F02f의 F2/F4/F8 결과와 합쳐 판단"
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  40,
+                  "timeout_minutes":  150
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "max":  64000
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1
+                   }
+               ],
+    "max_retries":  1,
+    "added":  "2026-12-04T18:58:19Z"
+}
