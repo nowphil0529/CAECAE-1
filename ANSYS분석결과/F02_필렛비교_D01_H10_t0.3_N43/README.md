@@ -8,7 +8,7 @@
 | 올린 사람 | nowphil0529 (재필) |
 | 해석한 날짜·시각 | 2026-12-05 03:08 ~ 04:19 (F02f, F02g, F02h) |
 | 올린 날짜 | 2026-12-05 |
-| 노트북 / ANSYS 버전 | F02f: LAPTOP-HOQ2L9QL (seongbina02-jpg), F02g·F02h: JAEPHIL (nowphil0529) / ANSYS Student 2026 R1 |
+| 노트북 / ANSYS 버전 | F02f: LAPTOP-HOQ2L9QL (seongbina02-jpg), F02g: JAEPHIL (nowphil0529), F02h: LAPTOP-IOQEC19P (nowphil0529-2) / ANSYS Student 2026 R1 |
 | 돌린 방법 | queue `F02f_H10_t0.3_N43_fillet`, `F02g_H10_t0.3_N43_fillet_F12`, `F02h_H10_t0.3_N43_fillet_R0.15_F10`. 세 작업 모두 일부 케이스가 실패해 queue에서는 failed. 성공한 케이스만 모았다. 원본 `results/F02f_.../failed_attempt_2/`, `results/F02g_.../failed_attempt_1/`, `results/F02h_.../`. 스크립트 `scripts/F02_fillet/` (sc_f02f_sector.py 접선 필렛, mech_f02f.py) |
 
 ## 결과 (핀 뿌리 길이 30~70 % 구간, 절점 평균 von Mises)
