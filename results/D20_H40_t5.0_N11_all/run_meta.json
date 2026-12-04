@@ -1,0 +1,45 @@
+{
+    "job":  "D20_H40_t5.0_N11_all",
+    "worker":  "seongbina02-jpg",
+    "github":  "seongbina02-jpg",
+    "computer":  "LAPTOP-HOQ2L9QL",
+    "ansys":  "2026 R1",
+    "main_commit":  "b69002f",
+    "started":  "2026-12-04T12:25:12Z",
+    "ended":  "2026-12-04T12:49:41Z",
+    "minutes":  24.39,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "d_id":  "D20",
+                   "H":  40,
+                   "t":  5,
+                   "N0":  11,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
+                   "provisional":  false
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "value":  46846,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "value":  0.00042001371558519907,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\D20_H40_t5.0_N11_all"
+}

@@ -1,0 +1,32 @@
+{
+    "status":  "Done",
+    "d_id":  "D20",
+    "H_mm":  40,
+    "t_mm":  5,
+    "N0":  11,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  10,
+                  11,
+                  13
+              ],
+    "N_min":  11,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  95.663864135742188,
+    "f_fin_min_Hz":  1777.612014,
+    "f_fin_min_HI":  5,
+    "modal_pass":  true,
+    "modes_per_HI":  24,
+    "fin_mass_g":  359.710735626,
+    "housing_mass_g":  447.73699835700006,
+    "nodes_max":  46846,
+    "energy_balance_max_abs_pct":  0.00042001371558519907,
+    "mesh_used":  [
+                      "1.25 mm / 4 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "모달 유효 질량: solver printed participation factors for HI [0, 4] only (no HI 1)"
+              ]
+}
