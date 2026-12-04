@@ -1,0 +1,2 @@
+case,fillet_mm,fillet_div,size_mm,fin_t_div,ok,nodes,Tmax_C,seqv_fin_root_mid_avg_MPa,seqv_fin_root_mid_unavg_MPa,seqv_wall_mid_nocorner_avg_MPa,seqv_wall_mid_avg_MPa,path_seqv_max_MPa,seqv_max_avg_MPa,uz_front_absmax_mm,ur_fin_tip_absmax_mm,energy_balance_pct
+R0.15_F10,0.14999999999999999,10,1.25,2,False,44819,,,,,,,,,,

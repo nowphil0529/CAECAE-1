@@ -1,0 +1,8 @@
+2026-12-05 04:10:01  F02 fillet start: H 10 t 0.3 N 43, cases R0.15_F10:1.25:2:0.15:10:0, ANSYS C:\Program Files\ANSYS Inc\ANSYS Student\v261
+F02 fillet start: H 10 t 0.3 N 43, cases R0.15_F10:1.25:2:0.15:10:0, ANSYS C:\Program Files\ANSYS Inc\ANSYS Student\v261
+2026-12-05 04:10:01  case R0.15_F10 : mesh 1.25 mm / 2, fillet 0.15 mm / 10 div, modal 0 ...
+case R0.15_F10 : mesh 1.25 mm / 2, fillet 0.15 mm / 10 div, modal 0 ...
+2026-12-05 04:14:10    4.1 min: NOT solved: Exception: mesh failed (state NotSolved)
+  4.1 min: NOT solved: Exception: mesh failed (state NotSolved)
+2026-12-05 04:14:10  F02 fillet end
+F02 fillet end
