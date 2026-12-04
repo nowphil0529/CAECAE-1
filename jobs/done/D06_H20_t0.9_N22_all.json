@@ -1,12 +1,12 @@
 {
-    "id":  "D07_H20_t1.1_N22_all",
-    "group":  "D07",
+    "id":  "D06_H20_t0.9_N22_all",
+    "group":  "D06",
     "priority":  3,
     "script":  "scripts/D_design/run_d_job.ps1",
     "params":  {
-                   "d_id":  "D07",
+                   "d_id":  "D06",
                    "H":  20,
-                   "t":  1.1,
+                   "t":  0.9,
                    "N0":  22,
                    "size_mm":  1.25,
                    "fin_t_div":  2,
@@ -46,12 +46,16 @@
     "added":  "2026-12-04T11:57:59Z",
     "attempts":  [
                      {
-                         "worker":  "nowphil0529",
+                         "worker":  "seongbina02-jpg",
                          "ansys":  "2026 R1",
-                         "started":  "2026-12-04T14:45:12Z",
-                         "ended":  "2026-12-04T15:03:50Z",
+                         "started":  "2026-12-04T14:42:23Z",
+                         "ended":  "2026-12-04T15:02:40Z",
                          "result":  "passed",
                          "error":  ""
                      }
-                 ]
+                 ],
+    "approved":  {
+                     "by":  "nowphil0529",
+                     "at":  "2026-12-04T15:20:37Z"
+                 }
 }
