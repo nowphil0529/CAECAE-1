@@ -1,0 +1,42 @@
+{
+    "id":  "V01_D03_H15_t0.5_N29_r261",
+    "group":  "V01_r261",
+    "priority":  0,
+    "script":  "scripts/D_design/run_d_job.ps1",
+    "params":  {
+                   "d_id":  "V01",
+                   "H":  15,
+                   "t":  0.5,
+                   "N0":  29,
+                   "fixed_N":  29,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "version check: D03 N29 with the D mesh rule",
+                   "provisional":  false
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  20,
+                  "timeout_minutes":  120
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1
+                   }
+               ],
+    "max_retries":  1
+}
