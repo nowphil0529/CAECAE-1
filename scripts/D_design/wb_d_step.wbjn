@@ -4,9 +4,10 @@
 # Parameters: file named by environment variable D_STEP_FILE (key=value lines):
 #   kind = thermal | modal, H, t, N, size_mm, fin_t_div, stepdir, scripts (folder of this journal)
 # Run (run_d_job.ps1 does it):  RunWB2.exe -I -X -R wb_d_step.wbjn
-SetScriptVersion(Version="26.1.0")
-import traceback
 import System
+_code = System.Environment.GetEnvironmentVariable("CAE_ANSYS_CODE") or "261"
+SetScriptVersion(Version="%s.%s.0" % (_code[:2], _code[2:]))   # 261 -> 26.1.0 (2026 R1), 252 -> 25.2.0 (2025 R2)
+import traceback
 
 P = {}
 for line in System.IO.File.ReadAllLines(System.Environment.GetEnvironmentVariable("D_STEP_FILE")):
@@ -33,7 +34,7 @@ try:
     gsys = GetTemplate(TemplateName="Geometry").CreateSystem()
     gc = gsys.GetContainer(ComponentName="Geometry")
     gc.Edit(IsSpaceClaimGeometry=True, Interactive=False)
-    gc.RunScript(ScriptFile=SCRIPTS + u"\\sc_d_sector.py", GeometryContainer="Geometry", useAsMacro="true")
+    gc.RunScript(ScriptFile=P.get("scfile") or (SCRIPTS + u"\\sc_d_sector.py"), GeometryContainer="Geometry", useAsMacro="true")
     gc.Exit()
     gsys.Delete()
     doc = STEP + u"\\sector.scdocx"

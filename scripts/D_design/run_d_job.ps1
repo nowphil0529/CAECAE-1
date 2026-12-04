@@ -31,6 +31,19 @@ $root = $env:CAE_ANSYS_ROOT
 if (-not $root) { $root = @(Get-AnsysInstalls)[0].Root }
 $wb = Join-Path $root 'Framework\bin\Win64\RunWB2.exe'
 if (-not (Test-Path $wb)) { throw "RunWB2.exe not found under $root" }
+# ANSYS version code (261 = 2026 R1, 252 = 2025 R2): the journal sets its script version from it, and for a
+# version other than 2026 R1 the SpaceClaim script is copied with its API version changed (V261 -> V<code>)
+$code = $env:CAE_ANSYS_CODE
+if (-not $code -and $root -match 'v(\d{3})') { $code = $Matches[1] }
+$env:CAE_ANSYS_CODE = $code
+$scExtra = ''
+if ($code -and $code -ne '261') {
+    $scv = Join-Path $WorkDir "sc_d_sector_v$code.py"
+    New-Item -ItemType Directory -Force $WorkDir | Out-Null
+    $sc = [IO.File]::ReadAllText("$PSScriptRoot\sc_d_sector.py").Replace('API Version = V261', "API Version = V$code").Replace('SpaceClaim.Api.V261', "SpaceClaim.Api.V$code")
+    [IO.File]::WriteAllText($scv, $sc, (New-Object Text.UTF8Encoding $false))
+    $scExtra = "scfile=$scv`r`n"
+}
 if (Test-NonAsciiPath $env:TEMP) { New-Item -ItemType Directory -Force C:\cfdwork\tmp | Out-Null; $env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp' }
 Say "job $($job.id): H $H t $T N0 $N0, mesh $size mm / fin thickness divisions $tdiv, ANSYS $env:CAE_ANSYS_NAME"
 
@@ -38,7 +51,7 @@ function Invoke-Step([string]$Kind, [int]$N, [string]$Extra = '') {
     $dir = Join-Path $WorkDir ("{0}_N{1}" -f $Kind, $N)
     if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
     New-Item -ItemType Directory -Force $dir | Out-Null
-    $txt = "kind=$Kind`r`nH=$H`r`nt=$T`r`nN=$N`r`nsize_mm=$size`r`nfin_t_div=$tdiv`r`nstepdir=$dir`r`nscripts=$PSScriptRoot`r`n$Extra"
+    $txt = "kind=$Kind`r`nH=$H`r`nt=$T`r`nN=$N`r`nsize_mm=$size`r`nfin_t_div=$tdiv`r`nstepdir=$dir`r`nscripts=$PSScriptRoot`r`nansys_code=$code`r`n$scExtra$Extra"
     Write-Utf8File (Join-Path $dir 'step.txt') $txt
     $env:D_STEP_FILE = Join-Path $dir 'step.txt'
     $t0 = Get-Date
@@ -81,6 +94,12 @@ $notes = @()
 $status = 'Done'
 $nMin = $null; $thermalFail = $false; $modal = $null
 try {
+  if ($pr.fixed_N) {
+    # version-check job: one N, no search
+    $nMin = [int]$pr.fixed_N
+    $null = Get-Thermal $nMin
+    $notes += "버전 확인 작업: N$nMin 고정 (탐색하지 않음)."
+  } else {
     $a = Get-Thermal $N0
     $b = Get-Thermal ($N0 + 2)
     if (-not $a.thermal_pass -and $b.thermal_pass) {
@@ -110,6 +129,7 @@ try {
         $notes += "N$N0 통과, N$($N0 + 2) 탈락: 핀이 많을수록 뜨거워지는 비정상 결과. 사람이 확인해야 함."
         $status = 'Anomaly'
     }
+  }
     if ($nMin) {
         $gap = Get-Gap $nMin
         if ($gap -lt $GAP_MIN + 0.3) { $notes += "통과 최소 N$nMin 의 핀 간격 $('{0:N2}' -f $gap) mm: 3.3 mm에 가까움 (계획 7.7, h 보간 대상)." }
