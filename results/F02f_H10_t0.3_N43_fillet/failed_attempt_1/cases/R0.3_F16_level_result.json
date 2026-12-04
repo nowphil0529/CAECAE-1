@@ -1,0 +1,17 @@
+{
+  "H_mm": 10.0, 
+  "N": 43, 
+  "elements": 14905, 
+  "error": "Exception: sector 65320 nodes > 64000 (cyclic duplicate exceeds the student limit)", 
+  "fillet_div": 16, 
+  "fillet_mm": 0.29999999999999999, 
+  "fin_t_div": 2, 
+  "mesh_state": "Solved", 
+  "modal": false, 
+  "modes_per_HI": 6, 
+  "nodes": 65320, 
+  "ok": false, 
+  "size_mm": 1.25, 
+  "skipped": "sector 65320 nodes > 64000 (cyclic duplicate exceeds the student limit)", 
+  "t_mm": 0.29999999999999999
+}

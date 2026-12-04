@@ -1,0 +1,5 @@
+sector_volume_m3=9.402679914e-07
+plain_sector_volume_m3=7.581934779e-07
+fin_volume_m3=1.820745135e-07
+fillet_mm=0.15
+share_topology=True
