@@ -44,11 +44,14 @@
                ],
     "max_retries":  1,
     "added":  "2026-12-04T11:57:59Z",
-    "claim":  {
-                  "worker":  "yuun28848-hub",
-                  "ansys":  "2025 R2",
-                  "token":  "48fd51e56acb",
-                  "started":  "2026-12-04T13:24:50Z",
-                  "heartbeat":  "2026-12-04T14:41:09Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "yuun28848-hub",
+                         "ansys":  "2025 R2",
+                         "started":  "2026-12-04T13:24:50Z",
+                         "ended":  "2026-12-04T14:43:46Z",
+                         "result":  "stopped",
+                         "error":  "stopped by the laptop owner"
+                     }
+                 ]
 }
