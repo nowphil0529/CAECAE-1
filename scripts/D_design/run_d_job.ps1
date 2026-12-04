@@ -128,7 +128,7 @@ try {
 
 # ---- mesh actually used (plan 3.3: section size enlarged / fin thickness cells reduced when over the limit)
 $meshUsed = @(@($thermal.Values) + @($(if ($modal) { $modal })) | Where-Object { $_ } |
-    ForEach-Object { '{0} mm / {1} cells' -f $_.mesh_size_used, $_.fin_t_div_used } | Sort-Object -Unique)
+    ForEach-Object { '{0} mm / {1} cells{2}' -f $_.mesh_size_used, $_.fin_t_div_used, $(if ($_.edge_hard -eq $false) { ' (body sizing only)' } else { '' }) } | Sort-Object -Unique)
 $first = '{0} mm / {1} cells' -f $size, [math]::Max($tdiv, [math]::Ceiling($T / $size - 1e-9))
 if ($meshUsed.Count -gt 1 -or ($meshUsed.Count -eq 1 -and $meshUsed[0] -ne $first)) {
     $notes += "메시: 기본 규칙($first) 대신 $($meshUsed -join ', ') 사용 (절점 한도 또는 메시 실패, 계획 3.3)."

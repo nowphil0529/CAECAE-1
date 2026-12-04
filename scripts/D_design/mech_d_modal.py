@@ -169,6 +169,14 @@ try:
     meth = mesh.AddAutomaticMethod()
     meth.Location = sel([g.Id for g in geos])
     meth.Method = MethodType.MultiZone
+    # MultiZone "Standard" decomposition: with hard edge sizes the two shared-topology bodies were meshed
+    # non-conformally ("A non-conformal mesh has been generated on a shared topology", D18 on 2026-12-04)
+    for _a in [x for x in dir(meth) if "ecompos" in x]:
+        try:
+            setattr(meth, _a, DecompositionType.Standard)
+            log("MultiZone %s = %s" % (_a, getattr(meth, _a)))
+        except Exception:
+            log("MultiZone %s not set: %s" % (_a, traceback.format_exc().splitlines()[-1]))
     bsz = mesh.AddSizing()
     bsz.Location = sel([g.Id for g in geos])
     tedges = [e.Id for e in edges.values() if e.CurveType == GeoCurveTypeEnum.GeoCurveLine
@@ -202,6 +210,21 @@ try:
         if state == "Solved" and mesh.Nodes <= NODE_LIMIT:
             OUT.update({"mesh_size_used": s_, "fin_t_div_used": td_})
             break
+    if "mesh_size_used" not in OUT:
+        # last resort: body sizing only (no hard edge sizes), as before M00; recorded as edge_hard = False
+        eh.Suppressed = True
+        for s_, td_ in [(SIZE, TDIV)] + [(SIZE * f, TDIV) for f in (1.25, 1.6, 2.0)]:
+            bsz.ElementSize = Quantity("%g [mm]" % s_)
+            es.NumberOfDivisions = td_
+            mesh.GenerateMesh()
+            state = str(mesh.ObjectState)
+            attempts.append("%g mm / %d cells, body sizing only: %s, %d nodes" % (s_, td_, state, mesh.Nodes))
+            log("mesh attempt " + attempts[-1])
+            if state == "Solved" and mesh.Nodes <= NODE_LIMIT:
+                OUT.update({"mesh_size_used": s_, "fin_t_div_used": td_, "edge_hard": False})
+                break
+    else:
+        OUT["edge_hard"] = True
     OUT.update({"nodes": int(mesh.Nodes), "elements": int(mesh.Elements), "mesh_state": state,
                 "mesh_attempts": attempts})
     for msg in ExtAPI.Application.Messages:
