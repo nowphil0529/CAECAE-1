@@ -4,12 +4,13 @@ Updated 2026-12-05 01:35 by yuun28848-hub (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 1 | 0 | 0 | 23 | 1 |
+| 0 | 1 | 0 | 23 | 1 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
+| D14_H30_t2.9_N15_all | yuun28848-hub | 2025 R2 | 12-05 01:35 | 12-05 01:35 |
 
 ## Workers
 
@@ -18,7 +19,7 @@ Updated 2026-12-05 01:35 by yuun28848-hub (times are local).
 | nowphil0529-2 | 2026 R1 | stopped |  | 12-05 00:56 |
 | nowphil0529 | 2026 R1 | stopped |  | 12-05 01:26 |
 | seongbina02-jpg | 2026 R1 | idle |  | 12-05 01:23 |
-| yuun28848-hub | 2025 R2 | idle |  | 12-05 01:35 |
+| yuun28848-hub | 2025 R2 | running | D14_H30_t2.9_N15_all | 12-05 01:35 |
 
 ## Failed (needs a person)
 
