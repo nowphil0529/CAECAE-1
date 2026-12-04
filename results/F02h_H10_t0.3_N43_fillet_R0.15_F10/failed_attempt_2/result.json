@@ -1,0 +1,16 @@
+{
+    "status":  "Failed",
+    "f_id":  "F02",
+    "part":  "fillet",
+    "H_mm":  10,
+    "t_mm":  0.3,
+    "N":  43,
+    "cases_ok":  0,
+    "cases_run":  1,
+    "nodes_max":  0,
+    "energy_balance_max_abs_pct":  0,
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "R0.15_F10 ?ㅽ뙣: Exception: mesh failed (state NotSolved)"
+              ]
+}
