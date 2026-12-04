@@ -21,4 +21,4 @@ Updated 2026-12-04 23:43 by yuun28848-hub (times are local).
 | nowphil0529-2 | 2026 R1 | running | D17_H35_t3.9_N13_all | 12-04 23:42 |
 | nowphil0529 | 2026 R1 | running | D05_H15_t0.8_N28_all | 12-04 23:42 |
 | seongbina02-jpg | 2026 R1 | running | D06_H20_t0.9_N22_all | 12-04 23:42 |
-| yuun28848-hub | 2025 R2 | idle |  | 12-04 23:43 |
+| yuun28848-hub | 2025 R2 | stopped |  | 12-04 23:43 |
