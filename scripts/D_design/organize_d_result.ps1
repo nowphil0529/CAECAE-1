@@ -14,6 +14,8 @@ G @('fetch', '-q', 'origin', 'main') | Out-Null
 $res = G @('show', "origin/main:results/$Id/result.json") | ConvertFrom-Json
 $meta = G @('show', "origin/main:results/$Id/run_meta.json") | ConvertFrom-Json
 $p = $Id.Split('_')
+# a re-run job (D10b_..._modalfix) is organized under its design id (result.json d_id): D10_H25_t1.7
+if ($res.d_id) { $p[0] = [string]$res.d_id }
 $folderName = '{0}_{1}_{2}' -f $p[0], $p[1], $p[2]                      # D18_H40_t3.4
 $dst = Join-Path $repo "ANSYS분석결과\$folderName"
 if (Test-Path $dst) { throw "$dst exists (plan 5.1: a re-run goes to a new folder with _재해석2)" }
