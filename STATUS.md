@@ -1,6 +1,6 @@
 # Queue status
 
-Updated 2026-12-04 21:04 by nowphil0529 (times are local).
+Updated 2026-12-04 21:07 by nowphil0529-2 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@ Updated 2026-12-04 21:04 by nowphil0529 (times are local).
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
+| nowphil0529-2 | 2026 R1 | idle |  | 12-04 21:07 |
 | nowphil0529 | 2026 R1 | running | D19_H40_t4.2_N11_all | 12-04 21:04 |
 
 ## Failed (needs a person)
