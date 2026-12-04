@@ -66,6 +66,17 @@ function Invoke-Step([string]$Kind, [int]$N, [string]$Extra = '') {
     }
     if (-not $r -or -not $r.ok) {
         $why = if ($r) { $r.error } else { 'no mech_result.json' }
+        # logs\ is not committed (.gitignore): print the important lines so that run_stdout.txt carries them
+        foreach ($f in 'wb_log.txt', 'mech_log.txt') {
+            $lf = Join-Path $dir $f
+            if (Test-Path $lf) {
+                $ll = @(Get-Content $lf -ErrorAction SilentlyContinue)
+                $fl = [array]::IndexOf($ll, @($ll | Where-Object { $_ -match 'FAILED' } | Select-Object -First 1)[0])
+                $ex = if ($fl -ge 0) { $ll[$fl..([math]::Min($ll.Count - 1, $fl + 25))] } else { $ll | Select-Object -Last 15 }
+                Say "  --- $Kind N$N $f ($($ll.Count) lines) ---"
+                $ex | ForEach-Object { Say "    $_" }
+            } else { Say "  --- $Kind N$N $f missing ---" }
+        }
         throw "$Kind N$N failed: $why (logs\${Kind}_N${N}_*.txt)"
     }
     $g = @{}

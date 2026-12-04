@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Ansys Mechanical (2026 R1 / 2025 R2): one F02 mesh level (plan docs/해석계획/ANSYS_해석계획.md 2.3, 2.4, task F02)
+# Ansys Mechanical (2026 R1 / 2025 R2): one F02 mesh level (plan docs/(analysis plan)/ANSYS plan 2.3, 2.4, task F02)
 # on the sector of scripts/D_design/sc_d_sector.py. Built from scripts/M00/mech_m00.py (same loads, same mesh rule).
 # Model.Analyses: Steady-State Thermal, Static Structural (imported body temperature),
 #   Modal with Pre-Stress from the static solution, Modal without pre-stress (same mesh, for the comparison).

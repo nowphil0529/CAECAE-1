@@ -76,6 +76,16 @@ foreach ($lv in ($levels -split ',')) {
     } else {
         $why = if ($r) { if ($r.skipped) { $r.skipped } else { $r.error } } else { 'no level_result.json' }
         Say "  $min min: NOT solved: $why"
+        # logs\ is not committed (.gitignore): print the important lines so that run_stdout.txt carries them
+        foreach ($f in 'wb_log.txt', 'mech_log.txt') {
+            if (Test-Path "$dir\$f") {
+                $ll = @(Get-Content "$dir\$f" -ErrorAction SilentlyContinue)
+                $fl = [array]::IndexOf($ll, @($ll | Where-Object { $_ -match 'FAILED' } | Select-Object -First 1)[0])
+                $ex = if ($fl -ge 0) { $ll[$fl..([math]::Min($ll.Count - 1, $fl + 25))] } else { $ll | Select-Object -Last 12 }
+                Say "  --- $f ($($ll.Count) lines) ---"
+                $ex | ForEach-Object { Say "    $_" }
+            } else { Say "  --- $f missing ---" }
+        }
         $notes += "$tag 실패: $why (logs\${tag}_*.txt)"
         $status = 'Failed'
     }
