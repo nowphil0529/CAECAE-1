@@ -1,0 +1,2 @@
+id,H_mm,t_mm,N,gap_mm,nodes,elements,Tmax_C,Tmax_location,energy_balance_pct,thermal_pass,f_fin_min_Hz,f_fin_min_HI,modal_pass,modes_per_HI,fin_mass_g,housing_mass_g,run_by,run_date
+D10b_H25_t1.7_N17_modalfix,25,1.7,17,8.464,21265,3843,99.5308,r 24.75 mm z 60.50 mm,-0.0004,True,2120.55,0,True,24,118.04,206.07,seongbina02-jpg,2026-12-05
