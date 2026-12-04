@@ -1,0 +1,15 @@
+{
+    "name":  "seongbina02-jpg",
+    "github":  "seongbina02-jpg",
+    "machine_id":  "LAPTOP-HOQ2L9QL-3dc20c47",
+    "computer":  "LAPTOP-HOQ2L9QL",
+    "ansys":  [
+                  "2026 R1"
+              ],
+    "cores":  8,
+    "ram_gb":  31,
+    "registered":  "2026-12-04T12:24:42Z",
+    "last_seen":  "2026-12-04T12:24:42Z",
+    "state":  "installed",
+    "job":  null
+}
