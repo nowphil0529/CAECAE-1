@@ -1,0 +1,28 @@
+{
+    "job":  "D10_H25_t1.7_N18_all",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "b608d7b",
+    "started":  "2026-12-04T15:31:08Z",
+    "ended":  "2026-12-04T15:55:26Z",
+    "minutes":  24.24,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "d_id":  "D10",
+                   "H":  25,
+                   "t":  1.7,
+                   "N0":  18,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
+                   "provisional":  false
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\D10_H25_t1.7_N18_all"
+}

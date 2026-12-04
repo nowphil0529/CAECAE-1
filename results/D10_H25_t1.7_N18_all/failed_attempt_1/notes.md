@@ -1,0 +1,7 @@
+# D10_H25_t1.7_N18_all 메모
+
+- 경우: H 25 mm, t 1.7 mm, 손계산 N18, 메시 1.25 mm / 핀 두께 2 칸
+- 돌린 N: 16, 17, 18, 20, 통과 최소 N: 17
+
+- 실패: modal N17 failed: Exception: no mesh within 64000 nodes: Standard, hard edges, 1.25 mm / 2 cells: NotSolved, 21265 nodes; Standard, hard edges, 1.5625 mm / 2 cells: NotSolved, 11910 nodes; Standard, hard edges, 2 mm / 2 cells: NotSolved, 6345 nodes; Standard, hard edges, 2.5 mm / 2 cells: NotSolved, 4183 nodes; ProgramControlled, hard edges, 1.25 mm / 2 cells: NotSolved, 21265 nodes; ProgramControlled, hard edges, 1.5625 mm / 2 cells: NotSolved, 11910 nodes; ProgramControlled, hard edges, 2 mm / 2 cells: NotSolved, 6345 nodes; ProgramControlled, hard edges, 2.5 mm / 2 cells: NotSolved, 4183 nodes; ProgramControlled, body sizing only, 1.25 mm / 2 cells: NotSolved, 20832 nodes; ProgramControlled, body sizing only, 1.5625 mm / 2 cells: NotSolved, 12467 nodes; ProgramControlled, body sizing only, 2 mm / 2 cells: NotSolved, 7718 nodes; ProgramControlled, body sizing only, 2.5 mm / 2 cells: NotSolved, 5289 nodes; Standard, body sizing only, 1.25 mm / 2 cells: NotSolved, 20832 nodes; Standard, body sizing only, 1.5625 mm / 2 cells: NotSolved, 12467 nodes; Standard, body sizing only, 2 mm / 2 cells: NotSolved, 7718 nodes; Standard, body sizing only, 2.5 mm / 2 cells: NotSolved, 5289 nodes (logs\modal_N17_*.txt)
+- N별 메시: 열 N16: 1.25 mm / 2칸 (21325 절점); 열 N17: 1.25 mm / 2칸 (21265 절점); 열 N18: 1.25 mm / 2칸 (21190 절점); 열 N20: 1.25 mm / 2칸 (18813 절점)
