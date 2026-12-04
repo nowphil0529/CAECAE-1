@@ -1,25 +1,24 @@
 # Queue status
 
-Updated 2026-12-04 23:27 by nowphil0529 (times are local).
+Updated 2026-12-04 23:42 by seongbina02-jpg (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 6 | 4 | 3 | 12 | 0 |
+| 6 | 3 | 1 | 15 | 0 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| D04_H15_t0.6_N29_all | seongbina02-jpg | 2026 R1 | 12-04 23:21 | 12-04 23:26 |
-| D05_H15_t0.8_N28_all | nowphil0529 | 2026 R1 | 12-04 23:27 | 12-04 23:27 |
-| D14_H30_t2.9_N15_all | yuun28848-hub | 2025 R2 | 12-04 22:24 | 12-04 23:25 |
-| D17_H35_t3.9_N13_all | nowphil0529-2 | 2026 R1 | 12-04 22:47 | 12-04 23:17 |
+| D05_H15_t0.8_N28_all | nowphil0529 | 2026 R1 | 12-04 23:27 | 12-04 23:37 |
+| D14_H30_t2.9_N15_all | yuun28848-hub | 2025 R2 | 12-04 22:24 | 12-04 23:41 |
+| D17_H35_t3.9_N13_all | nowphil0529-2 | 2026 R1 | 12-04 22:47 | 12-04 23:42 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
-| nowphil0529-2 | 2026 R1 | running | D17_H35_t3.9_N13_all | 12-04 23:17 |
-| nowphil0529 | 2026 R1 | running | D05_H15_t0.8_N28_all | 12-04 23:27 |
-| seongbina02-jpg | 2026 R1 | running | D04_H15_t0.6_N29_all | 12-04 23:26 |
-| yuun28848-hub | 2025 R2 | running | D14_H30_t2.9_N15_all | 12-04 23:25 |
+| nowphil0529-2 | 2026 R1 | running | D17_H35_t3.9_N13_all | 12-04 23:42 |
+| nowphil0529 | 2026 R1 | running | D05_H15_t0.8_N28_all | 12-04 23:37 |
+| seongbina02-jpg | 2026 R1 | idle |  | 12-04 23:42 |
+| yuun28848-hub | 2025 R2 | running | D14_H30_t2.9_N15_all | 12-04 23:41 |
