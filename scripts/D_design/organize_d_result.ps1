@@ -42,7 +42,7 @@ $therm = if ($res.thermal_fail) { '**열 탈락** (핀 간격 3.3 mm까지 올�
 $verdict = "$therm, $modal"
 $meshUsed = (@($res.mesh_used) -join ', ')
 $meshDefault = '{0} mm / {1} cells' -f $res.size_mm, [math]::Max([int]$res.fin_t_div, [math]::Ceiling([double]$res.t_mm / [double]$res.size_mm - 1e-9))
-$changed = if (@($res.mesh_used).Count -eq 1 -and @($res.mesh_used)[0] -eq $meshDefault) { "없음. 쓴 메시: $meshUsed (기본 규칙)" } else { "메시: 기본 규칙($meshDefault) 외에 계획 3.3 대체 규칙 사용 — $meshUsed. N별 내용은 notes.md" }
+$changed = if (@($res.mesh_used).Count -eq 1 -and @($res.mesh_used)[0] -eq $meshDefault) { "없음. 쓴 메시: $meshUsed (기본 규칙)" } elseif (@($res.mesh_used) -notcontains $meshDefault) { "메시: 기본 규칙($meshDefault) 대신 모든 N에서 계획 3.3 대체 규칙 사용 — $meshUsed. N별 내용은 notes.md" } else { "메시: 기본 규칙($meshDefault) 외에 계획 3.3 대체 규칙 사용 — $meshUsed. N별 내용은 notes.md" }
 
 # Tmax location in words (checklist D-2)
 $locWords = ''

@@ -1,0 +1,33 @@
+{
+    "status":  "Done",
+    "d_id":  "D23",
+    "H_mm":  50,
+    "t_mm":  7.9,
+    "N0":  9,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  8,
+                  9,
+                  11
+              ],
+    "N_min":  9,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  93.269248962402344,
+    "f_fin_min_Hz":  1474.312425,
+    "f_fin_min_HI":  4,
+    "modal_pass":  false,
+    "modes_per_HI":  24,
+    "fin_mass_g":  581.810918445,
+    "housing_mass_g":  669.83718123000017,
+    "nodes_max":  34850,
+    "energy_balance_max_abs_pct":  0.00042050181444652773,
+    "mesh_used":  [
+                      "1.5625 mm / 2 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "모달 유효 질량: solver printed participation factors for HI [0, 2, 4] only (no HI 1)",
+                  "메시: 기본 규칙(1.25 mm / 7 cells) 대신 1.5625 mm / 2 cells 사용 (절점 한도 또는 메시 실패, 계획 3.3)."
+              ]
+}
