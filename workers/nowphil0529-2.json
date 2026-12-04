@@ -1,0 +1,15 @@
+{
+    "name":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "machine_id":  "LAPTOP-IOQEC19P-19aaddaa",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  [
+                  "2026 R1"
+              ],
+    "cores":  10,
+    "ram_gb":  16,
+    "registered":  "2026-12-04T12:07:17Z",
+    "last_seen":  "2026-12-04T12:07:17Z",
+    "state":  "installed",
+    "job":  null
+}
