@@ -44,11 +44,14 @@
                ],
     "max_retries":  1,
     "added":  "2026-12-04T16:38:13Z",
-    "claim":  {
-                  "worker":  "seongbina02-jpg",
-                  "ansys":  "2026 R1",
-                  "token":  "a31ba394d510",
-                  "started":  "2026-12-04T16:40:01Z",
-                  "heartbeat":  "2026-12-04T16:50:14Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "seongbina02-jpg",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-04T16:40:01Z",
+                         "ended":  "2026-12-04T16:51:40Z",
+                         "result":  "failed",
+                         "error":  "script exit code 1"
+                     }
+                 ]
 }
