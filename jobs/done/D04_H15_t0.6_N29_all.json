@@ -1,13 +1,13 @@
 {
-    "id":  "D05_H15_t0.8_N28_all",
-    "group":  "D05",
+    "id":  "D04_H15_t0.6_N29_all",
+    "group":  "D04",
     "priority":  3,
     "script":  "scripts/D_design/run_d_job.ps1",
     "params":  {
-                   "d_id":  "D05",
+                   "d_id":  "D04",
                    "H":  15,
-                   "t":  0.8,
-                   "N0":  28,
+                   "t":  0.6,
+                   "N0":  29,
                    "size_mm":  1.25,
                    "fin_t_div":  2,
                    "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
@@ -46,12 +46,16 @@
     "added":  "2026-12-04T11:57:59Z",
     "attempts":  [
                      {
-                         "worker":  "nowphil0529",
+                         "worker":  "seongbina02-jpg",
                          "ansys":  "2026 R1",
-                         "started":  "2026-12-04T14:27:31Z",
-                         "ended":  "2026-12-04T14:45:09Z",
+                         "started":  "2026-12-04T14:21:17Z",
+                         "ended":  "2026-12-04T14:42:17Z",
                          "result":  "passed",
                          "error":  ""
                      }
-                 ]
+                 ],
+    "approved":  {
+                     "by":  "nowphil0529",
+                     "at":  "2026-12-04T14:47:40Z"
+                 }
 }
