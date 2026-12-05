@@ -46,5 +46,12 @@
                    }
                ],
     "max_retries":  1,
-    "added":  "2026-12-05T10:10:25Z"
+    "added":  "2026-12-05T10:10:25Z",
+    "claim":  {
+                  "worker":  "nowphil0529-2",
+                  "ansys":  "2026 R1",
+                  "token":  "c05a77d857ea",
+                  "started":  "2026-12-05T10:11:26Z",
+                  "heartbeat":  "2026-12-05T10:11:26Z"
+              }
 }
