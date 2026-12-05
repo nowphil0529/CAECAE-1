@@ -40,6 +40,8 @@ if ($code -and $code -ne '261') {     # same as run_d_job.ps1: SpaceClaim API ve
 if (Test-NonAsciiPath $env:TEMP) { New-Item -ItemType Directory -Force C:\cfdwork\tmp | Out-Null; $env:TEMP = 'C:\cfdwork\tmp'; $env:TMP = 'C:\cfdwork\tmp' }
 Say "job $($job.id): $($pr.d_id) H $H t $T N $N, levels $levels, modes per HI $modes, ANSYS $env:CAE_ANSYS_NAME"
 
+# report screenshots (task F06): job param capture = 1 -> mech_capture.py runs inside the Mechanical script
+if ($pr.capture) { $env:CAE_CAPTURE = '1'; $env:CAE_CAPTURE_FILE = [IO.Path]::GetFullPath("$PSScriptRoot\mech_capture.py") } else { $env:CAE_CAPTURE = '0' }
 $res = @()
 $status = 'Done'
 $notes = @()

@@ -779,6 +779,9 @@ try:
         except Exception:
             log("close-up FAILED: %s" % traceback.format_exc().splitlines()[-1])
         log("figures exported")
+    if os.environ.get("CAE_CAPTURE") == "1" and os.environ.get("CAE_CAPTURE_FILE"):
+        # report screenshots (task F06): scripts/F02/mech_capture.py, run here so it sees the solved model
+        exec(open(os.environ["CAE_CAPTURE_FILE"]).read())
     log("DONE")
 except MeshOnlyDone:
     log("DONE (mesh only)")

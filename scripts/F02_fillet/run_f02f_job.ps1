@@ -8,6 +8,8 @@ $ErrorActionPreference = 'Stop'
 $job = Read-JsonFile $JobFile
 $pr = $job.params
 New-Item -ItemType Directory -Force $OutDir | Out-Null
+# report screenshots (task F06): job param capture = 1 -> mech_capture.py runs inside the Mechanical script
+if ($pr.capture) { $env:CAE_CAPTURE = '1'; $env:CAE_CAPTURE_FILE = [IO.Path]::GetFullPath("$PSScriptRoot\..\F02\mech_capture.py") } else { $env:CAE_CAPTURE = '0' }
 $notes = @()
 try {
     & "$PSScriptRoot\run_f02f.ps1" -OutDir $OutDir -WorkDir $WorkDir -H ([double]$pr.H) -T ([double]$pr.t) -N ([int]$pr.N) `
