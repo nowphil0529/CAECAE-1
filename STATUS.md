@@ -1,27 +1,26 @@
 # Queue status
 
-Updated 2026-12-05 19:16 by seongbina02-jpg (times are local).
+Updated 2026-12-05 19:33 by seongbina02-jpg (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 0 | 3 | 2 | 26 | 7 |
+| 0 | 2 | 3 | 26 | 7 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| F03_H10_t0.3_N43_s0.8_d1_nose30 | seongbina02-jpg | 2026 R1 | 12-05 19:16 | 12-05 19:16 |
-| F03_H10_t0.3_N43_s0.8_d1_sst | nowphil0529-2 | 2026 R1 | 12-05 19:11 | 12-05 19:11 |
-| F03_H10_t0.3_N43_s1_d1 | nowphil0529 | 2026 R1 | 12-05 17:24 | 12-05 19:15 |
+| F03_H10_t0.3_N43_s0.8_d1_sst | nowphil0529-2 | 2026 R1 | 12-05 19:11 | 12-05 19:32 |
+| F03_H10_t0.3_N43_s1_d1 | nowphil0529 | 2026 R1 | 12-05 17:24 | 12-05 19:30 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
-| nowphil0529-2 | 2026 R1 | running | F03_H10_t0.3_N43_s0.8_d1_sst | 12-05 19:11 |
-| nowphil0529 | 2026 R1 | running | F03_H10_t0.3_N43_s1_d1 | 12-05 19:15 |
-| seongbina02-jpg | 2026 R1 | running | F03_H10_t0.3_N43_s0.8_d1_nose30 | 12-05 19:16 |
-| yuun28848-hub | 2025 R2 | idle |  | 12-05 19:07 |
+| nowphil0529-2 | 2026 R1 | running | F03_H10_t0.3_N43_s0.8_d1_sst | 12-05 19:32 |
+| nowphil0529 | 2026 R1 | running | F03_H10_t0.3_N43_s1_d1 | 12-05 19:30 |
+| seongbina02-jpg | 2026 R1 | idle |  | 12-05 19:33 |
+| yuun28848-hub | 2025 R2 | idle |  | 12-05 19:24 |
 
 ## Failed (needs a person)
 
