@@ -22,3 +22,4 @@ D20,40,5.0,x1.5,3.329,11,10.71,2496,359.4,0.942,"plan 1.3/6.1; hand calc, not AN
 D21,50,5.3,x1.0,5.202,9,13.9,1693,389.6,0.917,"plan 1.3/6.1; hand calc, not ANSYS"
 D22,50,6.6,x1.25,5.202,9,12.6,2109,485.1,0.932,"plan 1.3/6.1; hand calc, not ANSYS"
 D23,50,7.9,x1.5,5.202,9,11.3,2524,580.7,0.942,"plan 1.3/6.1; hand calc, not ANSYS"
+D24,10,0.2,x1.0 (rounded down),0.208,44,3.73,1598,14.4,0.912,"added 2026-12-05: H10 x1.0 rounded down to fill the 24th cell (x1.0 and x1.25 both round up to 0.3); N0 from eta*N = 40.3 of D01/D02; hand calc, not ANSYS"

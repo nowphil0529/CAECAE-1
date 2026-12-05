@@ -1,0 +1,46 @@
+{
+    "id": "D24_H10_t0.2_N44_all",
+    "group": "D24",
+    "priority": 0,
+    "script": "scripts/D_design/run_d_job.ps1",
+    "params": {
+        "d_id": "D24",
+        "H": 10,
+        "t": 0.2,
+        "N0": 44,
+        "size_mm": 1.25,
+        "fin_t_div": 2,
+        "mesh_note": "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
+        "provisional": false
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1",
+            "2025 R2"
+        ],
+        "ram_gb": 8,
+        "est_minutes": 40,
+        "timeout_minutes": 360
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        },
+        {
+            "key": "nodes_max",
+            "max": 64000
+        },
+        {
+            "key": "energy_balance_max_abs_pct",
+            "max": 1
+        }
+    ],
+    "max_retries": 1
+}
