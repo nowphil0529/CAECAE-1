@@ -1,0 +1,8 @@
+2026-12-06 02:09:41  job F06c_D01_capture: D01 H 10 t 0.3 N 43, levels 1.25:2, modes per HI 6, ANSYS 2026 R1
+job F06c_D01_capture: D01 H 10 t 0.3 N 43, levels 1.25:2, modes per HI 6, ANSYS 2026 R1
+2026-12-06 02:09:41  level 1.25 mm / fin thickness 2 ...
+level 1.25 mm / fin thickness 2 ...
+2026-12-06 02:23:17    13.6 min: nodes 7773, Tmax 99.1189 C, balance -0.0004 %, wall mid (no corner) 10.416 MPa, max 346.2 MPa, f free 2547.36 Hz, f pre-stress 2545.26 Hz (HI 0), change -0.0822 %
+  13.6 min: nodes 7773, Tmax 99.1189 C, balance -0.0004 %, wall mid (no corner) 10.416 MPa, max 346.2 MPa, f free 2547.36 Hz, f pre-stress 2545.26 Hz (HI 0), change -0.0822 %
+2026-12-06 02:23:17  end: status Done
+end: status Done

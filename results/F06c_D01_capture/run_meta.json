@@ -1,0 +1,46 @@
+{
+    "job":  "F06c_D01_capture",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "6ccdd1e",
+    "started":  "2026-12-05T17:09:37Z",
+    "ended":  "2026-12-05T17:23:32Z",
+    "minutes":  13.86,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "f_id":  "F06",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "levels":  "1.25:2",
+                   "modes":  6,
+                   "capture":  1,
+                   "note":  "Retry of F06a with the fixed capture script: end views (camera kept), mid-length slab stress, cap_log.txt. Report screenshots of D01 (same model as F02c, 1.25 mm): Mechanical mesh metric bar charts (Skewness, Element Quality), mode shapes (lowest 16 + HI0 modes 1-6, end and iso view), one-sector results (no expansion), mid-length section stress with its own legend, stress with legend 0-40 MPa. scripts/F02/mech_capture.py. Screen captures need the laptop screen ON and unlocked."
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "value":  7773,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "value":  0.0004197908985981158,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F06c_D01_capture"
+}

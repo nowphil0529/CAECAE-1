@@ -1,0 +1,59 @@
+image cap_mode_r01_HI00_m1_2547Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r01_HI00_m1_2547Hz_end_cgF.png
+image cap_mode_r01_HI00_m1_2547Hz_iso_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r01_HI00_m1_2547Hz_iso_cgF.png
+image cap_mode_r02_HI01_m1_2550Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r02_HI01_m1_2550Hz_end_cgF.png
+image cap_mode_r03_HI01_m2_2550Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r03_HI01_m2_2550Hz_end_cgF.png
+image cap_mode_r04_HI05_m1_2558Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r04_HI05_m1_2558Hz_end_cgF.png
+image cap_mode_r05_HI05_m2_2558Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r05_HI05_m2_2558Hz_end_cgF.png
+image cap_mode_r06_HI04_m1_2558Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r06_HI04_m1_2558Hz_end_cgF.png
+image cap_mode_r07_HI04_m2_2558Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r07_HI04_m2_2558Hz_end_cgF.png
+image cap_mode_r08_HI06_m1_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r08_HI06_m1_2559Hz_end_cgF.png
+image cap_mode_r09_HI06_m2_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r09_HI06_m2_2559Hz_end_cgF.png
+image cap_mode_r10_HI07_m1_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r10_HI07_m1_2559Hz_end_cgF.png
+image cap_mode_r11_HI07_m2_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r11_HI07_m2_2559Hz_end_cgF.png
+image cap_mode_r12_HI08_m1_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r12_HI08_m1_2559Hz_end_cgF.png
+image cap_mode_r13_HI08_m2_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r13_HI08_m2_2559Hz_end_cgF.png
+image cap_mode_r14_HI03_m1_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r14_HI03_m1_2559Hz_end_cgF.png
+image cap_mode_r15_HI03_m2_2559Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r15_HI03_m2_2559Hz_end_cgF.png
+image cap_mode_r16_HI09_m1_2560Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r16_HI09_m1_2560Hz_end_cgF.png
+image cap_mode_r46_HI00_m2_2714Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r46_HI00_m2_2714Hz_end_cgF.png
+image cap_mode_r87_HI00_m3_3200Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r87_HI00_m3_3200Hz_end_cgF.png
+image cap_mode_r130_HI00_m4_3990Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r130_HI00_m4_3990Hz_end_cgF.png
+image cap_mode_r131_HI00_m5_5096Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r131_HI00_m5_5096Hz_end_cgF.png
+image cap_mode_r132_HI00_m6_6546Hz_end_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_mode_r132_HI00_m6_6546Hz_end_cgF.png
+image cap_sector_temperature_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_temperature_cgF.png
+image cap_sector_seqv_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_seqv_cgF.png
+image cap_sector_deformation_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_deformation_cgF.png
+image cap_sector_mode_HI0_m1_2547Hz_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_mode_HI0_m1_2547Hz_cgF.png
+image cap_sector_mesh_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_mesh_cgF.png
+slab stress FAILED: AttributeError: 'type' object has no attribute 'RangeIncluding'
+legend settings: ['AllScientificNotation', 'ColorScheme', 'Digits', 'Equals', 'ExportLegend', 'GetBandColor', 'GetBandColorAuto', 'GetHashCode', 'GetLowerBandValueAuto', 'GetLowerBound', 'GetType', 'GetUpperBandValueAuto', 'GetUpperBound', 'HighFidelity', 'LogarithmicScale', 'MakeCopy', 'MemberwiseClone', 'NumberOfBands', 'ReferenceEquals', 'Reset', 'ResetColors', 'SemiTransparency', 'SetBandColor', 'SetBandColorAuto', 'SetLowerBandValueAuto', 'SetLowerBound', 'SetUpperBandValueAuto', 'SetUpperBound', 'Subtitles', 'Title', 'Title2', 'ToString']
+image cap_seqv_0-40MPa_iso_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_seqv_0-40MPa_iso_cgF.png
+done
