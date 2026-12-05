@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Report figures for draft v5 (23-design study, h = 49 assumption, Fluent not used).
-    python make_report_figures.py
+"""Report figures for draft v5 (h = 49 assumption, Fluent not used).
+    python make_report_figures.py          # repo draft v5: 25 kgf, criterion 1,662 Hz, 23 designs -> figures/<section>/
+    python make_report_figures.py 31.5     # Teams draft v5: 31.5 kgf, criterion 2,134 Hz, 24 designs (with D24)
+                                           #   -> figures/31.5kgf/<section>/
 Reads ANSYS분석결과/ (M00, S01 D_all.csv, F02, F02 fillet) and data/design_space.csv, writes PNGs into figures/<section>/.
 Design figures use D01-D23 only (D24 is an out-of-rule check, not part of the main 23-design grid).
 """
-import csv, os
+import csv, os, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -12,7 +14,7 @@ import matplotlib.image as mpimg
 from matplotlib.patches import Rectangle, FancyBboxPatch, Wedge, Circle, Polygon
 import numpy as np
 
-plt.rcParams["font.family"] = "Malgun Gothic"
+plt.rcParams["font.family"] = ["Malgun Gothic", "Apple SD Gothic Neo", "NanumGothic"]
 plt.rcParams["axes.unicode_minus"] = False
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
@@ -20,9 +22,13 @@ RES = os.path.join(ROOT, u"ANSYS분석결과")
 M00 = os.path.join(RES, u"M00_메시수렴_H10_t0.3_N43")
 F02 = os.path.join(RES, u"F02_열응력_예응력모달_D01_H10_t0.3_N43")
 FIL = os.path.join(RES, u"F02_필렛비교_D01_H10_t0.3_N43")
-IDS = ["D%02d" % i for i in range(1, 24)]
+CASE = sys.argv[1] if len(sys.argv) > 1 else "25"
+W315 = CASE == "31.5"
+IDS = ["D%02d" % i for i in range(1, 25 if W315 else 24)]
+NDES = len(IDS)
 FACT = [("x1.0", u"×1.0", "#1f77b4", "o"), ("x1.25", u"×1.25", "#ff7f0e", "s"), ("x1.5", u"×1.5", "#2ca02c", "^")]
-F_CRIT = 1662.0
+F_CRIT = 2134.0 if W315 else 1662.0
+FC = "{:,.0f}".format(F_CRIT)
 
 
 def rd(path):
@@ -31,7 +37,7 @@ def rd(path):
 
 
 def out(sec, name):
-    d = os.path.join(HERE, sec)
+    d = os.path.join(HERE, "31.5kgf", sec) if W315 else os.path.join(HERE, sec)
     os.makedirs(d, exist_ok=True)
     return os.path.join(d, name)
 
@@ -44,8 +50,8 @@ def fl(v):
 
 
 def factors(r):
-    # In the 23-design grid D01 is both x1.0 and x1.25 (both round up to 0.3 mm)
-    return ["x1.0", "x1.25"] if r["id"] == "D01" else [x.strip() for x in r["t_factor"].split("/")]
+    # In the 23-design grid D01 is both x1.0 and x1.25 (both round up to 0.3 mm); with D24 (H10 t0.2) D01 is x1.25 only
+    return ["x1.0", "x1.25"] if r["id"] == "D01" and not W315 else [x.strip() for x in r["t_factor"].split("/")]
 
 
 def crop(img, box):  # box = (x0, y0, x1, y1) in pixels
@@ -76,13 +82,22 @@ def arrow(x0, y0, x1, y1):
 
 
 C1, C2, C3, C4 = "#e8f0fa", "#fdf1e2", "#e9f5e9", "#f4e9f5"
-box(1, 40, 26, 20, u"① 하중 조건", u"이륙중량 25 kgf, 모터 4대\n→ 추력 61.3 N, 3,835 rpm\n→ 손실 217 W, 바람 10 m/s\n→ h 49 W/m²K (평판 층류, 가정)\n→ 2f_e 1,278 Hz", C1)
-box(32, 40, 26, 20, u"② 판정 기준", u"최고 온도 ≤ 100 °C\n가장 낮은 핀 진동수\n≥ 1.3 × 2f_e = 1,662 Hz\n두 기준 통과 중\n핀 무게 최소", C1)
-box(63, 40, 26, 20, u"③ 설계 공간 (손계산)", u"H 10~50 mm, 8수준\nt = t_min(H) × 1.0 / 1.25 / 1.5\n(판 식, 0.1 mm 올림)\n→ (H, t) 23개\n핀 효율 손계산 → $N_0$", C2)
+if W315:
+    T1 = u"이륙중량 31.5 kgf, 모터 4대\n→ 추력 77.2 N, 5,566 rpm\n→ 손실 217 W, 바람 10 m/s\n→ h 49 W/m²K (평판 층류, 가정)\n→ 2f_e 1,855 Hz"
+    T2 = u"최고 온도 ≤ 100 °C\n가장 낮은 핀 진동수\n≥ 1.15 × 2f_e = 2,134 Hz\n두 기준 통과 중\n핀 무게 최소"
+    T3 = u"H 10~50 mm, 8수준\nt = t_min(H) × 1.0 / 1.25 / 1.5\n(설정 1,662 Hz 판 식, 0.1 mm)\n→ (H, t) 24개\n핀 효율 손계산 → $N_0$"
+else:
+    T1 = u"이륙중량 25 kgf, 모터 4대\n→ 추력 61.3 N, 3,835 rpm\n→ 손실 217 W, 바람 10 m/s\n→ h 49 W/m²K (평판 층류, 가정)\n→ 2f_e 1,278 Hz"
+    T2 = u"최고 온도 ≤ 100 °C\n가장 낮은 핀 진동수\n≥ 1.3 × 2f_e = 1,662 Hz\n두 기준 통과 중\n핀 무게 최소"
+    T3 = u"H 10~50 mm, 8수준\nt = t_min(H) × 1.0 / 1.25 / 1.5\n(판 식, 0.1 mm 올림)\n→ (H, t) 23개\n핀 효율 손계산 → $N_0$"
+NPASS = sum(1 for i in IDS if fl(dall[i]["f_fin_min_Hz"]) >= F_CRIT)
+box(1, 40, 26, 20, u"① 하중 조건", T1, C1)
+box(32, 40, 26, 20, u"② 판정 기준", T2, C1)
+box(63, 40, 26, 20, u"③ 설계 공간 (손계산)", T3, C2)
 box(94, 40, 25, 20, u"④ 메시 규칙 (M00)", u"H10·t0.3·N43, 7단계\n단면 1.25 mm,\n핀 두께 max(2, ceil(t/1.25))칸\nTmax -0.02 K,\n진동수 +0.44 %", C2)
-box(1, 9, 26, 22, u"⑤ 열해석 (23개)", u"360°/N 조각, Mechanical\n$N_0$, $N_0$+2부터 계산,\n핀 개수를 하나씩 옮겨\nTmax ≤ 100 °C인\n최소 N_min", C3)
-box(32, 9, 26, 22, u"⑥ 모달 해석 (N_min)", u"순환 대칭, 조화 지수 0~N/2\n뒤 벽 끝면 고정\n가장 낮은 핀 모드\n≥ 1,662 Hz ?\n→ 23개 중 16개 통과", C3)
-box(63, 9, 26, 22, u"⑦ 설계 선정", u"통과 16개를 핀 무게순 정렬\n→ D01 (H10·t0.3·N43)\n21.1 g\n핀 간격 3.72 mm\n(h 가정 경계 확인)", C4)
+box(1, 9, 26, 22, u"⑤ 열해석 (%d개)" % NDES, u"360°/N 조각, Mechanical\n$N_0$, $N_0$+2부터 계산,\n핀 개수를 하나씩 옮겨\nTmax ≤ 100 °C인\n최소 N_min", C3)
+box(32, 9, 26, 22, u"⑥ 모달 해석 (N_min)", u"순환 대칭, 조화 지수 0~N/2\n뒤 벽 끝면 고정\n가장 낮은 핀 모드\n≥ %s Hz ?\n→ %d개 중 %d개 통과" % (FC, NDES, NPASS), C3)
+box(63, 9, 26, 22, u"⑦ 설계 선정", u"통과 %d개를 핀 무게순 정렬\n" % NPASS + u"→ D01 (H10·t0.3·N43)\n21.1 g\n핀 간격 3.72 mm\n(h 가정 경계 확인)", C4)
 box(94, 9, 25, 22, u"⑧ D01 추가 해석", u"열응력 (메시 3단계)\n뿌리 필렛 R = 0.5t, t\n예응력 모달\n뒤 끝면 대류 비교", C4)
 arrow(27.8, 50, 31.2, 50); arrow(58.8, 50, 62.2, 50); arrow(89.8, 50, 93.2, 50)
 arrow(76, 39.2, 18, 32)
@@ -105,10 +120,15 @@ for key, lab, col, mk in FACT:
     pts = sorted(pts, key=lambda r: fl(r["H_mm"]))
     a2.plot([fl(r["H_mm"]) for r in pts], [fl(r["fin_mass_hand_g"]) for r in pts], marker=mk, color=col,
             label=u"두께 %s" % lab)
-a1.annotate(u"H10: ×1.0(0.208)과 ×1.25(0.260)가\n모두 0.3 mm → D01 하나 (23개)", (10, 0.3), xytext=(14, 4.2), fontsize=8,
-            arrowprops=dict(arrowstyle="->"))
+if W315:
+    a1.plot(H, F_CRIT / 1662.0 * tmin, color="#d62728", ls="--", lw=1, label=u"최종 기준 2,134 Hz의 판 식 두께")
+    a1.annotate(u"H10: ×1.0 = 0.208 → 0.2 mm (D24)\n×1.25 = 0.260 → 0.3 mm (D01)", (10, 0.3), xytext=(14, 4.2), fontsize=8,
+                arrowprops=dict(arrowstyle="->"))
+else:
+    a1.annotate(u"H10: ×1.0(0.208)과 ×1.25(0.260)가\n모두 0.3 mm → D01 하나 (23개)", (10, 0.3), xytext=(14, 4.2), fontsize=8,
+                arrowprops=dict(arrowstyle="->"))
 a1.set_xlabel(u"핀 높이 H (mm)"); a1.set_ylabel(u"핀 두께 t (mm)"); a1.grid(alpha=0.3); a1.legend(fontsize=7.5)
-a1.set_title(u"t_min = 1,662·H²/798.8×10³ = 2.08×$10^{-3}$·H²  (판 식 (9))", fontsize=9.5)
+a1.set_title(u"t_min = 1,662·H²/798.8×10³ = 2.08×$10^{-3}$·H²  (판 식 (9)%s)" % (u", 설정 진동수" if W315 else ""), fontsize=9.5)
 tag(a1, "(a)")
 a2.set_yscale("log"); a2.set_xlabel(u"핀 높이 H (mm)"); a2.set_ylabel(u"손계산 핀 무게 (g, $N_0$개)")
 a2.grid(alpha=0.3, which="both"); a2.legend(fontsize=8); tag(a2, "(b)")
@@ -225,12 +245,13 @@ for k, (y, lab, ext) in enumerate(((tm, u"최고 온도 (°C)", 99.139), (ff, u"
     tag(ax, "(b)" if k == 0 else "(c)")
 fig.tight_layout(); fig.savefig(out("04_mesh", "fig5_mesh.png"), dpi=170); plt.close(fig)
 
-# ---------------------------------------------------------------- S01-type figures, 23 designs
+# ---------------------------------------------------------------- S01-type figures, 23 (or 24) designs
 rows = []
 for i in IDS:
     r = dict(dall[i]); r["factors"] = factors(r)
     for k in ("H_mm", "N_min", "N0_hand", "f_fin_min_Hz", "f_plate_Hz", "f_fem_over_plate", "fin_mass_g"):
         r[k] = fl(r[k])
+    r["verdict"] = u"통과" if r["f_fin_min_Hz"] >= F_CRIT else u"모달 탈락"  # all designs pass the thermal criterion
     rows.append(r)
 # Fig 7 N_min vs H
 fig, ax = plt.subplots(figsize=(7.5, 4.6))
@@ -252,7 +273,7 @@ for r in rows:
     a1.annotate(r["id"], (r["f_plate_Hz"], r["f_fin_min_Hz"]), fontsize=6, xytext=(3, 3), textcoords="offset points")
 lim = [1100, 3500]
 a1.plot(lim, lim, color="#555", lw=0.8, label=u"FEM = 판 식")
-a1.axhline(F_CRIT, color="#d62728", ls="--", lw=1); a1.text(lim[1], F_CRIT, u"기준 1,662 Hz", color="#d62728", ha="right", va="bottom", fontsize=8)
+a1.axhline(F_CRIT, color="#d62728", ls="--", lw=1); a1.text(lim[1], F_CRIT, u"기준 %s Hz" % FC, color="#d62728", ha="right", va="bottom", fontsize=8)
 a1.set_xlim(lim); a1.set_ylim(lim)
 a1.set_xlabel(u"판 식 (9) f = 798.8×10³·t/H² (Hz)"); a1.set_ylabel(u"FEM 가장 낮은 핀 모드 (Hz)")
 a2.axhline(1.0, color="#555", lw=0.8)

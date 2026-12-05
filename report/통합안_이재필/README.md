@@ -13,6 +13,7 @@
 | [03_메시_설정과_품질.md](03_메시_설정과_품질.md) | 메시 설정 방법, 품질 지표 기록법, 수렴 그래프 규칙, 리포트에 넣을 메시 그림 찍는 법 |
 | **`CAE_Report_NOVA4_통합안_v1.docx`** | **리포트 Word 큰 틀.** 이전 보고서 서식·표지 + 01 구성의 장·절, 회색 작성 메모, 빨간 그림·표 자리. **편집 원본은 Teams** (아래) |
 | [04_리포트_초안_v5.md](04_리포트_초안_v5.md) | **v5 (최신, 2026-12-06): v4 본문 그대로 + 그림 자리 Fig. 1~11을 모두 채움. 새 그림은 [figures/make_report_figures.py](figures/make_report_figures.py)로 생성(흐름도, 설계 공간, 형상, 경계조건, 메시 수렴, 응력 경로). 설계 그림은 23개(D01~D23)만** (Word: `CAE_Report_NOVA4_초안_v5.docx`, 그림 11장) |
+| Teams `CAE_Report_NOVA4_초안_v5.docx` | **Teams 쪽 v5는 저장소 v5와 본문이 다르다: 총 이륙중량 31.5 kgf, 진동 기준 2,134 Hz, 설계 24개(D24 포함), 통과 8개. 그 기준에 맞춘 그림은 `python figures/make_report_figures.py 31.5` → [figures/31.5kgf/](figures/31.5kgf/). 2026-12-06 이 그림 9장(Fig. 1~5, 7, 9~11)을 Teams v5에 넣었다 (Fig. 6, 8은 원래 있던 그림)** |
 | [04_리포트_초안_v4.md](04_리포트_초안_v4.md) | **v4: v3에서 Fluent h 확인(F03)을 뺀 판 (팀 결정 2026-12-05). h 49는 확인하지 않은 가정으로 쓰고 5.5절 한계·결론 6에 적음. 검증표 (4)행은 손계산–해석 비교로 바꿈. Appendix B(Fluent) 삭제로 부록 번호 B~E로 당김. 무부하 손실 3.5 A × 13.7 V 채움. 남은 빈칸: Appendix C(Campbell), R₂₀, 참고문헌 확인** (Word: `CAE_Report_NOVA4_초안_v4.docx`, 그림 포함) |
 | [04_리포트_초안_v3.md](04_리포트_초안_v3.md) | v3: v2 + D01~D23, S01, F02(열응력·예응력 모달·필렛), F04 결과. F03(Fluent h)·Appendix B/D·217 W 입력값만 빈칸** (Word: `CAE_Report_NOVA4_초안_v3.docx`, 그림 7장 포함) |
 | [04_리포트_초안_v2.md](04_리포트_초안_v2.md) | v2: 이전 보고서와 같은 장 구성, 결과 없이 쓸 수 있는 부분만 (Word: `CAE_Report_NOVA4_초안_v2.docx`) |
