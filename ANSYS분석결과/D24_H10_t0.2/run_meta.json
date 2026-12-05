@@ -1,0 +1,45 @@
+{
+    "job":  "D24_H10_t0.2_N44_all",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "6d5d824",
+    "started":  "2026-12-05T12:07:36Z",
+    "ended":  "2026-12-05T12:28:24Z",
+    "minutes":  20.74,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "d_id":  "D24",
+                   "H":  10,
+                   "t":  0.2,
+                   "N0":  44,
+                   "size_mm":  1.25,
+                   "fin_t_div":  2,
+                   "mesh_note":  "M00 default mesh rule: 1.25 mm, fin thickness cells max(2, ceil(t/1.25)), hard size on all edges; plan 3.3 fallback",
+                   "provisional":  false
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "value":  7367,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "value":  0.0004198434165991749,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\D24_H10_t0.2_N44_all"
+}

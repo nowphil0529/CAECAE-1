@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""S01: collect the D01-D23 results (plan docs/해석계획/ANSYS_해석계획.md 6.1, report checklist
+"""S01: collect the D01-D24 results (D24 = H10 t0.2, 24th grid cell added 2026-12-05) (plan docs/해석계획/ANSYS_해석계획.md 6.1, report checklist
 docs/해석계획/리포트용_결과_체크리스트.md 3) into ANSYS분석결과/S01_결과모음/.
 
     python scripts/S01/make_s01.py            (run in the repo root or anywhere: paths are from this file)
@@ -41,7 +41,7 @@ hand = {}
 with open(HAND, encoding="utf-8") as f:
     for r in csv.DictReader(f):
         hand[r["id"]] = r
-ALL_IDS = ["D%02d" % i for i in range(1, 24)]
+ALL_IDS = ["D%02d" % i for i in range(1, 25)]
 
 # ---- organized D results
 rows, thermal_rows, missing = [], [], []
@@ -198,9 +198,9 @@ if rows:
     plt.close(fig)
 
 # ---- summary.md
-L = [u"# S01 결과 모음 (D01~D23)", "",
+L = [u"# S01 결과 모음 (D01~D24)", "",
      u"자동 생성: `scripts/S01/make_s01.py`. 입력은 승인·정리된 `ANSYS분석결과/D??_*/` 폴더와 손계산 `report/통합안_이재필/data/design_space.csv`.", "",
-     u"- 모은 설계: %d / 23" % len(rows),
+     u"- 모은 설계: %d / 24" % len(rows),
      u"- 아직 없는 설계: %s" % (", ".join(missing) if missing else u"없음"), "",
      u"## 전체 결과 (핀 무게순)", "",
      u"| 설계 | H mm | t mm | 배율 | 손계산 N₀ | N_min | Tmax °C | 열 여유 K | 간격 mm | 핀 모드 Hz (조화 지수) | 판 식 Hz | FEM/판 식 | 핀 g | 하우징 g | 판정 | 표시 |",
@@ -219,7 +219,7 @@ for i, r in enumerate(passing[:3]):
     L.append(u"   %d. %s: H%g t%g N%s, 핀 %.1f g, Tmax %.2f °C, %.0f Hz%s" % (
         i + 1, r["id"], r["H_mm"], r["t_mm"], r["N_min"], r["fin_mass_g"], r["Tmax_C"], r["f_fin_min_Hz"],
         (u" — 주의: " + r["flags"]) if r["flags"] else ""))
-L += [u"4. 최경량안 확정 전 확인: 위 '표시' 칸. 특히 핀 간격이 3.3 mm에 가까운 안은 F03(Fluent h)에서 그 간격의 h를 확인한 뒤 확정한다(계획 7.7).",
+L += [u"4. 최경량안 확정 전 확인: 위 '표시' 칸. 핀 간격이 3.3 mm에 가까운 안은 h 49 가정에 민감하다. 팀 결정 2026-12-05: Fluent h 확인(F03)은 연구에서 제외하고 h 49 가정으로 확정한다.",
       "", u"## 그림", "", u"- `images/F9_nmin_vs_H.png`: 열 통과 최소 핀 개수 vs H (두께 배율별 FEM 선 + 손계산 N0 빈 표시)",
       u"- `images/F11_fem_vs_plate.png`: FEM 가장 낮은 핀 모드 vs 판 식, FEM/판 식 비 vs H",
       u"- `images/F12_selection_map.png`: 판정 지도 (H vs 핀 무게, 통과/모달 탈락/열 탈락)"]

@@ -1,0 +1,33 @@
+{
+    "status":  "Done",
+    "d_id":  "D24",
+    "H_mm":  10,
+    "t_mm":  0.2,
+    "N0":  44,
+    "size_mm":  1.25,
+    "fin_t_div":  2,
+    "N_run":  [
+                  43,
+                  44,
+                  46
+              ],
+    "N_min":  44,
+    "thermal_fail":  false,
+    "Tmax_C_at_N_min":  99.630523681640625,
+    "f_fin_min_Hz":  1712.609566,
+    "f_fin_min_HI":  0,
+    "modal_pass":  true,
+    "modes_per_HI":  24,
+    "fin_mass_g":  14.374887116040002,
+    "housing_mass_g":  102.40114990644,
+    "nodes_max":  7367,
+    "energy_balance_max_abs_pct":  0.0004198434165991749,
+    "mesh_used":  [
+                      "1.25 mm / 2 cells"
+                  ],
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "모달 유효 질량: solver printed participation factors for HI [0, 4, 8, 12, 16, 20] only (no HI 1)",
+                  "N별 메시: 열 N43: 1.25 mm / 2칸 (7367 절점); 열 N44: 1.25 mm / 2칸 (7337 절점); 열 N46: 1.25 mm / 2칸 (7337 절점); 모달 N44: 1.25 mm / 2칸 (7337 절점)"
+              ]
+}
