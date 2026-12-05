@@ -222,27 +222,69 @@ for ax, (f, t) in zip(axs.flat, shots):
     ax.set_title(t, fontsize=10, loc="left")
 fig.tight_layout(); fig.savefig(out("03_model", "fig4_bc.png"), dpi=140); plt.close(fig)
 
-# ---------------------------------------------------------------- Fig 5 mesh + convergence
+# ---------------------------------------------------------------- Fig 5 mesh convergence + mesh quality
+# convergence = the result stops changing when the mesh is refined further; mesh quality graded with the
+# ANSYS Meshing User's Guide skewness table (0-0.25 excellent, 0.25-0.5 good, 0.5-0.75 fair, 0.75-0.9 poor, 0.9-1 bad)
 conv = rd(os.path.join(M00, "convergence.csv"))
 sz = [fl(r["size_mm"]) for r in conv]; nd = [fl(r["nodes"]) for r in conv]
 tm = [fl(r["Tmax_C"]) for r in conv]; ff = [fl(r["f_fin_min_Hz"]) for r in conv]
-fig = plt.figure(figsize=(14, 4.4))
-gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1, 1])
-ax = fig.add_subplot(gs[0])
-ax.imshow(crop(mpimg.imread(os.path.join(M00, "images", "L1.25_mesh.png")), (300, 70, 1075, 705))); ax.axis("off")
-ax.set_title(u"1.25 mm 메시, 7,773 절점 (선택)", fontsize=10); tag(ax, "(a)")
-for k, (y, lab, ext) in enumerate(((tm, u"최고 온도 (°C)", 99.139), (ff, u"가장 낮은 핀 진동수 (Hz)", 2536.3))):
-    ax = fig.add_subplot(gs[k + 1])
+mq = rd(os.path.join(M00, "mesh_quality.csv"))
+def q(metric, col):
+    d = {fl(r["size_mm"]): fl(r[col]) for r in mq if r["metric"] == metric}
+    return [d[x] for x in sz]
+f02 = {}
+for lv in ("L1.25", "L0.8", "L0.625"):
+    import json
+    f02[lv] = json.load(open(os.path.join(F02, "levels", lv + "_level_result.json"), encoding="utf-8-sig"))
+fig = plt.figure(figsize=(15, 8.6))
+gs = fig.add_gridspec(2, 3, width_ratios=[1.15, 1, 1])
+ax = fig.add_subplot(gs[0, 0])
+ax.imshow(crop(mpimg.imread(os.path.join(M00, "images", "L1.25_fig_mesh_skewness.png")), (0, 20, 1200, 780))); ax.axis("off")
+ax.set_title(u"선택 메시 1.25 mm (7,773 절점), 요소별 Skewness", fontsize=10); tag(ax, "(a)")
+i125 = sz.index(1.25)
+for k, (y, lab, ext, dig) in enumerate(((tm, u"최고 온도 (°C)", 99.139, 3), (ff, u"가장 낮은 핀 진동수 (Hz)", 2536.3, 1))):
+    ax = fig.add_subplot(gs[0, k + 1])
     ax.plot(nd, y, "o-", color="#1f77b4")
     for x_, y_, s_ in zip(nd, y, sz):
         ax.annotate("%g" % s_, (x_, y_), xytext=(4, 5 if k == 0 else -11), textcoords="offset points", fontsize=7.5)
-    i = sz.index(1.25)
-    ax.plot(nd[i], y[i], "o", ms=12, mfc="none", mec="#d62728", mew=1.6)
+    ax.plot(nd[i125], y[i125], "o", ms=12, mfc="none", mec="#d62728", mew=1.6)
     ax.axhline(ext, color="#555", ls="--", lw=1)
-    ax.text(nd[-1], ext, u"Richardson 외삽 %s" % ("%.3f" % ext if k == 0 else "%.1f" % ext), ha="right",
-            va="bottom" if k == 0 else "top", fontsize=8, color="#555")
+    ax.text(nd[-1], ext, (u"Richardson 외삽 %." + str(dig) + "f") % ext, ha="right", va="bottom" if k == 0 else "top", fontsize=8, color="#555")
+    ch = (y[-1] - y[-2]) / y[-2] * 100
+    ax.text(0.97, 0.5 if k == 0 else 0.6, u"마지막 두 단계 변화 %+.3f %%\n1.25 mm 오차 %s" % (ch, u"-0.02 K" if k == 0 else u"+0.44 %"),
+            transform=ax.transAxes, ha="right", fontsize=8.5, bbox=dict(fc="white", ec="#bbb"))
     ax.set_xlabel(u"조각 절점 수 (숫자 = 단면 요소 크기 mm)"); ax.set_ylabel(lab); ax.grid(alpha=0.3)
     tag(ax, "(b)" if k == 0 else "(c)")
+# (d) stress: converged locations vs singular points
+ax = fig.add_subplot(gs[1, 0])
+ax.plot(nd, [fl(r["seqv_max_avg_MPa"]) for r in conv], "o-", color="#d62728", label=u"모델 최대 = 뒤 고정 모서리 (특이점, 발산)")
+ax.plot(nd, [fl(r["seqv_fin_root_mid_avg_MPa"]) for r in conv], "s-", color="#ff7f0e", label=u"핀 뿌리 직각 모서리 (특이점, 천천히 증가)")
+fn = [f02[l]["nodes"] for l in ("L1.25", "L0.8", "L0.625")]
+ax.plot(fn, [f02[l]["path_finside_max_MPa"] for l in ("L1.25", "L0.8", "L0.625")], "^-", color="#2ca02c", label=u"핀 끝 (경로, 수렴)")
+ax.plot(nd, [fl(r["seqv_wall_mid_nocorner_avg_MPa"]) for r in conv], "D-", color="#1f77b4", label=u"벽 중앙, 모서리 제외 (수렴)")
+ax.set_yscale("log"); ax.set_ylim(7, 700)
+ax.set_xlabel(u"조각 절점 수"); ax.set_ylabel(u"von Mises, 절점 평균 (MPa, 로그)")
+ax.set_title(u"열응력: 수렴하는 위치와 발산하는 특이점", fontsize=10); ax.grid(alpha=0.3, which="both"); ax.legend(fontsize=7.5, loc="center right")
+tag(ax, "(d)")
+# (e) skewness with ANSYS grades
+ax = fig.add_subplot(gs[1, 1])
+bands = [(0, .25, "#d9f0d3", "excellent"), (.25, .5, "#eef7e0", "good"), (.5, .75, "#fff6d5", "fair"), (.75, .9, "#fde2c8", "poor"), (.9, 1, "#f8c9c4", "bad")]
+for lo, hi, c, lab in bands:
+    ax.axhspan(lo, hi, color=c, zorder=0); ax.text(0.53, 0.05 if lo == 0 else (lo + hi) / 2, lab, fontsize=8, va="center", ha="right", color="#555")
+ax.plot(sz, q("Skewness", "average"), "o-", color="#1f77b4", label=u"평균")
+ax.plot(sz, q("Skewness", "max"), "v-", color="#d62728", label=u"최대 (앞 덮개 꼭짓점·핀 끝 프리즘)")
+ax.axvline(1.25, color="#d62728", ls=":", lw=1)
+ax.set_xlim(2.65, 0.5); ax.set_ylim(0, 1)
+ax.set_xlabel(u"단면 요소 크기 (mm, 오른쪽일수록 촘촘)"); ax.set_ylabel("Skewness (0 = 최상, 1 = 퇴화)")
+ax.set_title(u"Skewness와 ANSYS 등급 [12]", fontsize=10); ax.legend(fontsize=7.5, loc="center left"); tag(ax, "(e)")
+# (f) element quality
+ax = fig.add_subplot(gs[1, 2])
+ax.plot(sz, q("ElementQuality", "average"), "o-", color="#1f77b4", label=u"평균")
+ax.plot(sz, q("ElementQuality", "min"), "v-", color="#d62728", label=u"최소")
+ax.axvline(1.25, color="#d62728", ls=":", lw=1)
+ax.set_xlim(2.65, 0.5); ax.set_ylim(0, 1.02)
+ax.set_xlabel(u"단면 요소 크기 (mm, 오른쪽일수록 촘촘)"); ax.set_ylabel(u"Element Quality (1 = 정육면체, 0 = 부피 0)")
+ax.set_title(u"Element Quality", fontsize=10); ax.grid(alpha=0.3); ax.legend(fontsize=8); tag(ax, "(f)")
 fig.tight_layout(); fig.savefig(out("04_mesh", "fig5_mesh.png"), dpi=170); plt.close(fig)
 
 # ---------------------------------------------------------------- S01-type figures, 23 (or 24) designs
@@ -296,12 +338,12 @@ ax.set_xlabel(u"핀 높이 H (mm)"); ax.set_ylabel(u"핀 무게 (g, N_min개)");
 fig.tight_layout(); fig.savefig(out("08_selection", "fig10_selection_map.png"), dpi=170); plt.close(fig)
 
 # ---------------------------------------------------------------- Fig 11 thermal stress
-fig = plt.figure(figsize=(15, 4.6))
-gs = fig.add_gridspec(1, 3, width_ratios=[1.2, 1, 1])
-ax = fig.add_subplot(gs[0])
+fig = plt.figure(figsize=(13, 9))
+gs = fig.add_gridspec(2, 2)
+ax = fig.add_subplot(gs[0, 0])
 ax.imshow(mpimg.imread(os.path.join(F02, "images", "L0.625_seqv_averaged.png"))); ax.axis("off")
 ax.set_title(u"von Mises (0.625 mm). Max = 뒤 고정 모서리 특이점", fontsize=9.5); tag(ax, "(a)")
-ax = fig.add_subplot(gs[1])
+ax = fig.add_subplot(gs[0, 1])
 for lv, col in (("L1.25", "#9ecae1"), ("L0.8", "#4292c6"), ("L0.625", "#08306b")):
     p = rd(os.path.join(F02, "levels", lv + "_path_finside.csv"))
     ax.plot([fl(q["s_mm"]) for q in p], [fl(q["seqv_MPa"]) for q in p], color=col, label=u"핀 옆면, %s mm" % lv[1:])
@@ -312,7 +354,7 @@ ax.annotate(u"핀 끝 39.5 MPa", (10, 39.45), xytext=(4.5, 36.5), fontsize=8.5, 
 ax.text(3.2, 9.0, u"벽: 안쪽 10.7 → 바깥 6.0 MPa", fontsize=8)
 ax.set_xlabel(u"경로 거리 (mm): 핀 뿌리 → 핀 끝 / 벽 안쪽 → 바깥"); ax.set_ylabel("von Mises (MPa)")
 ax.set_title(u"길이 중앙 단면 경로", fontsize=9.5); ax.grid(alpha=0.3); ax.legend(fontsize=7.5); tag(ax, "(b)")
-ax = fig.add_subplot(gs[2])
+ax = fig.add_subplot(gs[1, 0])
 for f, lab, col in (("R0_L1.25", u"필렛 없음 (날카로운 모서리)", "#7f7f7f"), ("R0.15_F8", u"R = 0.5t = 0.15 mm (8분할)", "#ff7f0e"),
                     ("R0.3_F12", u"R = t = 0.3 mm (12분할)", "#2ca02c")):
     p = rd(os.path.join(FIL, "paths", f + "_path_root.csv"))
@@ -320,5 +362,16 @@ for f, lab, col in (("R0_L1.25", u"필렛 없음 (날카로운 모서리)", "#7f
 ax.axvspan(1.65, 2.2, color="#ddd", alpha=0.5); ax.text(1.92, 5.5, u"뿌리\n(필렛)", ha="center", fontsize=8)
 ax.set_xlabel(u"경로 거리 (mm): 핀 옆면 → 뿌리 → 벽 바깥 면"); ax.set_ylabel(u"von Mises, 절점 평균 (MPa)")
 ax.set_title(u"핀 뿌리 필렛: 길이 중앙 단면 경로", fontsize=9.5); ax.grid(alpha=0.3); ax.legend(fontsize=7.5); tag(ax, "(c)")
+ax = fig.add_subplot(gs[1, 1])
+fs = rd(os.path.join(FIL, "summary.csv"))
+for R_, lab, col, mk in (("0.15", u"R = 0.5t = 0.15 mm", "#ff7f0e", "s"), ("0.3", u"R = t = 0.3 mm", "#2ca02c", "^")):
+    pts = [r for r in fs if r["fillet_mm"] == R_ and r["ok"] == "True"]
+    ax.plot([int(r["fillet_div"]) for r in pts], [fl(r["seqv_fin_root_mid_avg_MPa"]) for r in pts], marker=mk, color=col, label=lab)
+ax.axhline(39.45, color="#1f77b4", ls="--", lw=1); ax.text(15.8, 39.0, u"핀 끝 39.5 MPa (수렴, 판정 값)", ha="right", va="top", fontsize=8, color="#1f77b4")
+ax.annotate(u"8 → 12칸 차이 1.5 %: 약 27 MPa로 수렴", (12, 26.93), xytext=(6.5, 20.5), fontsize=8.5, arrowprops=dict(arrowstyle="->"))
+ax.annotate(u"계속 증가 (10칸 이상 메시 실패)", (8, 30.15), xytext=(3.0, 34.5), fontsize=8.5, arrowprops=dict(arrowstyle="->"))
+ax.set_xlim(0, 16.5); ax.set_ylim(15, 42)
+ax.set_xlabel(u"필렛 원호 분할 수"); ax.set_ylabel(u"핀 뿌리 응력, 길이 중앙 (MPa)")
+ax.set_title(u"필렛 넣은 뿌리 응력의 수렴", fontsize=9.5); ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="lower right"); tag(ax, "(d)")
 fig.tight_layout(); fig.savefig(out("09_stress", "fig11_thermal_stress.png"), dpi=170); plt.close(fig)
 print("ok")
