@@ -1,4 +1,4 @@
-"""F03 (plan 2.5): conjugate laminar forced convection of one housing sector, Fluent via PyFluent (batch).
+r"""F03 (plan 2.5): conjugate laminar forced convection of one housing sector, Fluent via PyFluent (batch).
 
 Usage: python f03_fluent.py <case_dir> [processors]
   Reads <case_dir>\mesh.msh (scripts/F03/f03_mesh.py), solves, writes <case_dir>\result.json, iterations.csv,
@@ -36,8 +36,11 @@ AL = dict(rho=2700.0, cp=896.0, k=167.0)
 HS = ["hs_front", "hs_side_front", "hs_side_rear", "hs_fin_end"]
 GROUPS = {"all": HS, "front_face": ["hs_front"], "front_half": ["hs_side_front"], "rear_half": ["hs_side_rear"],
           "fin_end": ["hs_fin_end"], "sides": ["hs_side_front", "hs_side_rear"]}
-CHUNK, MIN_IT, MAX_IT = 100, 300, 4000
-TOL_T, TOL_BAL = 0.01, 0.1
+CHUNK, MIN_IT, MAX_IT = 50, 500, 3000
+TOL_T, TOL_BAL = 0.01, 0.1      # strict steady convergence
+AVG_FROM, AVG_N, AVG_DT, AVG_BAL = 1500, 20, 0.5, 0.5   # else: mean of the last AVG_N samples (1000 it)
+if os.environ.get("F03_MAX_IT"):                         # quick test of the post-processing only
+    MAX_IT = int(os.environ["F03_MAX_IT"])
 LOG = os.path.join(CASE, "f03_log.txt")
 
 
@@ -135,39 +138,64 @@ try:
     ini.defaults["z-velocity"] = U_IN
     ini.standard_initialize()
 
-    hist = ["iteration,Tmax_C,q_in_W,q_all_W,balance_pct,h_all"]
-    t_prev, it, bal = rep("t_max"), 0, 100.0
-    converged = False
+    keys = ["t_max", "t_inner_avg", "t_rear_end_avg", "q_in", "q_outlet", "p_inlet"]
+    for g in GROUPS:
+        keys += ["q_" + g, "a_" + g, "t_" + g]
+
+    def sample():
+        v = {k: rep(k) for k in keys}
+        v["balance_pct"] = (v["q_in"] + v["q_all"]) / v["q_in"] * 100.0
+        for g in GROUPS:
+            dt = v["t_" + g] - T_AMB
+            v["h_" + g] = -v["q_" + g] / (v["a_" + g] * dt) if dt > 1e-6 else float("nan")
+        return v
+
+    hist = ["iteration,Tmax_C,q_in_W,q_all_W,balance_pct,h_all,h_front_half,h_rear_half"]
+    samples, t_prev, it, mode = [], rep("t_max"), 0, "not converged"
     while it < MAX_IT:
         s.solution.run_calculation.iterate(iter_count=CHUNK)
         it += CHUNK
-        t_new = rep("t_max")
-        q_in, q_all = rep("q_in"), rep("q_all")
-        bal = (q_in + q_all) / q_in * 100.0
-        h_all = -q_all / (rep("a_all") * (rep("t_all") - T_AMB))
-        hist.append("%d,%.5f,%.6f,%.6f,%.5f,%.4f" % (it, t_new - 273.15, q_in, q_all, bal, h_all))
+        v = sample()
+        v["it"] = it
+        samples.append(v)
+        hist.append("%d,%.5f,%.6f,%.6f,%.5f,%.4f,%.4f,%.4f" % (it, v["t_max"] - 273.15, v["q_in"], v["q_all"],
+                    v["balance_pct"], v["h_all"], v["h_front_half"], v["h_rear_half"]))
         log("it %d: Tmax %.4f C, q_in %.5f W, q_out(surfaces) %.5f W, balance %.4f %%, h_all %.3f"
-            % (it, t_new - 273.15, q_in, -q_all, bal, h_all))
-        done = it >= MIN_IT and abs(t_new - t_prev) <= TOL_T and abs(bal) <= TOL_BAL
-        t_prev = t_new
-        if done:
-            converged = True
+            % (it, v["t_max"] - 273.15, v["q_in"], -v["q_all"], v["balance_pct"], v["h_all"]))
+        if it >= MIN_IT and abs(v["t_max"] - t_prev) <= TOL_T and abs(v["balance_pct"]) <= TOL_BAL:
+            mode = "steady"
             break
+        t_prev = v["t_max"]
+        if it >= AVG_FROM and len(samples) >= AVG_N:
+            w = samples[-AVG_N:]
+            h1 = sum(x["t_max"] for x in w[:AVG_N // 2]) / (AVG_N // 2)
+            h2 = sum(x["t_max"] for x in w[AVG_N // 2:]) / (AVG_N - AVG_N // 2)
+            mb = sum(x["balance_pct"] for x in w) / AVG_N
+            log("  window: Tmax halves %.3f / %.3f C, mean balance %.3f %%" % (h1 - 273.15, h2 - 273.15, mb))
+            if abs(h1 - h2) <= AVG_DT and abs(mb) <= AVG_BAL:
+                mode = "averaged"
+                break
     with open(os.path.join(CASE, "iterations.csv"), "w") as fh:
         fh.write("\n".join(hist) + "\n")
 
-    # ---- results
-    res = dict(ok=True, converged=converged, iterations=it, processors=NPROC, ansys_code=CODE,
-               pyfluent=pf.__version__,
-               Tmax_C=rep("t_max") - 273.15, T_inner_avg_C=rep("t_inner_avg") - 273.15,
-               T_rear_end_avg_C=rep("t_rear_end_avg") - 273.15, q_in_sector_W=rep("q_in"),
-               q_outlet_enthalpy_W=rep("q_outlet"), balance_pct=bal, p_inlet_Pa=rep("p_inlet"))
+    # ---- results: last sample (steady) or mean of the last AVG_N samples (averaged / not converged)
+    w = samples[-1:] if mode == "steady" else samples[-AVG_N:]
+    mean = {k: sum(x[k] for x in w) / len(w) for k in w[0] if k != "it"}
+    res = dict(ok=True, converged=mode != "not converged", convergence=mode, iterations=it, window_iterations=
+               (w[0]["it"] - CHUNK, w[-1]["it"]), processors=NPROC, ansys_code=CODE, pyfluent=pf.__version__,
+               Tmax_C=mean["t_max"] - 273.15, Tmax_min_C=min(x["t_max"] for x in w) - 273.15,
+               Tmax_maxval_C=max(x["t_max"] for x in w) - 273.15,
+               T_inner_avg_C=mean["t_inner_avg"] - 273.15, T_rear_end_avg_C=mean["t_rear_end_avg"] - 273.15,
+               q_in_sector_W=mean["q_in"], q_outlet_enthalpy_W=mean["q_outlet"], balance_pct=mean["balance_pct"],
+               balance_min_pct=min(x["balance_pct"] for x in w), balance_max_pct=max(x["balance_pct"] for x in w),
+               p_inlet_Pa=mean["p_inlet"])
     for g in GROUPS:
-        q, a, tavg = -rep("q_" + g), rep("a_" + g), rep("t_" + g)
-        res["Q_%s_W" % g] = q
-        res["A_%s_mm2" % g] = a * 1e6
-        res["T_%s_avg_C" % g] = tavg - 273.15
-        res["h_%s" % g] = q / (a * (tavg - T_AMB)) if tavg > T_AMB + 1e-6 else None
+        res["Q_%s_W" % g] = -mean["q_" + g]
+        res["A_%s_mm2" % g] = mean["a_" + g] * 1e6
+        res["T_%s_avg_C" % g] = mean["t_" + g] - 273.15
+        res["h_%s" % g] = mean["h_" + g]
+    res["h_all_min"] = min(x["h_all"] for x in w)
+    res["h_all_max"] = max(x["h_all"] for x in w)
     res["Q_share_rear_half_pct"] = res["Q_rear_half_W"] / res["Q_all_W"] * 100.0
     res["minutes"] = (time.time() - t_start) / 60.0
     with open(os.path.join(CASE, "result.json"), "w") as fh:
@@ -185,8 +213,8 @@ try:
         g.picture.x_resolution, g.picture.y_resolution = 1600, 1000
         g.picture.driver_options.hardcopy_format = "png"
         pics = (("T_housing", "temperature", HS + ["rear_end", "sym_solid_lo"], "isometric", True),
-                ("T_side_plane", "temperature", ["sym_air_lo", "sym_solid_lo"], "front", False),
-                ("V_side_plane", "velocity-magnitude", ["sym_air_lo"], "front", False))
+                ("T_side_plane", "temperature", ["sym_air_lo", "sym_solid_lo"], "top", False),
+                ("V_side_plane", "velocity-magnitude", ["sym_air_lo"], "top", False))
         for name, field, surfs, view, local in pics:
             if name not in g.contour.keys():
                 g.contour.create(name)

@@ -77,14 +77,14 @@ try {
     $r = Read-JsonFile "$case\result.json"
     if (-not $r) { throw "no result.json (python exit $code)" }
     if (-not $r.ok) { throw "Fluent run failed: $($r.error)" }
-    if (-not $r.converged) { $notes += "반복 $($r.iterations)회에서 수렴 기준(Tmax 변화 0.01 K, 열 수지 0.1 %) 미달" }
+    if (-not $r.converged) { $notes += "반복 $($r.iterations)회에서 정상 수렴도, 평균 수렴 기준도 만족하지 못함" }
     else { $status = 'Done' }
 } catch { $notes += "실패: $($_.Exception.Message)"; Say "FAILED: $($_.Exception.Message)" }
 
 $res = [ordered]@{ status = $status; f_id = 'F03'; H_mm = $pr.H; t_mm = $pr.t; N = $pr.N; scale = $scale; domain = $domain
     cells = $(if ($mi) { $mi.cells }); ansys = $env:CAE_ANSYS_NAME; notes = $notes }
 if ($r -and $r.ok) {
-    foreach ($k in 'converged', 'iterations', 'Tmax_C', 'T_inner_avg_C', 'h_all', 'h_front_face', 'h_front_half', 'h_rear_half',
+    foreach ($k in 'converged', 'convergence', 'iterations', 'Tmax_min_C', 'Tmax_maxval_C', 'h_all_min', 'h_all_max', 'Tmax_C', 'T_inner_avg_C', 'h_all', 'h_front_face', 'h_front_half', 'h_rear_half',
                    'h_sides', 'Q_all_W', 'q_in_sector_W', 'balance_pct', 'T_all_avg_C', 'A_all_mm2', 'p_inlet_Pa', 'minutes') { $res[$k] = $r.$k }
     $res['balance_abs_pct'] = [math]::Abs([double]$r.balance_pct)
     $rows = @('tag,scale,domain,cells,iterations,Tmax_C,T_inner_avg_C,T_surface_avg_C,h_all,h_front_face,h_front_half,h_rear_half,balance_pct,minutes',
@@ -98,9 +98,10 @@ $md = @('# F03 Fluent h 확인 메모', '',
         "- 경우: 최경량안 H $($pr.H) mm, t $($pr.t) mm, N$($pr.N). 메시 배율 $scale, 영역 배율 $domain (1 = 계획 2.5절: 입구 L 앞, 출구 3L 뒤, 바깥 반지름 핀 끝 2배)",
         '- 모델: 핀 1개 조각 + 공기, 구조 육면체 격자(scripts/F03/f03_mesh.py), 층류 정상, 고체–공기 연성. 조각 양옆은 대칭(이 조각은 거울 대칭이라 정상해에서 주기 경계와 같음)',
         '- 조건: 입구 10 m/s 25 °C, 출구 0 Pa, 안쪽 열유속 24,163 W/m², 뒤 끝면·프레임(뒤쪽 r < 27.5 mm 원기둥) 단열. 공기 물성 50 °C 상수, Al k 167',
-        '- h = Q / (A × (T면평균 − 25 °C)), 고체 쪽 면 기준')
-if ($r -and $r.ok) { $md += ('- 결과: Tmax {0:F2} °C, h 전체 {1:F2} W/m²K (앞 면 {2:F1}, 앞 절반 {3:F1}, 뒤 절반 {4:F1}), 반복 {5}, 열 수지 {6:F3} %' -f
-                            [double]$r.Tmax_C, [double]$r.h_all, [double]$r.h_front_face, [double]$r.h_front_half, [double]$r.h_rear_half, $r.iterations, [double]$r.balance_pct) }
+        '- h = Q / (A × (T면평균 − 25 °C)), 고체 쪽 면 기준',
+        '- 수렴: Tmax 변화 0.01 K·열 수지 0.1 % 이내면 정상해(steady). 흐름이 진동해 그렇게 안 되면 반복 1500회 이후 마지막 1000회(50회마다 20개) 평균값을 쓴다(averaged: 앞뒤 절반 평균 Tmax 차이 0.5 K, 평균 열 수지 0.5 % 이내). 진동 폭은 Tmax_min/max, h_all_min/max')
+if ($r -and $r.ok) { $md += ('- 결과 ({7}): Tmax {0:F2} °C, h 전체 {1:F2} W/m²K (앞 면 {2:F1}, 앞 절반 {3:F1}, 뒤 절반 {4:F1}), 반복 {5}, 열 수지 {6:F3} %' -f
+                            [double]$r.Tmax_C, [double]$r.h_all, [double]$r.h_front_face, [double]$r.h_front_half, [double]$r.h_rear_half, $r.iterations, [double]$r.balance_pct, $r.convergence) }
 foreach ($n in $notes) { $md += "- $n" }
 Write-Utf8File (Join-Path $OutDir 'notes.md') (($md -join "`r`n") + "`r`n")
 if ($status -ne 'Done') { exit 1 }

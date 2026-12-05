@@ -39,7 +39,7 @@
         },
         {
             "key": "balance_abs_pct",
-            "max": 0.1
+            "max": 0.5
         }
     ],
     "max_retries": 1
