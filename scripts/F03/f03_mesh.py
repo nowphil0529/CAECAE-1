@@ -25,7 +25,9 @@ Face zones (solid side is c0 on every solid/air interface, so the zone itself be
   support_wall  r = ROUT, z > L        -> adiabatic (air side)
   inlet, outlet, far (symmetry), axis_air (symmetry), sym_air_lo/hi, sym_solid_lo/hi (symmetry)
 
-Usage: python f03_mesh.py out.msh H_mm t_mm N [--scale s] [--domain d] [--info-only]
+Usage: python f03_mesh.py out.msh H_mm t_mm N [--scale s] [--domain d] [--nose mm] [--info-only]
+  nose : length of a half-ellipsoid spinner (base = housing outer diameter, adiabatic, no cells) in front of z = 0
+         (0 = flat front face, plan 2.5). Under the spinner the cover front face is adiabatic (spinner_contact).
   scale : mesh density factor (1 = base). domain : multiplies Rfar - tip, Lin and Lout (1 = plan 2.5).
 Prints a JSON line with the mesh info.
 """
@@ -67,7 +69,7 @@ def tanh_side(n, beta):
     return [1.0 - math.tanh(beta * (1.0 - i / n)) / tb for i in range(n + 1)]
 
 
-def build(H, t, N, scale=1.0, domain=1.0):
+def build(H, t, N, scale=1.0, domain=1.0, nose=0.0):
     s = scale
     TIP = ROUT + H
     HALF = math.pi / N
@@ -86,7 +88,12 @@ def build(H, t, N, scale=1.0, domain=1.0):
     i_rin = r.index(RIN)
 
     # ---- z nodes
-    z = [-v for v in reversed(spacing(0.0, lin, dbl, None, 3.0e-3 / s, 1.12 ** (1 / s)))]
+    if nose > 0:                       # finer z steps along the spinner
+        zu = spacing(0.0, nose, dbl, None, 0.8e-3 / s, g)
+        zu += spacing(nose, lin, zu[-1] - zu[-2], None, 3.0e-3 / s, 1.12 ** (1 / s))[1:]
+    else:
+        zu = spacing(0.0, lin, dbl, None, 3.0e-3 / s, 1.12 ** (1 / s))
+    z = [-v for v in reversed(zu)]
     z += spacing(0.0, TC, dbl, None, 0.5e-3 / s, g)[1:]
     d_tc = z[-1] - z[-2]
     z += spacing(TC, L / 2, d_tc, None, 1.2e-3 / s, g)[1:]
@@ -125,10 +132,27 @@ def build(H, t, N, scale=1.0, domain=1.0):
 
     NR, NZ = len(r) - 1, len(z) - 1
 
+    def rb(zz):
+        """spinner radius (half ellipsoid, length `nose`, base radius ROUT, tangent to the wall at z = 0)."""
+        if nose <= 0 or zz >= 0:
+            return ROUT
+        if zz <= -nose:
+            return R0
+        return max(R0, ROUT * math.sqrt(max(0.0, 1 - (zz / nose) ** 2)))
+
+    def rad(i, k):
+        """node radius: with a spinner, the band ROUT..TIP is stretched to rb(z)..TIP in front of the housing."""
+        if nose <= 0 or z[k] >= 0 or i < i_rout or i > i_tip:
+            return r[i]
+        b = rb(z[k])
+        return b + (r[i] - ROUT) * (TIP - b) / (TIP - ROUT)
+
     def ctype(i, m, k):            # 0 none, 1 air, 2 solid
         if i < 0 or i >= NR or m < 0 or m >= M or k < 0 or k >= NZ:
             return -1
         zc, rc = 0.5 * (z[k] + z[k + 1]), 0.5 * (r[i] + r[i + 1])
+        if nose > 0 and zc < 0 and i < i_rout:       # inside the spinner
+            return 0
         if 0 < zc < TC and rc < ROUT:
             return 2
         if TC < zc < L and rc < RIN:
@@ -147,12 +171,13 @@ def build(H, t, N, scale=1.0, domain=1.0):
             for m in range(M):
                 ct[(i, m, k)] = ctype(i, m, k)
     geo = dict(H=H, t=t, N=N, TIP=TIP, rfar=rfar, lin=lin, lout=lout, r=r, z=z, rings=rings, M=M, NR=NR, NZ=NZ,
-               i_rin=i_rin, i_rout=i_rout, i_tip=i_tip, k0=k0, k_tc=k_tc, k_mid=k_mid, k_l=k_l)
+               i_rin=i_rin, i_rout=i_rout, i_tip=i_tip, k0=k0, k_tc=k_tc, k_mid=k_mid, k_l=k_l, nose=nose, rb=rb, rad=rad)
     n_air = sum(1 for v in ct.values() if v == 1)
     n_sol = sum(1 for v in ct.values() if v == 2)
     info = dict(H_mm=H * 1e3, t_mm=t * 1e3, N=N, scale=scale, domain=domain, cells=n_air + n_sol, cells_air=n_air,
                 cells_solid=n_sol, n_r=NR, n_theta=M, n_z=NZ, n_fin_theta=n_fin, n_gap_theta=n_gap,
-                first_cell_mm=dbl * 1e3, rfar_mm=rfar * 1e3, inlet_mm=lin * 1e3, outlet_mm=lout * 1e3)
+                first_cell_mm=dbl * 1e3, rfar_mm=rfar * 1e3, inlet_mm=lin * 1e3, outlet_mm=lout * 1e3,
+                spinner_mm=nose * 1e3)
     return geo, ct, info
 
 
@@ -182,7 +207,8 @@ def write_msh(path, geo, ct):
         v = nid.get(key)
         if v is None:
             th = rings[i][m]
-            nodes.append((r[i] * math.cos(th), r[i] * math.sin(th), z[k]))
+            rr = geo["rad"](i, k)
+            nodes.append((rr * math.cos(th), rr * math.sin(th), z[k]))
             v = len(nodes)
             nid[key] = v
         return v
@@ -246,6 +272,8 @@ def write_msh(path, geo, ct):
                                 nm = "inlet"
                             elif k == NZ:
                                 nm = "outlet"
+                            elif typ == 2 and abs(z[k]) < 1e-12:
+                                nm = "spinner_contact"
                             elif typ == 2 and abs(z[k] - TC) < 1e-12:
                                 nm = "cover_inner"
                             elif typ == 2 and abs(z[k] - L) < 1e-12:
@@ -273,6 +301,8 @@ def write_msh(path, geo, ct):
                                 nm = "inner_wall"
                             elif typ == 1 and i == geo["i_rout"] and zc > L:
                                 nm = "support_wall"
+                            elif typ == 1 and i == geo["i_rout"] and zc < 0 and geo["nose"] > 0:
+                                nm = "spinner" if geo["rb"](zc) > 1.5 * R0 else "axis_air"
                             else:
                                 raise ValueError("unclassified r face at r %g z %g" % (r[i], zc))
                         add(nm, quad if plus else quad[::-1], c0, c1)
@@ -303,6 +333,7 @@ def write_msh(path, geo, ct):
             ("hs_front", 0x3, "wall"), ("hs_side_front", 0x3, "wall"), ("hs_side_rear", 0x3, "wall"),
             ("hs_fin_end", 0x3, "wall"), ("inner_wall", 0x3, "wall"), ("cover_inner", 0x3, "wall"),
             ("rear_end", 0x3, "wall"), ("axis_solid", 0x3, "wall"), ("support_wall", 0x3, "wall"),
+            ("spinner", 0x3, "wall"), ("spinner_contact", 0x3, "wall"),
             ("inlet", 0xa, "velocity-inlet"), ("outlet", 0x5, "pressure-outlet"), ("far", 0x7, "symmetry"),
             ("axis_air", 0x7, "symmetry"), ("sym_air_lo", 0x7, "symmetry"), ("sym_air_hi", 0x7, "symmetry"),
             ("sym_solid_lo", 0x7, "symmetry"), ("sym_solid_hi", 0x7, "symmetry")]
@@ -338,10 +369,10 @@ if __name__ == "__main__":
     info_only = "--info-only" in a
     a = [x for x in a if x != "--info-only"]
     opts = {}
-    for key in ("--scale", "--domain"):
+    for key in ("--scale", "--domain", "--nose"):
         if key in a:
             j = a.index(key)
-            opts[key[2:]] = float(a[j + 1])
+            opts[key[2:]] = float(a[j + 1]) / (1000.0 if key == "--nose" else 1.0)
             del a[j:j + 2]
     out, H, t, N = a[0], float(a[1]) / 1000, float(a[2]) / 1000, int(a[3])
     geo, ct, info = build(H, t, N, **opts)

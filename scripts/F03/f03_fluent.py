@@ -42,6 +42,18 @@ AVG_FROM, AVG_N, AVG_DT, AVG_BAL = 1500, 20, 0.5, 0.5   # else: mean of the last
 if os.environ.get("F03_MAX_IT"):                         # quick test of the post-processing only
     MAX_IT = int(os.environ["F03_MAX_IT"])
 LOG = os.path.join(CASE, "f03_log.txt")
+MODEL = (os.environ.get("F03_MODEL") or "laminar").lower()       # laminar (plan 2.5) | sst (sensitivity check)
+TU = float(os.environ.get("F03_TU") or 0.10)                    # inlet turbulence intensity (sst only)
+TLEN = float(os.environ.get("F03_TLEN") or 0.010)               # inlet turbulent length scale [m] (sst only)
+
+
+def setv(obj, name, val):
+    """set a settings leaf that may be a plain value or have .value (PyFluent versions differ)."""
+    leaf = getattr(obj, name)
+    try:
+        leaf.value = val
+    except Exception:
+        setattr(obj, name, val)
 
 
 def log(msg):
@@ -63,7 +75,16 @@ try:
 
     # ---- models and materials
     s.setup.models.energy.enabled = True
-    s.setup.models.viscous.model = "laminar"
+    vis = s.setup.models.viscous
+    if MODEL == "sst":
+        vis.model = "k-omega"
+        try:
+            vis.k_omega_model = "sst"
+        except Exception as e:
+            log("k_omega_model: %r; viscous children %s" % (e, vis.child_names))
+            raise
+    else:
+        vis.model = "laminar"
     air = s.setup.materials.fluid["air"]
     air.density.option = "constant"
     air.density.value = AIR["rho"]
@@ -87,13 +108,24 @@ try:
     th = bc.wall["inner_wall"].thermal
     th.thermal_condition = "Heat Flux"
     th.heat_flux.value = FLUX
-    log("set: laminar, air %s, Al %s, inlet %.1f m/s %.2f K, inner heat flux %.0f W/m2" % (AIR, AL, U_IN, T_AMB, FLUX))
+    if MODEL == "sst":
+        for bname, b in (("inlet", vi), ("outlet", bc.pressure_outlet["outlet"])):
+            tb = b.turbulence
+            try:
+                tb.turbulence_specification = "Intensity and Length Scale"
+                setv(tb, "turbulent_intensity", TU)
+                setv(tb, "turbulent_length_scale", TLEN)
+            except Exception as e:
+                log("%s turbulence: %r; children %s" % (bname, e, tb.child_names))
+                raise
+    log("set: model %s (Tu %.3f, length %.4f m), air %s, Al %s, inlet %.1f m/s %.2f K, inner heat flux %.0f W/m2" % (MODEL, TU, TLEN, AIR, AL, U_IN, T_AMB, FLUX))
 
     # ---- numerics
     m = s.solution.methods
     m.p_v_coupling.flow_scheme = "Coupled"
     m.spatial_discretization.discretization_scheme = {
-        "pressure": "second-order", "mom": "second-order-upwind", "temperature": "second-order-upwind"}
+        "pressure": "second-order", "mom": "second-order-upwind", "temperature": "second-order-upwind",
+        **({"k": "second-order-upwind", "omega": "second-order-upwind"} if MODEL == "sst" else {})}
     s.solution.monitor.residual.options.criterion_type = "none"
 
     # ---- report definitions
@@ -136,7 +168,10 @@ try:
     ini = s.solution.initialization
     ini.defaults["temperature"] = T_AMB
     ini.defaults["z-velocity"] = U_IN
-    ini.standard_initialize()
+    if MODEL == "sst":
+        ini.hybrid_initialize()
+    else:
+        ini.standard_initialize()
 
     keys = ["t_max", "t_inner_avg", "t_rear_end_avg", "q_in", "q_outlet", "p_inlet"]
     for g in GROUPS:
@@ -181,7 +216,8 @@ try:
     # ---- results: last sample (steady) or mean of the last AVG_N samples (averaged / not converged)
     w = samples[-1:] if mode == "steady" else samples[-AVG_N:]
     mean = {k: sum(x[k] for x in w) / len(w) for k in w[0] if k != "it"}
-    res = dict(ok=True, converged=mode != "not converged", convergence=mode, iterations=it, window_iterations=
+    res = dict(ok=True, model=MODEL, inlet_tu=TU if MODEL == "sst" else None,
+               inlet_length_m=TLEN if MODEL == "sst" else None, converged=mode != "not converged", convergence=mode, iterations=it, window_iterations=
                (w[0]["it"] - CHUNK, w[-1]["it"]), processors=NPROC, ansys_code=CODE, pyfluent=pf.__version__,
                Tmax_C=mean["t_max"] - 273.15, Tmax_min_C=min(x["t_max"] for x in w) - 273.15,
                Tmax_maxval_C=max(x["t_max"] for x in w) - 273.15,
