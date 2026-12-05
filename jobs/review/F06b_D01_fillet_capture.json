@@ -51,13 +51,14 @@
                          "ended":  "2026-12-05T16:49:40Z",
                          "result":  "stopped",
                          "error":  "stopped by the laptop owner"
+                     },
+                     {
+                         "worker":  "nowphil0529-2",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-05T16:50:35Z",
+                         "ended":  "2026-12-05T17:07:30Z",
+                         "result":  "passed",
+                         "error":  ""
                      }
-                 ],
-    "claim":  {
-                  "worker":  "nowphil0529-2",
-                  "ansys":  "2026 R1",
-                  "token":  "4d3c6d232aae",
-                  "started":  "2026-12-05T16:50:35Z",
-                  "heartbeat":  "2026-12-05T17:05:48Z"
-              }
+                 ]
 }
