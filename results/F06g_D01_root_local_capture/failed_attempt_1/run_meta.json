@@ -1,0 +1,28 @@
+{
+    "job":  "F06g_D01_root_local_capture",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "03c65f1",
+    "started":  "2026-12-05T21:12:37Z",
+    "ended":  "2026-12-05T21:46:49Z",
+    "minutes":  34.05,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "f_id":  "F06",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "R0_S0.1:2:2:0:0:0:0.1,R0.3_S0.1:2:2:0.3:5:0:0.1,R0_S0.05:2:2:0:0:0:0.05,R0.3_S0.05:2:2:0.3:10:0:0.05,R0_S0.03:2:2:0:0:0:0.03,R0.3_S0.03:2:2:0.3:16:0:0.03",
+                   "capture":  1,
+                   "note":  "Sharp fin-root corner vs fillet R = t with local refinement (sphere of influence at the root corner, mid-length; element 0.1, 0.05, 0.03 mm; tetrahedra). Root thin-slab stress, legend 10-40 MPa, very large axial images for the report picture. ram_gb 16 so that only the LOQ laptop (nowphil0529-2) takes it."
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F06g_D01_root_local_capture"
+}
