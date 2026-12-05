@@ -1,25 +1,24 @@
 # Queue status
 
-Updated 2026-12-05 19:41 by nowphil0529 (times are local).
+Updated 2026-12-05 19:58 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 0 | 1 | 4 | 26 | 7 |
+| 0 | 0 | 4 | 26 | 8 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| F03_H10_t0.3_N43_s1_d1 | nowphil0529 | 2026 R1 | 12-05 19:41 | 12-05 19:41 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
-| nowphil0529-2 | 2026 R1 | idle |  | 12-05 19:35 |
-| nowphil0529 | 2026 R1 | running | F03_H10_t0.3_N43_s1_d1 | 12-05 19:41 |
-| seongbina02-jpg | 2026 R1 | idle |  | 12-05 19:33 |
-| yuun28848-hub | 2025 R2 | idle |  | 12-05 19:40 |
+| nowphil0529-2 | 2026 R1 | idle |  | 12-05 19:52 |
+| nowphil0529 | 2026 R1 | idle |  | 12-05 19:58 |
+| seongbina02-jpg | 2026 R1 | idle |  | 12-05 19:49 |
+| yuun28848-hub | 2025 R2 | idle |  | 12-05 19:56 |
 
 ## Failed (needs a person)
 
@@ -30,6 +29,7 @@ Updated 2026-12-05 19:41 by nowphil0529 (times are local).
 - F02g_H10_t0.3_N43_fillet_F12: script exit code 1
 - F02h_H10_t0.3_N43_fillet_R0.15_F10: script exit code 1
 - F02_H10_t0.3_N43_nofillet: script exit code 1
+- F03_H10_t0.3_N43_s1_d1: script exit code 1
 
 ## Paused groups (2 failures in a row)
 
@@ -40,3 +40,4 @@ Updated 2026-12-05 19:41 by nowphil0529 (times are local).
 - F02f
 - F02g
 - F02h
+- F03
