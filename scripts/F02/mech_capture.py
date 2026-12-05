@@ -56,8 +56,8 @@ def _view(view):
 
 
 def _shot(obj, name, view=None, focal=None, height=None, w=1600, h=1000):
-    for cg in (True, False):
-        nm = name.replace(".png", "_cgT.png" if cg else "_cgF.png")
+    for cg in (False,):
+        nm = name
         try:
             if obj is not None:
                 obj.Activate()
@@ -153,7 +153,11 @@ try:
         crit.Action = SelectionActionType.Add
         crit.EntityType = SelectionType.MeshElement
         crit.Criterion = SelectionCriterionType.LocationZ
-        crit.Operator = SelectionOperatorType.RangeIncluding
+        for _op in ("RangeInclude", "RangeIncluding", "Range"):
+            if hasattr(SelectionOperatorType, _op):
+                crit.Operator = getattr(SelectionOperatorType, _op)
+                _cl("operator %s" % _op)
+                break
         crit.LowerBound = Quantity("%g [mm]" % (ZMID - 2.5))
         crit.UpperBound = Quantity("%g [mm]" % (ZMID + 2.5))
         ns.GenerationCriteria.Add(crit)
@@ -190,6 +194,20 @@ try:
                 _cl("legend band %d FAILED: %s" % (i, _tb.format_exc().splitlines()[-1]))
                 break
         _shot(_seqv, "cap_seqv_0-40MPa_iso.png", ViewOrientationType.Iso)
+        # mid-length section plane (cut display), legend still 0..40 MPa, axial view, large image for cropping
+        try:
+            sp = Ansys.Mechanical.Graphics.SectionPlane()
+            sp.Center = Point([0.0, 0.0, ZMID * u], _unit())
+            sp.Direction = Vector3D(0.0, 0.0, 1.0)
+            sp.Active = True
+            ExtAPI.Graphics.SectionPlanes.Add(sp)
+            _cl("section plane added at z %g" % ZMID)
+            _shot(_seqv, "cap_midsection_0-40MPa_end.png", ViewOrientationType.Back, w=3600, h=2400)
+            _shot(_seqv, "cap_midsection_0-40MPa_endF.png", ViewOrientationType.Front, w=3600, h=2400)
+            _shot(_seqv, "cap_midsection_0-40MPa_iso.png", ViewOrientationType.Iso, w=2400, h=1600)
+            ExtAPI.Graphics.SectionPlanes.Clear()
+        except Exception:
+            _cl("section plane FAILED: %s" % _tb.format_exc().splitlines()[-1])
         try:
             ls.Reset()
         except Exception:
