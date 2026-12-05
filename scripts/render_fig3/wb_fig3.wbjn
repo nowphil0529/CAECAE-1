@@ -1,0 +1,93 @@
+# encoding: utf-8
+# Release 26.1
+# Image only (report Fig. 3): SpaceClaim geometry (sc_fig3.py, FIG3_KIND = split | half), then Mechanical views with a
+# fixed camera (focal point and scene height recorded) so the annotations can be placed by coordinates.
+# Run:  set FIG3_KIND, then RunWB2.exe -I -X -R wb_fig3.wbjn
+SetScriptVersion(Version="26.1.0")
+import traceback
+import System
+
+OUT = u"C:\\cfdwork\\render_fig3"
+KIND = System.Environment.GetEnvironmentVariable("FIG3_KIND") or "split"
+LOGFILE = OUT + u"\\wb_log.txt"
+
+MECH = u'''
+import traceback
+lines = []
+def lg(m):
+    lines.append(m)
+    open(OUTD + "\\\\mech_log_" + KIND + ".txt", "w").write("\\n".join(lines))
+try:
+    for holder_name in ("ViewOptions", "GlobalLegendSettings"):
+        holder = getattr(ExtAPI.Graphics, holder_name, None)
+        for a in (dir(holder) if holder else []):
+            if "Date" in a or "Time" in a:
+                try:
+                    setattr(holder, a, False)
+                except Exception:
+                    pass
+    model = ExtAPI.DataModel.Project.Model
+    bodies = model.Geometry.GetChildren(DataModelObjectCategory.Body, True)
+    lg("bodies %s" % [b.Name for b in bodies])
+    def shot(name, view, focal=None, height=None, w=1600, h=1000):
+        try:
+            model.Geometry.Activate()
+            ExtAPI.Graphics.Camera.SetSpecificViewOrientation(view)
+            if view in (ViewOrientationType.Front, ViewOrientationType.Back):
+                ExtAPI.Graphics.Camera.ViewVector = Vector3D(0.0, 0.0, 1.0 if view == ViewOrientationType.Front else -1.0)
+                ExtAPI.Graphics.Camera.UpVector = Vector3D(0.0, 1.0, 0.0)
+            ExtAPI.Graphics.Camera.SetFit()
+            if focal is not None:
+                ExtAPI.Graphics.Camera.FocalPoint = Point(focal, "m")
+            if height is not None:
+                ExtAPI.Graphics.Camera.SceneHeight = Quantity(height, "m")
+            st = Ansys.Mechanical.Graphics.GraphicsImageExportSettings()
+            st.CurrentGraphicsDisplay = False
+            st.Width, st.Height = w, h
+            st.Resolution = GraphicsResolutionType.EnhancedResolution
+            st.Capture = GraphicsCaptureType.ImageOnly
+            ExtAPI.Graphics.ExportImage(OUTD + "\\\\" + name, GraphicsImageExportFormat.PNG, st)
+            lg("image %s view %s focal %s height %s vv %s uv %s" % (name, view, focal, height,
+               ExtAPI.Graphics.Camera.ViewVector, ExtAPI.Graphics.Camera.UpVector))
+        except Exception:
+            lg("image %s FAILED %s" % (name, traceback.format_exc()))
+    if KIND == "split":
+        shot("fig3_axial.png", ViewOrientationType.Front, [0.0, 0.0, 0.03025], 0.085)
+        shot("fig3_axial_back.png", ViewOrientationType.Back, [0.0, 0.0, 0.03025], 0.085)
+        shot("fig3_zoom.png", ViewOrientationType.Front, [0.0, 0.0315, 0.03025], 0.016)
+        shot("fig3_iso.png", ViewOrientationType.Iso)
+    else:
+        shot("fig3_side_left.png", ViewOrientationType.Left, [0.0, 0.0, 0.03025], 0.09)
+        shot("fig3_side_iso.png", ViewOrientationType.Iso)
+    lg("done")
+except Exception:
+    lg("FAILED " + traceback.format_exc())
+'''
+
+
+def log(msg):
+    System.IO.File.AppendAllText(LOGFILE, msg + u"\r\n", System.Text.Encoding.UTF8)
+
+
+try:
+    log(u"start %s kind %s" % (System.DateTime.Now, KIND))
+    gsys = GetTemplate(TemplateName="Geometry").CreateSystem()
+    gc = gsys.GetContainer(ComponentName="Geometry")
+    gc.Edit(IsSpaceClaimGeometry=True, Interactive=False)
+    gc.RunScript(ScriptFile=OUT + u"\\sc_fig3.py", GeometryContainer="Geometry", useAsMacro="true")
+    gc.Exit()
+    gsys.Delete()
+    doc = OUT + u"\\%s.scdocx" % KIND
+    log(u"geometry exists: %s" % System.IO.File.Exists(doc))
+    sysA = GetTemplate(TemplateName="Modal", Solver="ANSYS").CreateSystem()
+    sysA.GetContainer(ComponentName="Geometry").SetFile(FilePath=doc)
+    System.IO.Directory.CreateDirectory(OUT + u"\\wb_project")
+    Save(FilePath=OUT + u"\\wb_project\\fig3_%s.wbpj" % KIND, Overwrite=True)
+    sysA.GetComponent(Name="Model").Refresh()
+    model = sysA.GetContainer(ComponentName="Model")
+    model.Edit()
+    model.SendCommand(Language="Python",
+                      Command=u'OUTD = u"C:\\\\cfdwork\\\\render_fig3"\nKIND = "%s"\n' % KIND + MECH)
+    log(u"mechanical done %s" % System.DateTime.Now)
+except:
+    log(u"FAILED\r\n" + traceback.format_exc())
