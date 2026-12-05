@@ -57,3 +57,4 @@ D 스크립트(`scripts/D_design/mech_d_*.py`)도 같은 방법으로 바꿨다.
 
 - 2026-12-06 추가 (리포트 그림용 ANSYS 화면): 1.25 mm 프로젝트를 Workbench 매개변수 연구로 다시 계산(요소 크기·핀 두께 칸 수 7개 설계점, 정적 해석 제외). 결과 `wb_design_points.csv`는 위 개별 계산과 같은 값. Workbench Parameter Chart `images/ansys_wb_param_chart_Tmax.png`, `images/ansys_wb_param_chart_freq.png`, Mechanical Mesh Metrics 막대그래프 `images/ansys_mesh_metric_{skewness,element_quality,jacobian_ratio,aspect_ratio}_L1.25.png`. 설계점 갱신을 위해 원통 좌표계 원점을 (0,0,0) 고정으로 바꿈(원래는 원점 미지정 UnderDefined 상태여도 Mechanical에서 바로 풀 때는 같은 결과).
 - `images/modes_front/`: 132개 사이클릭 모드를 진동수 순으로 프로펠러 쪽 정면에서 찍은 사진 (360° 펼침) + `modes_index.csv`, `README.md`
+- `images/conv_6_stress_singularity.png` (`plot_singularity.py`): 요소 크기에 따른 응력. 뒤 고정 모서리 최대는 254 → 441 MPa(비평균 267 → 513)로 계속 증가(특이점), 핀 끝 39.5 MPa와 벽 중앙은 수렴
