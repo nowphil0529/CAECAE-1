@@ -285,6 +285,24 @@ ax.axvline(1.25, color="#d62728", ls=":", lw=1)
 ax.set_xlim(2.65, 0.5); ax.set_ylim(0, 1.02)
 ax.set_xlabel(u"단면 요소 크기 (mm, 오른쪽일수록 촘촘)"); ax.set_ylabel(u"Element Quality (1 = 정육면체, 0 = 부피 0)")
 ax.set_title(u"Element Quality", fontsize=10); ax.grid(alpha=0.3); ax.legend(fontsize=8); tag(ax, "(f)")
+
+fig.tight_layout(); fig.savefig(out("04_mesh", "fig5_mesh_python.png"), dpi=170); plt.close(fig)
+
+# Fig 5 from ANSYS captures only: mesh, Workbench parameter charts (7 design points), Mechanical Mesh Metrics charts
+IM = os.path.join(M00, "images")
+panels = [("L1.25_mesh.png", (300, 70, 1075, 705), u"(a) 1.25 mm 메시 (7,773 절점)"),
+          ("ansys_wb_param_chart_Tmax.png", None, u"(b) Workbench: 최고 온도 vs 요소 크기"),
+          ("ansys_wb_param_chart_freq.png", None, u"(c) Workbench: 가장 낮은 핀 진동수 vs 요소 크기"),
+          ("ansys_mesh_metric_skewness_L1.25.png", (0, 20, 950, 549), u"(d) Mechanical Mesh Metrics: Skewness (1.25 mm)"),
+          ("ansys_mesh_metric_element_quality_L1.25.png", (0, 20, 950, 549), u"(e) Mechanical Mesh Metrics: Element Quality (1.25 mm)")]
+fig = plt.figure(figsize=(15, 9.2))
+gs = fig.add_gridspec(2, 6)
+slots = [gs[0, 0:2], gs[0, 2:4], gs[0, 4:6], gs[1, 0:3], gs[1, 3:6]]
+for sl, (f, box_, t) in zip(slots, panels):
+    ax = fig.add_subplot(sl)
+    img = mpimg.imread(os.path.join(IM, f))
+    ax.imshow(crop(img, box_) if box_ else img); ax.axis("off")
+    ax.set_title(t, fontsize=10.5, loc="left")
 fig.tight_layout(); fig.savefig(out("04_mesh", "fig5_mesh.png"), dpi=170); plt.close(fig)
 
 # ---------------------------------------------------------------- S01-type figures, 23 (or 24) designs

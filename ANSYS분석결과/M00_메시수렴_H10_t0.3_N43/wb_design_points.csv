@@ -1,0 +1,14 @@
+﻿# 
+# 12/06/2026 01:24:57
+# The parameters defined in the project are:
+# ,P1 - Section element size [mm],P2 - Edge element size [mm],P3 - Fin thickness divisions,P4 - Max. temperature [C],P5 - Lowest fin frequency [Hz]
+# 
+# The following header line defines the name of the columns by reference to the parameters.
+Name,P1,P2,P3,P4,P5
+DP 0,2.5,2.5,2,99.0776596069336,2569.5261803826752
+DP 1,2,2,2,99.0786361694336,2566.9388591354364
+DP 2,1.6,1.6,2,99.117027282714844,2548.9356310251815
+DP 3,1.25,1.25,2,99.118888854980469,2547.3570956547755
+DP 4,1,1,3,99.117134094238281,2547.61067056052
+DP 5,0.8,0.8,3,99.13128662109375,2541.175197999718
+DP 6,0.625,0.625,4,99.132537841796875,2539.9947460704707
