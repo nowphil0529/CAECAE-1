@@ -1,0 +1,29 @@
+{
+    "job":  "F03_H10_t0.3_N43_s1_d1",
+    "worker":  "nowphil0529",
+    "github":  "nowphil0529",
+    "computer":  "JAEPHIL",
+    "ansys":  "2026 R1",
+    "main_commit":  "946282f",
+    "started":  "2026-12-05T10:41:05Z",
+    "ended":  "2026-12-05T10:58:35Z",
+    "minutes":  17.46,
+    "exit_code":  1,
+    "result":  "failed",
+    "error":  "script exit code 1",
+    "params":  {
+                   "f_id":  "F03",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "scale":  1.0,
+                   "domain":  1.0,
+                   "processors":  4,
+                   "note":  "F03 Fluent h 확인 (계획 2.5): 기본 메시 (69만 셀), 영역 1배. 최종값. 메시 배율 0.8(이 노트북 직접 시험)과 비교해 메시 영향 확인"
+               },
+    "checks":  [
+
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F03_H10_t0.3_N43_s1_d1"
+}

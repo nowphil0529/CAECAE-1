@@ -1,0 +1,8 @@
+2026-12-05 19:41:39  F03 Fluent start: C:\cfdwork\cae-worker\work\F03_H10_t0.3_N43_s1_d1\case, 4 processes
+2026-12-05 19:43:17  set: model laminar (Tu 0.100, length 0.0100 m), air {'rho': 1.092, 'mu': 1.963e-05, 'cp': 1007.0, 'k': 0.02735}, Al {'rho': 2700.0, 'cp': 896.0, 'k': 167.0}, inlet 10.0 m/s 298.15 K, inner heat flux 24163 W/m2
+2026-12-05 19:47:38  it 50: Tmax 89.6811 C, q_in 5.04649 W, q_out(surfaces) 4.20713 W, balance 16.6325 %, h_all 48.009
+2026-12-05 19:50:19  it 100: Tmax 107.1125 C, q_in 5.04649 W, q_out(surfaces) 4.32901 W, balance 14.2173 %, h_all 38.451
+2026-12-05 19:52:47  it 150: Tmax 134.4340 C, q_in 5.04649 W, q_out(surfaces) 4.40506 W, balance 12.7104 %, h_all 29.238
+2026-12-05 19:55:13  it 200: Tmax 152.6640 C, q_in 5.04649 W, q_out(surfaces) 4.39247 W, balance 12.9599 %, h_all 25.291
+2026-12-05 19:57:45  it 250: Tmax 158.5549 C, q_in 5.04649 W, q_out(surfaces) 4.75103 W, balance 5.8547 %, h_all 25.683
+2026-12-05 19:58:30  FAILED: RuntimeError('Stream removed (WSAGetOverlappedResult: Connection reset (An existing connection was forcibly closed by the remote host.\r\n -- 10054))')

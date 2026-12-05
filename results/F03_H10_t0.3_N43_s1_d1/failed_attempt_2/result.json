@@ -1,0 +1,22 @@
+{
+    "status":  "Failed",
+    "f_id":  "F03",
+    "H_mm":  10,
+    "t_mm":  0.3,
+    "N":  43,
+    "scale":  1,
+    "domain":  1,
+    "model":  "laminar",
+    "inlet_tu":  {
+
+                 },
+    "inlet_length_mm":  {
+
+                        },
+    "spinner_mm":  0,
+    "cells":  689894,
+    "ansys":  "2026 R1",
+    "notes":  [
+                  "실패: Fluent run failed: RuntimeError(\u0027Stream removed (WSAGetOverlappedResult: Connection reset (An existing connection was forcibly closed by the remote host.\\r\\n -- 10054))\u0027)"
+              ]
+}
