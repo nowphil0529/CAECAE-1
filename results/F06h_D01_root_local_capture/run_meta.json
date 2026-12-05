@@ -1,0 +1,33 @@
+{
+    "job":  "F06h_D01_root_local_capture",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "5a2c1cc",
+    "started":  "2026-12-05T21:51:10Z",
+    "ended":  "2026-12-05T22:36:45Z",
+    "minutes":  45.52,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "f_id":  "F06",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "R0_S0.1:2:2:0:0:0:0.1,R0.3_S0.1:2:2:0.3:0:0:0.1,R0_S0.05:2:2:0:0:0:0.05,R0.3_S0.05:2:2:0.3:0:0:0.05,R0_S0.03:2:2:0:0:0:0.03,R0.3_S0.03:2:2:0.3:0:0:0.03",
+                   "capture":  1,
+                   "note":  "Second try of F06g: local coordinate system origin set with OriginDefineBy = Fixed (try 1 left it at the axis, no refinement: same node count at every level); no hard edge sizes and no hard fillet-arc divisions when local refinement is on (they blocked the sphere / failed the fillet tet mesh). ram_gb 16 = LOQ laptop only."
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F06h_D01_root_local_capture"
+}

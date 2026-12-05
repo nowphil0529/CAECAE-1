@@ -1,0 +1,16 @@
+{
+    "status":  "Done",
+    "f_id":  "F02",
+    "part":  "fillet",
+    "H_mm":  10,
+    "t_mm":  0.3,
+    "N":  43,
+    "cases_ok":  6,
+    "cases_run":  6,
+    "nodes_max":  48429,
+    "energy_balance_max_abs_pct":  0.00042210808065545891,
+    "ansys":  "2026 R1",
+    "notes":  [
+
+              ]
+}
