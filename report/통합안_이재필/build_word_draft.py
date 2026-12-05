@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """04_리포트_초안_v1.md -> CAE_Report_NOVA4_초안_v1.docx (previous report's cover and styles).
 Separate file from the Teams-edited 통합안_v1.docx; does not touch it.
-    python3 build_word_draft.py [v1|v2|v3]   (default v3)
+    python3 build_word_draft.py [v1|v2|v3|v4]   (default v4)
 v3: a "(그림: `path.png`, ...)" line under <Figure ...> is inserted as the picture (paths from the repo root).
 """
 import os, re
@@ -14,7 +14,7 @@ from docx.shared import Pt, RGBColor, Cm
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "참고_이전보고서", "MSDE327_Report_Draft_KO_CAECAE_2026-12-04.docx")
 import sys
-VER = sys.argv[1] if len(sys.argv) > 1 else "v3"
+VER = sys.argv[1] if len(sys.argv) > 1 else "v4"
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SRC = os.path.join(HERE, "04_리포트_초안_%s.md" % VER)
 OUT = os.path.join(HERE, "CAE_Report_NOVA4_초안_%s.docx" % VER)
