@@ -52,5 +52,12 @@
                          "result":  "stopped",
                          "error":  "stopped by the laptop owner"
                      }
-                 ]
+                 ],
+    "claim":  {
+                  "worker":  "nowphil0529-2",
+                  "ansys":  "2026 R1",
+                  "token":  "4d3c6d232aae",
+                  "started":  "2026-12-05T16:50:35Z",
+                  "heartbeat":  "2026-12-05T16:50:35Z"
+              }
 }
