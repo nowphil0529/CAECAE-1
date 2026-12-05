@@ -1,0 +1,6 @@
+﻿2026-12-05 17:24:07  python: C:\Users\이재필\ansys-work\.venv\Scripts\python.exe
+2026-12-05 17:24:27  mesh: {"H_mm": 10.0, "t_mm": 0.3, "N": 43, "scale": 1.0, "domain": 1.0, "cells": 689894, "cells_air": 634546, "cells_solid": 55348, "n_r": 127, "n_theta": 34, "n_z": 192, "n_fin_theta": 2, "n_gap_theta": 16, "first_cell_mm": 0.04, "rfar_mm": 75.0, "inlet_mm": 60.5, "outlet_mm": 181.5, "nodes": 721385, "faces": {"inlet": 4318, "axis_air": 1734, "sym_air_lo": 18885, "interior_air": 1870043, "sym_air_hi": 18885, "far": 6528, "hs_front": 1418, "axis_solid": 612, "sym_solid_lo": 1406, "interior_solid": 156660, "sym_solid_hi": 1406, "hs_side_front": 5670, "cover_inner": 952, "inner_wall": 2176, "hs_side_rear": 4662, "rear_end": 374, "support_wall": 2006, "hs_fin_end": 92, "outlet": 2992}}
+2026-12-05 19:40:53    stopping leftover cx2610 (1268)
+2026-12-05 19:40:53    stopping leftover fl2610 (2388)
+2026-12-05 19:40:54    stopping leftover fluent (12660)
+2026-12-05 19:40:54    stopping leftover fluent (25408)
