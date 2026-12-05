@@ -1,0 +1,17 @@
+2026-12-05 19:11:40  F03 Fluent start: C:\cfdwork\cae-worker\work\F03_H10_t0.3_N43_s0.8_d1_sst\case, 4 processes
+2026-12-05 19:12:49  set: model sst (Tu 0.100, length 0.0100 m), air {'rho': 1.092, 'mu': 1.963e-05, 'cp': 1007.0, 'k': 0.02735}, Al {'rho': 2700.0, 'cp': 896.0, 'k': 167.0}, inlet 10.0 m/s 298.15 K, inner heat flux 24163 W/m2
+2026-12-05 19:16:27  it 50: Tmax 86.0327 C, q_in 5.04648 W, q_out(surfaces) 4.60041 W, balance 8.8393 %, h_all 56.251
+2026-12-05 19:18:44  it 100: Tmax 109.4441 C, q_in 5.04648 W, q_out(surfaces) 4.70871 W, balance 6.6933 %, h_all 41.199
+2026-12-05 19:20:37  it 150: Tmax 117.2612 C, q_in 5.04648 W, q_out(surfaces) 4.99256 W, balance 1.0686 %, h_all 39.318
+2026-12-05 19:22:36  it 200: Tmax 119.0965 C, q_in 5.04648 W, q_out(surfaces) 5.03679 W, balance 0.1920 %, h_all 38.879
+2026-12-05 19:24:37  it 250: Tmax 119.5293 C, q_in 5.04648 W, q_out(surfaces) 5.04414 W, balance 0.0464 %, h_all 38.746
+2026-12-05 19:26:40  it 300: Tmax 119.6345 C, q_in 5.04648 W, q_out(surfaces) 5.04582 W, balance 0.0131 %, h_all 38.714
+2026-12-05 19:28:46  it 350: Tmax 119.6632 C, q_in 5.04648 W, q_out(surfaces) 5.04631 W, balance 0.0035 %, h_all 38.705
+2026-12-05 19:30:58  it 400: Tmax 119.6709 C, q_in 5.04648 W, q_out(surfaces) 5.04644 W, balance 0.0009 %, h_all 38.703
+2026-12-05 19:33:10  it 450: Tmax 119.6730 C, q_in 5.04648 W, q_out(surfaces) 5.04647 W, balance 0.0002 %, h_all 38.702
+2026-12-05 19:35:24  it 500: Tmax 119.6735 C, q_in 5.04648 W, q_out(surfaces) 5.04648 W, balance 0.0001 %, h_all 38.702
+2026-12-05 19:35:24  result: {"ok": true, "model": "sst", "inlet_tu": 0.1, "inlet_length_m": 0.01, "converged": true, "convergence": "steady", "iterations": 500, "window_iterations": [450, 500], "processors": 4, "ansys_code": "261", "pyfluent": "0.43.0", "Tmax_C": 119.67353331041903, "Tmax_min_C": 119.67353331041903, "Tmax_maxval_C": 119.67353331041903, "T_inner_avg_C": 116.90208988406084, "T_rear_end_avg_C": 116.65195262309561, "q_in_sector_W": 5.04648384097661, "q_outlet_enthalpy_W": -5.04644441662873, "balance_pct": 6.536690001199463e-05, "balance_min_pct": 6.536690001199463e-05, "balance_max_pct": 6.536690001199463e-05, "p_inlet_Pa": 30.22459539054599, "Q_all_W": 5.046480542246564, "A_all_mm2": 1514.2989233958501, "T_all_avg_C": 111.10831288620801, "h_all": 38.70186638915058, "Q_front_face_W": 0.6846205284791494, "A_front_face_mm2": 58.17823486909134, "T_front_face_avg_C": 106.18968119337825, "h_front_face": 144.94009470034453, "Q_front_half_W": 1.982055418673192, "A_front_half_mm2": 726.5603360814235, "T_front_half_avg_C": 108.92727324251643, "h_front_half": 32.504313235138895, "Q_rear_half_W": 2.316657264872125, "A_rear_half_mm2": 726.560336081423, "T_rear_half_avg_C": 113.69572562778524, "h_rear_half": 35.94904940070345, "Q_fin_end_W": 0.0631473302220963, "A_fin_end_mm2": 3.0000163639124993, "T_fin_end_avg_C": 108.07590785544431, "h_fin_end": 253.37063178436028, "Q_sides_W": 4.298712683545317, "A_sides_mm2": 1453.120672162847, "T_sides_avg_C": 111.31149943515084, "h_sides": 34.27425916239382, "h_all_min": 38.70186638915058, "h_all_max": 38.70186638915058, "Q_share_rear_half_pct": 45.9063944758778, "minutes": 23.7431267619133}
+2026-12-05 19:35:34  picture T_housing
+2026-12-05 19:35:37  picture T_side_plane
+2026-12-05 19:35:39  picture V_side_plane
+2026-12-05 19:35:39  F03 Fluent end, 24.0 min

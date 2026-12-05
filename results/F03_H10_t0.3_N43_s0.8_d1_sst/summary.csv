@@ -1,0 +1,2 @@
+tag,model,spinner_mm,scale,domain,cells,iterations,Tmax_C,T_inner_avg_C,T_surface_avg_C,h_all,h_front_face,h_front_half,h_rear_half,balance_pct,minutes
+s0.8_d1_sst,sst,0,0.8,1,342212,500,119.674,116.902,111.108,38.702,144.940,32.504,35.949,0.0001,23.7
