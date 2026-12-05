@@ -43,11 +43,14 @@
                ],
     "max_retries":  1,
     "added":  "2026-12-05T16:40:32Z",
-    "claim":  {
-                  "worker":  "seongbina02-jpg",
-                  "ansys":  "2026 R1",
-                  "token":  "b901cf348ff9",
-                  "started":  "2026-12-05T16:42:08Z",
-                  "heartbeat":  "2026-12-05T16:47:19Z"
-              }
+    "attempts":  [
+                     {
+                         "worker":  "seongbina02-jpg",
+                         "ansys":  "2026 R1",
+                         "started":  "2026-12-05T16:42:08Z",
+                         "ended":  "2026-12-05T16:49:40Z",
+                         "result":  "stopped",
+                         "error":  "stopped by the laptop owner"
+                     }
+                 ]
 }
