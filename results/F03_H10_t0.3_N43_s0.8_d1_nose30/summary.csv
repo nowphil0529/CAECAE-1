@@ -1,0 +1,2 @@
+tag,model,spinner_mm,scale,domain,cells,iterations,Tmax_C,T_inner_avg_C,T_surface_avg_C,h_all,h_front_face,h_front_half,h_rear_half,balance_pct,minutes
+s0.8_d1_nose30,laminar,30,0.8,1,335790,500,106.143,100.009,94.258,49.938,835.008,65.754,34.152,0.0000,15.9

@@ -1,0 +1,44 @@
+{
+    "status":  "Done",
+    "f_id":  "F03",
+    "H_mm":  10,
+    "t_mm":  0.3,
+    "N":  43,
+    "scale":  0.8,
+    "domain":  1,
+    "model":  "laminar",
+    "inlet_tu":  {
+
+                 },
+    "inlet_length_mm":  {
+
+                        },
+    "spinner_mm":  30,
+    "cells":  335790,
+    "ansys":  "2026 R1",
+    "notes":  [
+
+              ],
+    "converged":  true,
+    "convergence":  "steady",
+    "iterations":  500,
+    "Tmax_min_C":  106.14256346377402,
+    "Tmax_maxval_C":  106.14256346377402,
+    "h_all_min":  49.93758688209116,
+    "h_all_max":  49.93758688209116,
+    "Tmax_C":  106.14256346377402,
+    "T_inner_avg_C":  100.00878512820253,
+    "h_all":  49.93758688209116,
+    "h_front_face":  835.0076973465995,
+    "h_front_half":  65.75414025350292,
+    "h_rear_half":  34.15218863861661,
+    "h_sides":  48.72357144681999,
+    "Q_all_W":  5.046483817889754,
+    "q_in_sector_W":  5.046483840976607,
+    "balance_pct":  4.5748392657750171E-07,
+    "T_all_avg_C":  94.2580265607395,
+    "A_all_mm2":  1459.1207048906729,
+    "p_inlet_Pa":  24.13022742533742,
+    "minutes":  15.88701154390971,
+    "balance_abs_pct":  4.5748392657750171E-07
+}
