@@ -1,23 +1,22 @@
 # Queue status
 
-Updated 2026-12-06 02:23 by nowphil0529-2 (times are local).
+Updated 2026-12-06 02:26 by nowphil0529 (times are local).
 
 | queue | running | review | done | failed |
 |---|---|---|---|---|
-| 0 | 1 | 4 | 30 | 7 |
+| 0 | 0 | 5 | 30 | 7 |
 
 ## Running
 
 | job | worker | ANSYS | started | last heartbeat |
 |---|---|---|---|---|
-| F06d_D01_fillet_capture | nowphil0529 | 2026 R1 | 12-06 02:16 | 12-06 02:21 |
 
 ## Workers
 
 | worker | ANSYS | state | job | last seen |
 |---|---|---|---|---|
 | nowphil0529-2 | 2026 R1 | idle |  | 12-06 02:23 |
-| nowphil0529 | 2026 R1 | running | F06d_D01_fillet_capture | 12-06 02:21 |
+| nowphil0529 | 2026 R1 | idle |  | 12-06 02:26 |
 | seongbina02-jpg | 2026 R1 | stopped |  | 12-06 01:49 |
 | yuun28848-hub | 2025 R2 | idle (no signal) |  | 12-05 22:06 |
 
