@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
 """04_리포트_초안_v1.md -> CAE_Report_NOVA4_초안_v1.docx (previous report's cover and styles).
 Separate file from the Teams-edited 통합안_v1.docx; does not touch it.
-    python3 build_word_draft.py [v1|v2]   (default v2)
+    python3 build_word_draft.py [v1|v2|v3]   (default v3)
+v3: a "(그림: `path.png`, ...)" line under <Figure ...> is inserted as the picture (paths from the repo root).
 """
 import os, re
 import docx
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt, RGBColor
+from docx.shared import Pt, RGBColor, Cm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "참고_이전보고서", "MSDE327_Report_Draft_KO_CAECAE_2026-12-04.docx")
 import sys
-VER = sys.argv[1] if len(sys.argv) > 1 else "v2"
+VER = sys.argv[1] if len(sys.argv) > 1 else "v3"
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SRC = os.path.join(HERE, "04_리포트_초안_%s.md" % VER)
 OUT = os.path.join(HERE, "CAE_Report_NOVA4_초안_%s.docx" % VER)
 RED, GREY = RGBColor(0xC0, 0, 0), RGBColor(0x80, 0x80, 0x80)
@@ -110,7 +112,25 @@ while i < len(lines):
         cap, rest = m.group(1), m.group(2)
         if ln.startswith("<Figure"):
             ph = d.add_paragraph(); ph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            rr = ph.add_run("[그림 자리]"); rr.font.color.rgb = RED; rr.font.size = Pt(9)
+            j = i + 1
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            pics = []
+            if j < len(lines) and lines[j].startswith("(그림:"):
+                note = lines[j]
+                base = None
+                for c in re.findall(r"`([^`]+)`", note):
+                    if c.startswith("ANSYS분석결과/") or c.startswith("report/"):
+                        base = os.path.dirname(c) if not c.endswith("/") else c
+                    full = os.path.join(REPO, c) if "/" in c and c.split("/")[0] in ("ANSYS분석결과", "report") else None
+                    if full and full.endswith(".png") and os.path.exists(full):
+                        pics.append(full)
+            if pics:
+                w = Cm(15.0) if len(pics) == 1 else Cm(7.4)
+                for f in pics:
+                    ph.add_run().add_picture(f, width=w)
+            else:
+                rr = ph.add_run("[그림 자리]"); rr.font.color.rgb = RED; rr.font.size = Pt(9)
         c = d.add_paragraph(style="Caption"); c.alignment = WD_ALIGN_PARAGRAPH.CENTER
         runs(c, cap)
         if rest:
@@ -124,6 +144,9 @@ while i < len(lines):
     elif ln.startswith("(") and ln.endswith(")") and "=" in ln and len(ln) < 120:
         p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         runs(p, ln, size=8)
+    elif ln.startswith("(그림:"):
+        p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r = p.add_run(ln.replace("`", "")); r.font.size = Pt(7); r.font.color.rgb = GREY
     elif ln.startswith("- "):
         p = d.add_paragraph(style="List Bullet"); runs(p, ln[2:])
     elif ln.startswith("["):  # reference
