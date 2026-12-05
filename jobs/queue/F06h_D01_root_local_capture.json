@@ -1,0 +1,38 @@
+{
+    "id": "F06h_D01_root_local_capture",
+    "group": "F06h",
+    "priority": 1,
+    "script": "scripts/F02_fillet/run_f02f_job.ps1",
+    "params": {
+        "f_id": "F06",
+        "d_id": "D01",
+        "H": 10,
+        "t": 0.3,
+        "N": 43,
+        "cases": "R0_S0.1:2:2:0:0:0:0.1,R0.3_S0.1:2:2:0.3:0:0:0.1,R0_S0.05:2:2:0:0:0:0.05,R0.3_S0.05:2:2:0.3:0:0:0.05,R0_S0.03:2:2:0:0:0:0.03,R0.3_S0.03:2:2:0.3:0:0:0.03",
+        "capture": 1,
+        "note": "Second try of F06g: local coordinate system origin set with OriginDefineBy = Fixed (try 1 left it at the axis, no refinement: same node count at every level); no hard edge sizes and no hard fillet-arc divisions when local refinement is on (they blocked the sphere / failed the fillet tet mesh). ram_gb 16 = LOQ laptop only."
+    },
+    "needs": {
+        "ansys": true,
+        "ansys_versions": [
+            "2026 R1"
+        ],
+        "ram_gb": 16,
+        "est_minutes": 70,
+        "timeout_minutes": 240
+    },
+    "outputs": [
+        "result.json",
+        "summary.csv",
+        "notes.md"
+    ],
+    "checks": [
+        {
+            "key": "status",
+            "equals": "Done"
+        }
+    ],
+    "max_retries": 0,
+    "added": "2026-12-05T21:50:08Z"
+}
