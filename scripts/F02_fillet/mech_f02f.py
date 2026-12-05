@@ -439,12 +439,22 @@ try:
         meth.Method = MethodType.AllTriAllTet
         lcs = model.CoordinateSystems.AddCoordinateSystem()
         lcs.Name = "fin root corner at mid-length"
+        # F06g try 1: without OriginDefineBy = Fixed the origin stayed at (0, 0, 0) (inside the bore: no refinement)
+        try:
+            lcs.OriginDefineBy = CoordinateSystemAlignmentType.Fixed
+        except Exception:
+            log("OriginDefineBy Fixed FAILED: %s" % traceback.format_exc().splitlines()[-1])
         try:
             lcs.OriginX = Quantity("%g [mm]" % ROUT)
             lcs.OriginY = Quantity("0 [mm]")
             lcs.OriginZ = Quantity("%g [mm]" % ZMID)
         except Exception:
+            log("OriginX/Y/Z FAILED: %s" % traceback.format_exc().splitlines()[-1])
             lcs.Origin = [ROUT * u, 0.0, ZMID * u]
+        try:
+            log("local cs origin %s %s %s" % (lcs.OriginX, lcs.OriginY, lcs.OriginZ))
+        except Exception:
+            log("local cs origin %s" % (lcs.Origin,))
         sph = mesh.AddSizing()
         sph.Location = sel([g.Id for g in geos])
         sph.Type = SizingType.SphereOfInfluence
@@ -462,7 +472,7 @@ try:
     # fillet arcs: circular edges off the symmetry line (|y| of the centroid > t/4); the imprint arc on the rear
     # face is centred on y = 0
     fedges = []
-    if RF > 0:
+    if RF > 0 and FDIV > 0:
         fedges = [e.Id for e in edges.values() if e.CurveType == GeoCurveTypeEnum.GeoCurveCircle
                   and e.Length / u < 2.0 * RF and abs(e.Centroid[1] / u) > T / 4.0]
         log("fillet arc edges %s (lengths %s)" % (fedges, [round(edges[i].Length / u, 4) for i in fedges]))
@@ -479,7 +489,7 @@ try:
         es.Type = SizingType.NumberOfDivisions
         es.NumberOfDivisions = TDIV
         es.Behavior = SizingBehavior.Hard
-    if EDGE_HARD:
+    if EDGE_HARD and LOC <= 0:      # F06g: hard edge sizes on the root corner lines would block the sphere
         # every other edge: hard element size = SIZE, so each level refines the boundary by the same ratio
         # (with the body sizing alone MultiZone changed its decomposition between levels and the node count
         #  did not grow monotonically: 2.0 -> 1.6 -> 1.25 mm gave 6,154 -> 28,671 -> 21,981 nodes)
