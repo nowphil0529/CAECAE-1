@@ -1,0 +1,13 @@
+image cap_sector_temperature_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_temperature_cgF.png
+image cap_sector_seqv_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_seqv_cgF.png
+image cap_sector_deformation_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_deformation_cgF.png
+image cap_sector_mesh_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_sector_mesh_cgF.png
+slab stress FAILED: AttributeError: 'type' object has no attribute 'RangeIncluding'
+legend settings: ['AllScientificNotation', 'ColorScheme', 'Digits', 'Equals', 'ExportLegend', 'GetBandColor', 'GetBandColorAuto', 'GetHashCode', 'GetLowerBandValueAuto', 'GetLowerBound', 'GetType', 'GetUpperBandValueAuto', 'GetUpperBound', 'HighFidelity', 'LogarithmicScale', 'MakeCopy', 'MemberwiseClone', 'NumberOfBands', 'ReferenceEquals', 'Reset', 'ResetColors', 'SemiTransparency', 'SetBandColor', 'SetBandColorAuto', 'SetLowerBandValueAuto', 'SetLowerBound', 'SetUpperBandValueAuto', 'SetUpperBound', 'Subtitles', 'Title', 'Title2', 'ToString']
+image cap_seqv_0-40MPa_iso_cgT.png FAILED: Exception: Invalid image export setting. To export the image at a custom resolution, set CurrentGraphicsDisplay to false.
+image cap_seqv_0-40MPa_iso_cgF.png
+done
