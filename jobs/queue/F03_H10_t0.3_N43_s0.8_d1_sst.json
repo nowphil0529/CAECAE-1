@@ -1,0 +1,50 @@
+{
+    "id":  "F03_H10_t0.3_N43_s0.8_d1_sst",
+    "group":  "F03",
+    "priority":  1,
+    "script":  "scripts/F03/run_f03_job.ps1",
+    "params":  {
+                   "f_id":  "F03",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "scale":  0.8,
+                   "domain":  1.0,
+                   "processors":  4,
+                   "note":  "F03 (계획 2.5) 민감도 확인 1: 흐름만 SST 난류(입구 난류 강도 10 %, 길이 척도 10 mm, 프로펠러 후류 수준 가정). 앞면·메시·영역은 층류 기준(s0.8_d1)과 같음",
+                   "model":  "sst",
+                   "tu":  0.1,
+                   "tlen_mm":  10
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  60,
+                  "timeout_minutes":  240
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "cells",
+                       "max":  1048576
+                   },
+                   {
+                       "key":  "balance_abs_pct",
+                       "max":  0.5
+                   }
+               ],
+    "max_retries":  1,
+    "added":  "2026-12-05T10:10:25Z"
+}
