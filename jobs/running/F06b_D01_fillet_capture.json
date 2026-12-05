@@ -1,0 +1,53 @@
+{
+    "id":  "F06b_D01_fillet_capture",
+    "group":  "F06b",
+    "priority":  1,
+    "script":  "scripts/F02_fillet/run_f02f_job.ps1",
+    "params":  {
+                   "f_id":  "F06",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "R0_L1.25:1.25:2:0:0:0,R0.3_F12:1.25:2:0.3:12:0",
+                   "capture":  1,
+                   "note":  "Report screenshots of the fin-root stress concentration: sharp corner (R0) vs fillet R = t = 0.3 mm (12 arc divisions), same cases as F02f/F02g. Mid-length section stress scoped to the section (own legend) and close-ups of the fin root, legend 0-40 MPa. scripts/F02/mech_capture.py."
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  8,
+                  "est_minutes":  40,
+                  "timeout_minutes":  150
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "max":  64000
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "max":  1.0
+                   }
+               ],
+    "max_retries":  1,
+    "added":  "2026-12-05T16:40:32Z",
+    "claim":  {
+                  "worker":  "seongbina02-jpg",
+                  "ansys":  "2026 R1",
+                  "token":  "b901cf348ff9",
+                  "started":  "2026-12-05T16:42:08Z",
+                  "heartbeat":  "2026-12-05T16:42:08Z"
+              }
+}
