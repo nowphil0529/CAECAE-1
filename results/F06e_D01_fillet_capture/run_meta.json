@@ -1,0 +1,45 @@
+{
+    "job":  "F06e_D01_fillet_capture",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "dcfbeb7",
+    "started":  "2026-12-05T17:27:48Z",
+    "ended":  "2026-12-05T17:41:59Z",
+    "minutes":  14.11,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "f_id":  "F06",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "R0_L1.25:1.25:2:0:0:0,R0.3_F12:1.25:2:0.3:12:0",
+                   "capture":  1,
+                   "note":  "Third try (F06d: legend 0-40 MPa worked, slab selection failed on the operator name): mid-length section plane with legend 0-40 MPa, axial view at 3600x2400 for cropping the fin root, slab with RangeInclude. Sharp corner R0 vs fillet R = t."
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "value":  42331,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "value":  0.00041981115963540816,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F06e_D01_fillet_capture"
+}

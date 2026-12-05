@@ -1,0 +1,14 @@
+image cap_sector_temperature.png
+image cap_sector_seqv.png
+image cap_sector_deformation.png
+image cap_sector_mesh.png
+operator RangeInclude
+slab named selection: FullyDefined
+slab stress: min 3.3502394507691866 [MPa] max 45.290745910246493 [MPa]
+image cap_slab_seqv_end.png
+image cap_slab_seqv_iso.png
+image cap_slab_seqv_root.png
+legend settings: ['AllScientificNotation', 'ColorScheme', 'Digits', 'Equals', 'ExportLegend', 'GetBandColor', 'GetBandColorAuto', 'GetHashCode', 'GetLowerBandValueAuto', 'GetLowerBound', 'GetType', 'GetUpperBandValueAuto', 'GetUpperBound', 'HighFidelity', 'LogarithmicScale', 'MakeCopy', 'MemberwiseClone', 'NumberOfBands', 'ReferenceEquals', 'Reset', 'ResetColors', 'SemiTransparency', 'SetBandColor', 'SetBandColorAuto', 'SetLowerBandValueAuto', 'SetLowerBound', 'SetUpperBandValueAuto', 'SetUpperBound', 'Subtitles', 'Title', 'Title2', 'ToString']
+image cap_seqv_0-40MPa_iso.png
+section plane FAILED: SystemError: Section Plane Center/Name not defined
+done
