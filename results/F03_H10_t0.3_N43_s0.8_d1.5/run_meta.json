@@ -1,0 +1,46 @@
+{
+    "job":  "F03_H10_t0.3_N43_s0.8_d1.5",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "ba2f65c",
+    "started":  "2026-12-05T07:37:46Z",
+    "ended":  "2026-12-05T08:58:20Z",
+    "minutes":  80.47,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "f_id":  "F03",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "scale":  0.8,
+                   "domain":  1.5,
+                   "processors":  4,
+                   "note":  "F03 Fluent h 확인 (계획 2.5): 영역 1.5배 (입구 1.5L, 출구 4.5L, 바깥 반지름 핀 끝 + 1.5 x 핀 끝 반지름). 같은 메시 배율 0.8의 영역 1배(이 노트북 직접 시험)와 비교"
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "cells",
+                       "value":  403884,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "balance_abs_pct",
+                       "value":  0.14063241641468874,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F03_H10_t0.3_N43_s0.8_d1.5"
+}

@@ -1,0 +1,2 @@
+tag,scale,domain,cells,iterations,Tmax_C,T_inner_avg_C,T_surface_avg_C,h_all,h_front_face,h_front_half,h_rear_half,balance_pct,minutes
+s0.8_d1.5,0.8,1.5,403884,2150,166.740,161.998,155.854,25.556,108.387,25.054,19.704,-0.1406,79.7

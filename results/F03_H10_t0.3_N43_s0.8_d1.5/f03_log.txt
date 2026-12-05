@@ -1,0 +1,64 @@
+2026-12-05 16:38:10  F03 Fluent start: C:\cfdwork\cae-worker\work\F03_H10_t0.3_N43_s0.8_d1.5\case, 4 processes
+2026-12-05 16:40:20  set: laminar, air {'rho': 1.092, 'mu': 1.963e-05, 'cp': 1007.0, 'k': 0.02735}, Al {'rho': 2700.0, 'cp': 896.0, 'k': 167.0}, inlet 10.0 m/s 298.15 K, inner heat flux 24163 W/m2
+2026-12-05 16:43:29  it 50: Tmax 101.4568 C, q_in 5.04648 W, q_out(surfaces) 4.53803 W, balance 10.0754 %, h_all 43.536
+2026-12-05 16:45:22  it 100: Tmax 132.3417 C, q_in 5.04648 W, q_out(surfaces) 4.14159 W, balance 17.9312 %, h_all 28.683
+2026-12-05 16:47:09  it 150: Tmax 162.3646 C, q_in 5.04648 W, q_out(surfaces) 5.03118 W, balance 0.3033 %, h_all 26.230
+2026-12-05 16:49:08  it 200: Tmax 163.4507 C, q_in 5.04648 W, q_out(surfaces) 5.12623 W, balance -1.5803 %, h_all 26.286
+2026-12-05 16:50:58  it 250: Tmax 167.6442 C, q_in 5.04648 W, q_out(surfaces) 5.04433 W, balance 0.0427 %, h_all 25.141
+2026-12-05 16:52:40  it 300: Tmax 167.7680 C, q_in 5.04648 W, q_out(surfaces) 4.99920 W, balance 0.9369 %, h_all 24.940
+2026-12-05 16:54:25  it 350: Tmax 164.0162 C, q_in 5.04648 W, q_out(surfaces) 5.12416 W, balance -1.5393 %, h_all 26.244
+2026-12-05 16:56:08  it 400: Tmax 168.3239 C, q_in 5.04648 W, q_out(surfaces) 4.95941 W, balance 1.7254 %, h_all 24.738
+2026-12-05 16:57:56  it 450: Tmax 168.9438 C, q_in 5.04648 W, q_out(surfaces) 5.03426 W, balance 0.2423 %, h_all 24.923
+2026-12-05 16:59:35  it 500: Tmax 171.6331 C, q_in 5.04648 W, q_out(surfaces) 4.97218 W, balance 1.4725 %, h_all 24.198
+2026-12-05 17:01:22  it 550: Tmax 170.7115 C, q_in 5.04648 W, q_out(surfaces) 4.99382 W, balance 1.0436 %, h_all 24.487
+2026-12-05 17:03:06  it 600: Tmax 170.3695 C, q_in 5.04648 W, q_out(surfaces) 5.07606 W, balance -0.5861 %, h_all 24.892
+2026-12-05 17:05:14  it 650: Tmax 167.3474 C, q_in 5.04648 W, q_out(surfaces) 5.10975 W, balance -1.2537 %, h_all 25.475
+2026-12-05 17:07:00  it 700: Tmax 170.4966 C, q_in 5.04648 W, q_out(surfaces) 4.98363 W, balance 1.2455 %, h_all 24.491
+2026-12-05 17:08:55  it 750: Tmax 180.0371 C, q_in 5.04648 W, q_out(surfaces) 4.83490 W, balance 4.1928 %, h_all 22.719
+2026-12-05 17:10:52  it 800: Tmax 177.7134 C, q_in 5.04648 W, q_out(surfaces) 4.98839 W, balance 1.1513 %, h_all 23.334
+2026-12-05 17:12:45  it 850: Tmax 171.7291 C, q_in 5.04648 W, q_out(surfaces) 5.08783 W, balance -0.8193 %, h_all 24.719
+2026-12-05 17:14:55  it 900: Tmax 163.3259 C, q_in 5.04648 W, q_out(surfaces) 5.47641 W, balance -8.5194 %, h_all 28.158
+2026-12-05 17:16:46  it 950: Tmax 163.6423 C, q_in 5.04648 W, q_out(surfaces) 4.96012 W, balance 1.7115 %, h_all 25.449
+2026-12-05 17:18:30  it 1000: Tmax 160.4165 C, q_in 5.04648 W, q_out(surfaces) 5.35118 W, balance -6.0378 %, h_all 27.969
+2026-12-05 17:20:17  it 1050: Tmax 169.8912 C, q_in 5.04648 W, q_out(surfaces) 4.76478 W, balance 5.5822 %, h_all 23.648
+2026-12-05 17:22:01  it 1100: Tmax 201.0688 C, q_in 5.04648 W, q_out(surfaces) 6.71337 W, balance -33.0307 %, h_all 27.032
+2026-12-05 17:23:42  it 1150: Tmax 162.7744 C, q_in 5.04648 W, q_out(surfaces) 5.61319 W, balance -11.2298 %, h_all 28.775
+2026-12-05 17:25:24  it 1200: Tmax 152.6572 C, q_in 5.04648 W, q_out(surfaces) 5.15586 W, balance -2.1675 %, h_all 28.769
+2026-12-05 17:27:06  it 1250: Tmax 153.3498 C, q_in 5.04648 W, q_out(surfaces) 5.14173 W, balance -1.8874 %, h_all 28.374
+2026-12-05 17:29:16  it 1300: Tmax 162.7321 C, q_in 5.04648 W, q_out(surfaces) 4.85985 W, balance 3.6983 %, h_all 25.243
+2026-12-05 17:31:03  it 1350: Tmax 171.9971 C, q_in 5.04648 W, q_out(surfaces) 4.79610 W, balance 4.9615 %, h_all 23.583
+2026-12-05 17:33:21  it 1400: Tmax 176.3914 C, q_in 5.04648 W, q_out(surfaces) 5.06187 W, balance -0.3048 %, h_all 23.966
+2026-12-05 17:35:05  it 1450: Tmax 175.3868 C, q_in 5.04648 W, q_out(surfaces) 5.34782 W, balance -5.9711 %, h_all 25.864
+2026-12-05 17:36:55  it 1500: Tmax 173.4652 C, q_in 5.04648 W, q_out(surfaces) 5.02110 W, balance 0.5031 %, h_all 24.056
+2026-12-05 17:36:55    window: Tmax halves 169.579 / 169.971 C, mean balance -2.386 %
+2026-12-05 17:38:44  it 1550: Tmax 166.1139 C, q_in 5.04648 W, q_out(surfaces) 5.15388 W, balance -2.1281 %, h_all 26.025
+2026-12-05 17:38:44    window: Tmax halves 169.497 / 169.594 C, mean balance -2.544 %
+2026-12-05 17:40:35  it 1600: Tmax 167.0844 C, q_in 5.04648 W, q_out(surfaces) 5.03976 W, balance 0.1332 %, h_all 25.368
+2026-12-05 17:40:35    window: Tmax halves 172.567 / 166.195 C, mean balance -2.509 %
+2026-12-05 17:42:15  it 1650: Tmax 167.3676 C, q_in 5.04648 W, q_out(surfaces) 5.07458 W, balance -0.5568 %, h_all 25.357
+2026-12-05 17:42:15    window: Tmax halves 172.110 / 166.655 C, mean balance -2.474 %
+2026-12-05 17:43:49  it 1700: Tmax 170.5741 C, q_in 5.04648 W, q_out(surfaces) 4.98198 W, balance 1.2782 %, h_all 24.538
+2026-12-05 17:43:49    window: Tmax halves 170.326 / 168.446 C, mean balance -2.472 %
+2026-12-05 17:45:11  it 1750: Tmax 161.0460 C, q_in 5.04648 W, q_out(surfaces) 5.22436 W, balance -3.5248 %, h_all 27.880
+2026-12-05 17:45:11    window: Tmax halves 167.657 / 169.216 C, mean balance -2.858 %
+2026-12-05 17:46:44  it 1800: Tmax 163.0766 C, q_in 5.04648 W, q_out(surfaces) 5.03225 W, balance 0.2821 %, h_all 26.245
+2026-12-05 17:46:44    window: Tmax halves 166.159 / 169.250 C, mean balance -2.901 %
+2026-12-05 17:48:16  it 1850: Tmax 162.7252 C, q_in 5.04648 W, q_out(surfaces) 5.02925 W, balance 0.3416 %, h_all 26.008
+2026-12-05 17:48:16    window: Tmax halves 166.186 / 168.323 C, mean balance -2.843 %
+2026-12-05 17:49:53  it 1900: Tmax 165.6838 C, q_in 5.04648 W, q_out(surfaces) 5.05056 W, balance -0.0808 %, h_all 25.607
+2026-12-05 17:49:53    window: Tmax halves 167.492 / 167.252 C, mean balance -2.421 %
+2026-12-05 17:51:25  it 1950: Tmax 165.4660 C, q_in 5.04648 W, q_out(surfaces) 4.97133 W, balance 1.4893 %, h_all 25.264
+2026-12-05 17:51:25    window: Tmax halves 168.667 / 166.260 C, mean balance -2.433 %
+2026-12-05 17:53:09  it 2000: Tmax 170.5666 C, q_in 5.04648 W, q_out(surfaces) 4.90591 W, balance 2.7856 %, h_all 24.209
+2026-12-05 17:53:09    window: Tmax halves 169.971 / 165.970 C, mean balance -1.991 %
+2026-12-05 17:54:40  it 2050: Tmax 167.4556 C, q_in 5.04648 W, q_out(surfaces) 5.19559 W, balance -2.9547 %, h_all 25.794
+2026-12-05 17:54:40    window: Tmax halves 169.594 / 166.105 C, mean balance -2.418 %
+2026-12-05 17:56:14  it 2100: Tmax 171.8866 C, q_in 5.04648 W, q_out(surfaces) 5.04603 W, balance 0.0089 %, h_all 24.426
+2026-12-05 17:56:14    window: Tmax halves 166.195 / 166.585 C, mean balance -0.766 %
+2026-12-05 17:57:53  it 2150: Tmax 169.7665 C, q_in 5.04648 W, q_out(surfaces) 4.98180 W, balance 1.2817 %, h_all 24.542
+2026-12-05 17:57:53    window: Tmax halves 166.655 / 166.825 C, mean balance -0.141 %
+2026-12-05 17:57:53  result: {"ok": true, "converged": true, "convergence": "averaged", "iterations": 2150, "window_iterations": [1150, 2150], "processors": 4, "ansys_code": "261", "pyfluent": "0.43.0", "Tmax_C": 166.73962819755656, "Tmax_min_C": 152.65718145695973, "Tmax_maxval_C": 176.39141818073193, "T_inner_avg_C": 161.99849963064298, "T_rear_end_avg_C": 166.17168515001725, "q_in_sector_W": 5.046483840976608, "q_outlet_enthalpy_W": -4.707295737857939, "balance_pct": -0.14063241641468874, "balance_min_pct": -5.971132942511483, "balance_max_pct": 4.961487956908198, "p_inlet_Pa": 17.129080824899688, "Q_all_W": 5.0535808331461505, "A_all_mm2": 1514.2989233958533, "T_all_avg_C": 155.85365453456473, "h_all": 25.555982891046188, "Q_front_face_W": 0.7680689144255258, "A_front_face_mm2": 58.17823486909137, "T_front_face_avg_C": 146.70813686445712, "h_front_face": 108.38713546353276, "Q_front_half_W": 2.28632168281073, "A_front_half_mm2": 726.5603360814258, "T_front_half_avg_C": 150.77264539803076, "h_front_half": 25.054018202046173, "Q_rear_half_W": 1.947075355549248, "A_rear_half_mm2": 726.5603360814237, "T_rear_half_avg_C": 161.65270080366412, "h_rear_half": 19.704151769632492, "Q_fin_end_W": 0.05211488036064722, "A_fin_end_mm2": 3.0000163639125, "T_fin_end_avg_C": 159.31122722653782, "h_fin_end": 129.7575901583069, "Q_sides_W": 4.2333970383599775, "A_sides_mm2": 1453.1206721628487, "T_sides_avg_C": 156.2126731008475, "h_sides": 22.262120480199542, "h_all_min": 23.583055477649207, "h_all_max": 28.769020786727303, "Q_share_rear_half_pct": 38.52862791426014, "minutes": 79.71849635839462}
+2026-12-05 17:58:04  picture T_housing
+2026-12-05 17:58:06  picture T_side_plane
+2026-12-05 17:58:09  picture V_side_plane
+2026-12-05 17:58:09  F03 Fluent end, 80.0 min
