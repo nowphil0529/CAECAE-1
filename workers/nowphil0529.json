@@ -9,7 +9,7 @@
     "cores":  8,
     "ram_gb":  15,
     "registered":  "2026-12-03T16:54:09Z",
-    "last_seen":  "2026-12-05T18:05:23Z",
-    "state":  "running",
-    "job":  "F06f_D01_fillet_capture"
+    "last_seen":  "2026-12-05T18:06:47Z",
+    "state":  "idle",
+    "job":  ""
 }
