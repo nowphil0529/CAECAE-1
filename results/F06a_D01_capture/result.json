@@ -1,0 +1,24 @@
+{
+    "status":  "Done",
+    "f_id":  "F06",
+    "d_id":  "D01",
+    "H_mm":  10,
+    "t_mm":  0.3,
+    "N":  43,
+    "levels":  "1.25:2",
+    "modes_per_HI":  6,
+    "levels_done":  [
+                        "L1.25"
+                    ],
+    "nodes_max":  7773,
+    "energy_balance_max_abs_pct":  0.0004197908985981158,
+    "Tmax_C":  99.118888854980469,
+    "seqv_wall_mid_nocorner_avg_MPa":  10.416,
+    "f_fin_min_free_Hz":  2547.357096,
+    "f_fin_min_prestress_Hz":  2545.263237,
+    "f_change_pct":  -0.082197309646458994,
+    "ansys":  "2026 R1",
+    "notes":  [
+
+              ]
+}
