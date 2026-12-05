@@ -203,6 +203,52 @@ try:
     except Exception:
         _cl("slab stress FAILED: %s" % _tb.format_exc().splitlines()[-1])
 
+    # ---- F) F06g: local refinement at the fin-root corner (LOC > 0): thin slab of the fine elements at mid-length,
+    #      legend 10..40 MPa, very large axial images (the export ignores zoom, so the root is cropped on the Mac)
+    _loc = globals().get("LOC") or 0.0
+    if _loc > 0:
+        try:
+            ns3 = model.AddNamedSelection()
+            ns3.Name = "thin slab at the root corner"
+            ns3.ScopingMethod = GeometryDefineByType.Worksheet
+            c3 = Ansys.ACT.Automation.Mechanical.NamedSelectionCriterion()
+            c3.Active = True
+            c3.Action = SelectionActionType.Add
+            c3.EntityType = SelectionType.MeshElement
+            c3.Criterion = SelectionCriterionType.LocationZ
+            c3.Operator = SelectionOperatorType.RangeInclude
+            c3.LowerBound = Quantity("%g [mm]" % (ZMID - 1.5 * _loc))
+            c3.UpperBound = Quantity("%g [mm]" % (ZMID + 1.5 * _loc))
+            ns3.GenerationCriteria.Add(c3)
+            ns3.Generate()
+            _cl("thin slab named selection: %s" % ns3.ObjectState)
+            sq3 = _ssol.AddEquivalentStress()
+            sq3.Name = "Equivalent stress - root corner thin slab"
+            sq3.ScopingMethod = GeometryDefineByType.Component
+            sq3.Location = ns3
+            _ssol.EvaluateAllResults()
+            _cl("ROOT thin slab stress: min %s max %s (local %g mm)" % (sq3.Minimum, sq3.Maximum, _loc))
+            OUT["root_slab_max_MPa"] = float(str(sq3.Maximum).split()[0])
+            save()
+            sq3.Activate()
+            ls3 = Ansys.Mechanical.Graphics.Tools.CurrentLegendSettings()
+            nb3 = ls3.NumberOfBands
+            for i in range(nb3):
+                ls3.SetLowerBound(i, Quantity("%g [MPa]" % (10.0 + 30.0 * i / nb3)))
+                ls3.SetUpperBound(i, Quantity("%g [MPa]" % (10.0 + 30.0 * (i + 1) / nb3)))
+            for (w_, h_) in ((9000, 6000), (7200, 4800), (3600, 2400)):
+                nm3 = "cap_root_local_10-40MPa_%dpx.png" % w_
+                _shot(sq3, nm3, ViewOrientationType.Back, w=w_, h=h_)
+                if _os.path.exists(IMG + "\\" + nm3):
+                    break
+            _shot(sq3, "cap_root_local_iso.png", ViewOrientationType.Iso, w=2400, h=1600)
+            try:
+                ls3.Reset()
+            except Exception:
+                pass
+        except Exception:
+            _cl("root local FAILED: %s" % _tb.format_exc().splitlines()[-1])
+
     # ---- E) whole-model stress, legend 0..40 MPa, fin-root close-ups
     try:
         _seqv.Activate()

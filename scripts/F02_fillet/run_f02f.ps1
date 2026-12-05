@@ -2,7 +2,8 @@
 # Every case is a fresh Workbench session (wb_f02f.wbjn + mech_f02f.py, geometry sc_f02f_sector.py):
 #   thermal -> thermal stress (imported temperature), and for modal=1 also pre-stressed + unstressed cyclic modal.
 #   powershell -ExecutionPolicy Bypass -File run_f02f.ps1 -OutDir C:\cfdwork\f02f_run\out -WorkDir C:\cfdwork\f02f_run
-#   -Cases "tag:size_mm:fin_t_div:fillet_mm:fillet_div:modal,..."   (default = the plan cases below)
+#   -Cases "tag:size_mm:fin_t_div:fillet_mm:fillet_div:modal[:local_mm],..."   (default = the plan cases below)
+#   local_mm (optional, F06g): element size in a sphere around the fin-root corner at mid-length (0 = none)
 # F02 fillet part only (the no-fillet part + pre-stressed modal is scripts/F02/, other session). Default cases:
 #   R0_L1.25   no fillet, 1.25 mm / 2: same-script baseline for the path comparison (thermal stress only)
 #   R0.15_F2..F16, R0.3_F2..F16   fillet R = 0.5t, t; fillet arc divisions 2, 4, 8, 16 (fillet refinement, plan 2.3)
@@ -25,13 +26,14 @@ function Say($m) { Write-Log $m; Write-Host $m }
 Say "F02 fillet start: H $H t $T N $N, cases $Cases, ANSYS $root"
 
 foreach ($cs in ($Cases -split ',')) {
-    $tag, $size, $tdiv, $rf, $fdiv, $modal = $cs.Split(':')
+    $tag, $size, $tdiv, $rf, $fdiv, $modal, $loc = $cs.Split(':')
+    if (-not $loc) { $loc = '0' }
     $dir = Join-Path $WorkDir $tag
     if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
     New-Item -ItemType Directory -Force $dir | Out-Null
     Write-Utf8File "$dir\step.txt" ("H=$H`r`nt=$T`r`nN=$N`r`nsize_mm=$size`r`nfin_t_div=$tdiv`r`nfillet_mm=$rf`r`n" +
                                     "fillet_div=$fdiv`r`nmodal=$modal`r`nmodes=$Modes`r`nstepdir=$dir`r`nscripts=$PSScriptRoot`r`n" +
-                                    "edge_hard=1`r`nmesh_only=$(if ($MeshOnly) { 1 } else { 0 })`r`nfigs=0`r`n")
+                                    "edge_hard=1`r`nlocal_mm=$loc`r`nmesh_only=$(if ($MeshOnly) { 1 } else { 0 })`r`nfigs=0`r`n")
     $env:D_STEP_FILE = "$dir\step.txt"
     $t0 = Get-Date
     Say "case $tag : mesh $size mm / $tdiv, fillet $rf mm / $fdiv div, modal $modal ..."

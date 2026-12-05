@@ -29,6 +29,8 @@ FIGS = (globals().get("P_figs") or u"0") == u"1"               # extra explanati
 RF = float(globals().get("P_fillet_mm") or u"0")                 # fin-root fillet radius, mm (0 = sharp corner)
 FDIV = int(globals().get("P_fillet_div") or u"4")                # divisions on each fillet arc edge (hard)
 MODAL = (globals().get("P_modal") or u"0") == u"1"               # pre-stressed + unstressed modal
+LOC = float(globals().get("P_local_mm") or u"0")                 # F06g: element size in a sphere at the root corner
+LOC_R = min(0.5, 10.0 * LOC)                                     # sphere radius, mm (node budget of the student licence)
 HALF_DEG = 180.0 / NF
 HI_MAX = NF // 2
 RIN, ROUT, LEN, TC = 24.75, 27.5, 60.5, 2.75
@@ -431,6 +433,27 @@ try:
     meth = mesh.AddAutomaticMethod()
     meth.Location = sel([g.Id for g in geos])
     meth.Method = MethodType.MultiZone
+    if LOC > 0:
+        # F06g: tetrahedra so that a sphere of influence can refine the fin-root corner at mid-length
+        # (the swept MultiZone mesh cannot refine one cross-section only)
+        meth.Method = MethodType.AllTriAllTet
+        lcs = model.CoordinateSystems.AddCoordinateSystem()
+        lcs.Name = "fin root corner at mid-length"
+        try:
+            lcs.OriginX = Quantity("%g [mm]" % ROUT)
+            lcs.OriginY = Quantity("0 [mm]")
+            lcs.OriginZ = Quantity("%g [mm]" % ZMID)
+        except Exception:
+            lcs.Origin = [ROUT * u, 0.0, ZMID * u]
+        sph = mesh.AddSizing()
+        sph.Location = sel([g.Id for g in geos])
+        sph.Type = SizingType.SphereOfInfluence
+        sph.SphereCenter = lcs
+        sph.SphereRadius = Quantity("%g [mm]" % LOC_R)
+        sph.ElementSize = Quantity("%g [mm]" % LOC)
+        log("local refinement: tetrahedra, sphere r %g mm at (%g, 0, %g) mm, element %g mm"
+            % (LOC_R, ROUT, ZMID, LOC))
+        OUT.update({"local_mm": LOC, "local_r_mm": LOC_R})
     bsz = mesh.AddSizing()
     bsz.Location = sel([g.Id for g in geos])
     bsz.ElementSize = Quantity("%g [mm]" % SIZE)
