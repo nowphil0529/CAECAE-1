@@ -175,6 +175,31 @@ try:
         _shot(sq, "cap_slab_seqv_end.png", ViewOrientationType.Back, w=3000, h=2000)
         _shot(sq, "cap_slab_seqv_iso.png", ViewOrientationType.Iso)
         _shot(sq, "cap_slab_seqv_root.png", ViewOrientationType.Back, (ROUT, 0.0, ZMID), 3.0)
+        # F06f: legend 10..30 MPa on the slab (fin-root concentration range), min/max labels hidden, large axial image
+        try:
+            sq.Activate()
+            vo = ExtAPI.Graphics.ViewOptions
+            _cl("view options: %s" % [x for x in dir(vo) if ("Min" in x or "Max" in x or "Label" in x or "Probe" in x)])
+            for nm_ in ("ShowMinimum", "ShowMaximum", "ShowMinMax", "ShowMinimumAndMaximum"):
+                if hasattr(vo, nm_):
+                    try:
+                        setattr(vo, nm_, False)
+                        _cl("view option %s = False" % nm_)
+                    except Exception:
+                        _cl("view option %s FAILED" % nm_)
+            ls2 = Ansys.Mechanical.Graphics.Tools.CurrentLegendSettings()
+            nb2 = ls2.NumberOfBands
+            for i in range(nb2):
+                ls2.SetLowerBound(i, Quantity("%g [MPa]" % (10.0 + 20.0 * i / nb2)))
+                ls2.SetUpperBound(i, Quantity("%g [MPa]" % (10.0 + 20.0 * (i + 1) / nb2)))
+            _shot(sq, "cap_slab_seqv_end_10-30MPa.png", ViewOrientationType.Back, w=3600, h=2400)
+            _shot(sq, "cap_slab_seqv_endF_10-30MPa.png", ViewOrientationType.Front, w=3600, h=2400)
+            try:
+                ls2.Reset()
+            except Exception:
+                pass
+        except Exception:
+            _cl("slab legend 10..30 FAILED: %s" % _tb.format_exc().splitlines()[-1])
     except Exception:
         _cl("slab stress FAILED: %s" % _tb.format_exc().splitlines()[-1])
 
@@ -197,6 +222,7 @@ try:
         # mid-length section plane (cut display), legend still 0..40 MPa, axial view, large image for cropping
         try:
             sp = Ansys.Mechanical.Graphics.SectionPlane()
+            sp.Name = "mid-length"
             sp.Center = Point([0.0, 0.0, ZMID * u], _unit())
             sp.Direction = Vector3D(0.0, 0.0, 1.0)
             sp.Active = True
