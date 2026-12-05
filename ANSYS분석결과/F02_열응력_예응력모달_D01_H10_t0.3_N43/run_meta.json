@@ -1,0 +1,45 @@
+{
+    "job":  "F02c_H10_t0.3_N43_nofillet",
+    "worker":  "nowphil0529-2",
+    "github":  "nowphil0529",
+    "computer":  "LAPTOP-IOQEC19P",
+    "ansys":  "2026 R1",
+    "main_commit":  "9ac38ac",
+    "started":  "2026-12-04T17:40:27Z",
+    "ended":  "2026-12-04T18:31:07Z",
+    "minutes":  50.62,
+    "exit_code":  0,
+    "result":  "passed",
+    "error":  "",
+    "params":  {
+                   "f_id":  "F02",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "levels":  "1.25:2,0.8:3,0.625:4",
+                   "modes":  6,
+                   "note":  "Lightest design so far (D01). No fillet: thermal -\u003e thermal stress -\u003e pre-stressed modal + free modal on the same mesh, stress paths at 3 mesh levels (plan 2.3, 2.4). Fillet R = 0.5t, t comparison is a separate job. Rerun (F02b: Mechanical script ran, thermal and static solved, pre-stressed modal \u0027solve not done\u0027 at 2 levels): pre-stressed modal first without its own Fixed Support (inherited from the static), then with it; solve.out errors logged."
+               },
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "value":  "Done",
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "nodes_max",
+                       "value":  33720,
+                       "pass":  true,
+                       "note":  ""
+                   },
+                   {
+                       "key":  "energy_balance_max_abs_pct",
+                       "value":  0.0004197908985981158,
+                       "pass":  true,
+                       "note":  ""
+                   }
+               ],
+    "local_work_dir":  "C:\\cfdwork\\cae-worker\\work\\F02c_H10_t0.3_N43_nofillet"
+}
