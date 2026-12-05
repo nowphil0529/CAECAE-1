@@ -1,0 +1,45 @@
+{
+    "id":  "F06g_D01_root_local_capture",
+    "group":  "F06g",
+    "priority":  1,
+    "script":  "scripts/F02_fillet/run_f02f_job.ps1",
+    "params":  {
+                   "f_id":  "F06",
+                   "d_id":  "D01",
+                   "H":  10,
+                   "t":  0.3,
+                   "N":  43,
+                   "cases":  "R0_S0.1:2:2:0:0:0:0.1,R0.3_S0.1:2:2:0.3:5:0:0.1,R0_S0.05:2:2:0:0:0:0.05,R0.3_S0.05:2:2:0.3:10:0:0.05,R0_S0.03:2:2:0:0:0:0.03,R0.3_S0.03:2:2:0.3:16:0:0.03",
+                   "capture":  1,
+                   "note":  "Sharp fin-root corner vs fillet R = t with local refinement (sphere of influence at the root corner, mid-length; element 0.1, 0.05, 0.03 mm; tetrahedra). Root thin-slab stress, legend 10-40 MPa, very large axial images for the report picture. ram_gb 16 so that only the LOQ laptop (nowphil0529-2) takes it."
+               },
+    "needs":  {
+                  "ansys":  true,
+                  "ansys_versions":  [
+                                         "2026 R1"
+                                     ],
+                  "ram_gb":  16,
+                  "est_minutes":  70,
+                  "timeout_minutes":  240
+              },
+    "outputs":  [
+                    "result.json",
+                    "summary.csv",
+                    "notes.md"
+                ],
+    "checks":  [
+                   {
+                       "key":  "status",
+                       "equals":  "Done"
+                   }
+               ],
+    "max_retries":  0,
+    "added":  "2026-12-05T21:11:37Z",
+    "claim":  {
+                  "worker":  "nowphil0529-2",
+                  "ansys":  "2026 R1",
+                  "token":  "f9775499c03c",
+                  "started":  "2026-12-05T21:12:37Z",
+                  "heartbeat":  "2026-12-05T21:12:37Z"
+              }
+}
